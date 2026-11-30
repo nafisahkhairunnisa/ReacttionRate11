@@ -115,12 +115,15 @@ function AppContent({ currentPage, navigateTo }) {
  */
 function App() {
   const [currentPage, setCurrentPage] = useState(getInitialPage);
+  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
+  const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
 
   // Pantau perubahan hash di URL
   useEffect(() => {
     const handleHashChange = () => {
       const page = getInitialPage();
       setCurrentPage(page);
+      setIsMobileSidebarOpen(false);
     };
 
     window.addEventListener('hashchange', handleHashChange);
@@ -130,6 +133,7 @@ function App() {
   // Fungsi navigasi halaman terpusat
   const navigateTo = (pageId) => {
     setCurrentPage(pageId);
+    setIsMobileSidebarOpen(false);
     window.location.hash = pageId === 'home' ? '' : pageId;
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -139,14 +143,24 @@ function App() {
       <CourseProgressProvider>
         <GamificationProvider>
           <div className="app-layout">
-            {/* Header Navigasi & Status Pengguna */}
-            <Header currentPage={currentPage} onNavigate={navigateTo} />
+            {/* Sidebar Navigasi Kiri & Status Pengguna */}
+            <Header
+              currentPage={currentPage}
+              onNavigate={navigateTo}
+              isCollapsed={isSidebarCollapsed}
+              onToggleCollapse={() => setIsSidebarCollapsed((prev) => !prev)}
+              isMobileOpen={isMobileSidebarOpen}
+              onToggleMobile={() => setIsMobileSidebarOpen((prev) => !prev)}
+              onCloseMobile={() => setIsMobileSidebarOpen(false)}
+            />
 
-            <main className="app-main-content">
-              <AppContent currentPage={currentPage} navigateTo={navigateTo} />
-            </main>
+            <div className="app-workspace">
+              <main className="app-main-content">
+                <AppContent currentPage={currentPage} navigateTo={navigateTo} />
+              </main>
 
-            <Footer />
+              <Footer />
+            </div>
           </div>
         </GamificationProvider>
       </CourseProgressProvider>
