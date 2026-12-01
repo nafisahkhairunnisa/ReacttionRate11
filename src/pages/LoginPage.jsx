@@ -4,6 +4,7 @@ import { DEFAULT_CLASSES } from '../data/classData';
 import { getStorageItem, STORAGE_KEYS } from '../utils/storage';
 import { Button } from '../components/common/Button';
 import { Badge } from '../components/common/Badge';
+import { ChemistryLabDecor } from '../components/chemistry/ChemistryLabDecor';
 
 const AVATAR_OPTIONS = ['🧪', '⚛️', '🔬', '🧬', '⚗️', '🥽'];
 // Kode otorisasi khusus guru (hanya diketahui oleh pendidik)
@@ -143,18 +144,23 @@ export function LoginPage({ onNavigate, redirectNotice = '' }) {
       </nav>
 
       {/* Header Halaman Login */}
-      <header className="login-page-hero">
-        <div className="hero-badge-row">
-          <Badge variant="primary">AUTENTIKASI TERVERIFIKASI</Badge>
-          <Badge variant="cyan">Google &amp; Email/Password</Badge>
+      <header className="login-page-hero login-hero-split">
+        <div className="login-hero-text">
+          <div className="hero-badge-row hero-badge-row--left">
+            <Badge variant="primary">AUTENTIKASI TERVERIFIKASI</Badge>
+            <Badge variant="cyan">Google &amp; Email/Password</Badge>
+          </div>
+          <h1 className="login-page-title">
+            Masuk ke Platform ChemVerse
+          </h1>
+          <p className="login-page-desc">
+            Silakan masuk menggunakan Akun Google atau Email yang terdaftar untuk membuka dashboard belajar, 
+            Modul 1 sampai Modul 5, simulasi tumbukan, laboratorium virtual, serta evaluasi kuis.
+          </p>
         </div>
-        <h1 className="login-page-title">
-          Masuk ke Platform ChemVerse
-        </h1>
-        <p className="login-page-desc">
-          Silakan masuk menggunakan Akun Google atau Email yang terdaftar untuk membuka dashboard belajar, 
-          Modul 1 sampai Modul 5, simulasi tumbukan, laboratorium virtual, serta evaluasi kuis.
-        </p>
+        <div className="login-hero-decor">
+          <ChemistryLabDecor variant="distillation" compact />
+        </div>
       </header>
 
       {/* Pemberitahuan Jika Dialihkan karena Membuka Modul Terkunci */}

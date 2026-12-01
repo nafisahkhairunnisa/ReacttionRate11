@@ -5,6 +5,14 @@ import { getStorageItem, setStorageItem } from '../../utils/storage';
 import { Button } from '../common/Button';
 import { Badge } from '../common/Badge';
 
+function persistModuleQuizResult(storageKey, score, nextBest) {
+  setStorageItem(storageKey, {
+    lastScore: score,
+    bestScore: nextBest,
+    updatedAt: new Date().toISOString()
+  });
+}
+
 /**
  * ModuleQuiz Component - ChemVerse
  * Kuis Latihan Mandiri 5 Soal di dalam masing-masing Modul (Modul 1 s.d. Modul 5).
@@ -45,11 +53,7 @@ export function ModuleQuiz({ moduleId, moduleLabel, onCompleteQuiz }) {
     const score = total > 0 ? Math.round((correct / total) * 100) : 0;
     const nextBest = savedBest !== null ? Math.max(savedBest, score) : score;
 
-    setStorageItem(storageKey, {
-      lastScore: score,
-      bestScore: nextBest,
-      updatedAt: new Date().toISOString()
-    });
+    persistModuleQuizResult(storageKey, score, nextBest);
     setSavedBest(nextBest);
     addXP(Math.round(score / 2));
     setIsSubmitted(true);
