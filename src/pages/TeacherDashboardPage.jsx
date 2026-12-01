@@ -586,7 +586,7 @@ export function TeacherDashboardPage({ onNavigate }) {
               Modul 4: Diagram Profil Energi (SVG) ↗
             </Button>
             <Button variant="primary" size="sm" onClick={() => onNavigate('kuis')}>
-              Ujian Kuis Interaktif (10 Soal) ↗
+              Ujian Kuis Interaktif (20 Soal C3–C5) ↗
             </Button>
           </div>
         </div>
@@ -612,11 +612,11 @@ export function TeacherDashboardPage({ onNavigate }) {
         </div>
       </div>
 
-      {/* SECTION: KUNCI JAWABAN & PEMBAHASAN 10 SOAL KUIS */}
+      {/* SECTION: KUNCI JAWABAN & PEMBAHASAN 20 SOAL KUIS C3-C5 */}
       <section className="teacher-keys-section" aria-labelledby="keys-title">
         <div className="section-title-wrap">
           <span className="section-eyebrow">DOKUMEN EVALUASI GURU</span>
-          <h2 id="keys-title" className="section-main-title">Kunci Jawaban Lengkap 10 Soal Kuis</h2>
+          <h2 id="keys-title" className="section-main-title">Kunci Jawaban Lengkap 20 Soal Kuis (C3–C5)</h2>
           <p className="section-lead-text">
             Gunakan panduan berikut sebagai acuan penilaian dan pembahasan bersama siswa di kelas:
           </p>

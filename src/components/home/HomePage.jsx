@@ -2,16 +2,97 @@ import { useRef } from 'react';
 import { COURSE_CHAPTERS } from '../../data/courseChapters';
 import { useCourseProgress } from '../../hooks/useCourseProgress';
 import { useAuth } from '../../hooks/useAuth';
-import { FormulaLabSheet } from './FormulaLabSheet';
+import { ChemistryLabDecor } from '../chemistry/ChemistryLabDecor';
 import { Button } from '../common/Button';
 import { Card } from '../common/Card';
 import { Badge } from '../common/Badge';
 import { ProgressBar } from '../common/ProgressBar';
 
+const USAGE_STEPS = [
+  {
+    step: 1,
+    title: 'Masuk dengan Akun Terdaftar',
+    desc: 'Login menggunakan Email atau Akun Google (Siswa memilih kelas, Guru memasukkan kode khusus guru).'
+  },
+  {
+    step: 2,
+    title: 'Ikuti Peta Konsep & Pilih Modul 1 s.d. 5',
+    desc: 'Pelajari materi secara berurutan mulai dari Modul 1 hingga Modul 5. Setiap subbab dilengkapi penanda "Tandai Selesai".'
+  },
+  {
+    step: 3,
+    title: 'Lakukan Simulasi & Lab Virtual',
+    desc: 'Eksplorasi tumbukan partikel 2D PhET, 3 eksperimen Lab Virtual, kalkulator stoikiometri, dan solver orde reaksi.'
+  },
+  {
+    step: 4,
+    title: 'Kerjakan Kuis 5 Soal di Setiap Modul',
+    desc: 'Di akhir tiap modul (Modul 1–5), kerjakan kuis latihan 5 soal pilihan ganda untuk menguji penguasaan materi bab tersebut.'
+  },
+  {
+    step: 5,
+    title: 'Evaluasi Akhir (20 Soal C3–C5) & Sertifikat',
+    desc: 'Selesaikan Kuis Komprehensif 20 soal berlevel HOTS (C3–C5), lalu klaim dan cetak Sertifikat Kelulusan Digital di Modul 5 (KKM ≥ 70).'
+  }
+];
+
+const MODULE_LEARNING_INFO = {
+  1: {
+    badge: 'Dasar Kinetika',
+    icon: '🧪',
+    topics: [
+      'Definisi laju reaksi (r) dan tanda perubahan reaktan (−) vs produk (+)',
+      'Perbedaan laju rata-rata dan laju sesaat (gradien garis singgung)',
+      'Hubungan perbandingan koefisien stoikiometri 2N₂O₅ → 4NO₂ + O₂',
+      'Kuis Latihan Modul 1 (5 Soal Pilihan Ganda)'
+    ]
+  },
+  2: {
+    badge: 'Mikroskopis & Praktikum',
+    icon: '⚗️',
+    topics: [
+      'Syarat tumbukan efektif: orientasi molekul tepat & energi kinetik E ≥ Eₐ',
+      'Pengaruh konsentrasi, luas permukaan, suhu, dan katalis terhadap laju',
+      'Simulator Tumbukan Partikel 2D (PhET) & Lab Virtual 3 Eksperimen',
+      'Kuis Latihan Modul 2 (5 Soal Pilihan Ganda)'
+    ]
+  },
+  3: {
+    badge: 'Analisis Matematis',
+    icon: '📊',
+    topics: [
+      'Hukum laju r = k[A]ᵐ[B]ⁿ dan penentuan satuan tetapan laju k',
+      'Menghitung orde reaksi dari data percobaan awal & grafik Orde 0, 1, 2',
+      'Solver 4 langkah & Prediktor Laju Reaksi Interaktif',
+      'Kuis Latihan Modul 3 (5 Soal Pilihan Ganda)'
+    ]
+  },
+  4: {
+    badge: 'Energetika & Industri',
+    icon: '⚡',
+    topics: [
+      'Diagram profil energi reaksi eksoterm vs endoterm & kompleks teraktivasi',
+      'Jalur reaksi alternatif berkatalis dan tahap penentu laju (RDS)',
+      'Penerapan kinetika kimia pada proses Haber-Bosch & enzim biologis',
+      'Kuis Latihan Modul 4 (5 Soal Pilihan Ganda)'
+    ]
+  },
+  5: {
+    badge: 'Evaluasi & Sertifikasi',
+    icon: '🎓',
+    topics: [
+      'Rekap hasil Evaluasi Komprehensif (20 Soal Level C3–C5)',
+      'Analisis diagnostik penguasaan konsep & rekomendasi remedial per bab',
+      'Kuis Sintesis Modul 5 (5 Soal) & Penerbitan Sertifikat Kelulusan Digital',
+      'Verifikasi ketuntasan belajar KKM (nilai minimal 70)'
+    ]
+  }
+};
+
 /**
  * HomePage Component - ChemVerse
- * Beranda utama ChemVerse untuk Kelas 11 SMA.
- * Seluruh Modul 1 s.d. Modul 5 dan Arena Kuis Interaktif dapat diakses setelah pengguna masuk (login).
+ * Dashboard utama pembelajaran Kinetika Kimia Kelas 11 SMA.
+ * Tanpa mode tamu — seluruh modul dan dashboard belajar mensyaratkan login.
  */
 export function HomePage({ onNavigate }) {
   const { progressPercent, isSubchapterComplete } = useCourseProgress();
@@ -24,55 +105,78 @@ export function HomePage({ onNavigate }) {
     }
   };
 
+  // Jika belum login, tampilkan gerbang masuk terpusat (tanpa mode tamu)
+  if (!isLoggedIn) {
+    return (
+      <div className="home-page-container">
+        <section className="hero-section hero-section--split" aria-labelledby="hero-title">
+          <div className="hero-main-col">
+            <div className="hero-badge-row hero-badge-row--left">
+              <Badge variant="primary" className="hero-tag">CHEMVERSE • KINETIKALAB 11</Badge>
+              <span className="hero-phase">Fase F • Kurikulum Merdeka</span>
+            </div>
+
+            <h1 id="hero-title" className="hero-main-title hero-main-title--left">
+              Kuasai Konsep <span className="highlight-text">Laju Reaksi Kimia</span> Secara Interaktif
+            </h1>
+
+            <p className="hero-description hero-description--left">
+              Platform pembelajaran digital Laju Reaksi Kimia SMA Kelas 11. Silakan masuk dengan
+              <strong> Akun Google</strong> atau <strong>Email</strong> Anda untuk mengakses dashboard,
+              peta konsep, Modul 1 sampai Modul 5, laboratorium virtual, dan kuis evaluasi.
+            </p>
+
+            <div className="hero-cta-center-login hero-cta-left">
+              <Button
+                variant="primary"
+                size="lg"
+                className="btn-hero-login-center"
+                onClick={() => onNavigate('login')}
+              >
+                🔐 Masuk ke ChemVerse (Email / Akun Google) →
+              </Button>
+              <p className="hero-login-subtext">
+                Akses belajar dan pencatatan skor tersedia setelah Anda masuk sebagai Siswa atau Guru.
+              </p>
+            </div>
+          </div>
+
+          <div className="hero-decor-col">
+            <ChemistryLabDecor />
+          </div>
+        </section>
+      </div>
+    );
+  }
+
   return (
     <div className="home-page-container">
-      {/* 1. HERO SECTION: Judul & Penjelasan Singkat */}
-      <section className="hero-section" aria-labelledby="hero-title">
-        <div className="hero-badge-row">
-          <Badge variant="primary" className="hero-tag">CHEMVERSE • KINETIKALAB 11</Badge>
-          <span className="hero-phase">Fase F • Kurikulum Merdeka</span>
-          {isLoggedIn ? (
-            <Badge variant="effective">Sesi Aktif: {currentUser?.name}</Badge>
-          ) : (
-            <Badge variant="cyan">Autentikasi Firebase Aktif</Badge>
-          )}
-        </div>
-
-        <h1 id="hero-title" className="hero-main-title">
-          Kuasai Konsep <span className="highlight-text">Laju Reaksi Kimia</span> Melalui Lembar Belajar Digital
-        </h1>
-
-        <p className="hero-description">
-          Media ajar kinetika kimia interaktif untuk SMA Kelas 11. Menjembatani pemahaman tingkat 
-          <strong> makroskopis</strong> (perubahan warna, waktu reaksi) dengan tingkat 
-          <strong> mikroskopis</strong> (tumbukan efektif partikel, orde reaksi, energi aktivasi) 
-          melalui alur bertahap yang mudah dipahami.
-        </p>
-
-        {/* TOMBOL UTAMA HERO: JIKA BELUM LOGIN TAMPILKAN TOMBOL LOGIN DI TENGAH */}
-        {!isLoggedIn ? (
-          <div className="hero-cta-center-login">
-            <Button
-              variant="primary"
-              size="lg"
-              className="btn-hero-login-center"
-              onClick={() => onNavigate('login')}
-            >
-              🔐 Masuk untuk Mulai Belajar (Email / Akun Google) →
-            </Button>
-            <p className="hero-login-subtext">
-              Masuk dengan akun siswa atau guru untuk membuka Modul 1 sampai Modul 5, laboratorium praktikum, dan kuis interaktif.
-            </p>
+      {/* 1. HERO DASHBOARD: Identitas, Animasi Kimia, & Progres */}
+      <section className="hero-section hero-section--split" aria-labelledby="hero-title">
+        <div className="hero-main-col">
+          <div className="hero-badge-row hero-badge-row--left">
+            <Badge variant="primary" className="hero-tag">DASHBOARD BELAJAR • CHEMVERSE</Badge>
+            <span className="hero-phase">Fase F • Kelas 11 SMA</span>
+            <Badge variant="effective">Aktif: {currentUser?.name}</Badge>
           </div>
-        ) : (
-          <div className="hero-cta-group">
+
+          <h1 id="hero-title" className="hero-main-title hero-main-title--left">
+            Dashboard Pembelajaran <span className="highlight-text">Laju Reaksi Kimia</span>
+          </h1>
+
+          <p className="hero-description hero-description--left">
+            Selamat datang di pusat kendali belajar kinetika kimia. Ikuti petunjuk penggunaan di bawah ini,
+            pelajari peta konsep, dan jelajahi Modul 1 hingga Modul 5 secara bertahap.
+          </p>
+
+          <div className="hero-cta-group hero-cta-group--left">
             <Button
               variant="primary"
               size="lg"
               className="btn-hero-start"
               onClick={() => onNavigate('modul-1')}
             >
-              🚀 Lanjut Belajar Modul 1
+              🚀 Mulai Belajar Modul 1
             </Button>
             <Button
               variant="primary"
@@ -80,7 +184,7 @@ export function HomePage({ onNavigate }) {
               className="btn-hero-quiz"
               onClick={() => onNavigate('kuis')}
             >
-              📝 Kuis Interaktif (10 Soal)
+              📝 Kuis Evaluasi (20 Soal C3–C5)
             </Button>
             <Button
               variant="secondary"
@@ -88,79 +192,197 @@ export function HomePage({ onNavigate }) {
               className="btn-hero-outline"
               onClick={handleScrollToModules}
             >
-              📋 Lihat 5 Modul Belajar
+              📋 Pilih Modul 1–5
             </Button>
           </div>
-        )}
 
-        {/* Hiasan Visual Kinetika Kimia Dinamis */}
-        <div className="hero-kinetic-decorations" aria-hidden="true">
-          <span className="kinetic-floating-pill k-pill-1">⚛️ r = −Δ[A]/Δt</span>
-          <span className="kinetic-floating-pill k-pill-2">🔥 E ≥ Eₐ (Tumbukan Efektif)</span>
-          <span className="kinetic-floating-pill k-pill-3">🧪 r = k[A]ᵐ[B]ⁿ</span>
-          <span className="kinetic-floating-pill k-pill-4">🫧 ΔT = +10°C ⇒ Laju × 2–3</span>
-          <span className="kinetic-floating-pill k-pill-5">⚡ Katalis ↓ Eₐ</span>
+          {/* Ringkasan Progres Belajar */}
+          <div className="hero-progress-card">
+            <div className="progress-info-row">
+              <span className="progress-title">Progres Ketuntasan Kursus Anda:</span>
+              <span className="progress-percentage">{progressPercent}%</span>
+            </div>
+            <ProgressBar percent={progressPercent} />
+            <div className="progress-meta">
+              <span>Progres tersimpan otomatis di akun &amp; perangkat Anda</span>
+              <span>Notasi Laju Reaksi Baku: r (M · s⁻¹)</span>
+            </div>
+          </div>
         </div>
 
-        {/* Ringkasan Progres Belajar */}
-        <div className="hero-progress-card">
-          <div className="progress-info-row">
-            <span className="progress-title">Progres Kelulusan Kursus Anda:</span>
-            <span className="progress-percentage">{progressPercent}%</span>
+        {/* Dekorasi Animasi Peralatan Lab Kimia */}
+        <div className="hero-decor-col">
+          <ChemistryLabDecor />
+        </div>
+      </section>
+
+      {/* 2. PETUNJUK PENGGUNAAN WEBSITE SECARA RUNTUT */}
+      <section className="usage-guide-section" aria-labelledby="guide-title">
+        <div className="section-title-wrap">
+          <span className="section-eyebrow">PANDUAN LANGKAH DEMI LANGKAH</span>
+          <h2 id="guide-title" className="section-main-title">Petunjuk Penggunaan Website Secara Runtut</h2>
+          <p className="section-lead-text">
+            Ikuti urutan belajar berikut agar pemahaman konsep makroskopis, mikroskopis, dan matematis laju reaksi terbentuk secara utuh:
+          </p>
+        </div>
+
+        <div className="usage-steps-grid">
+          {USAGE_STEPS.map((item) => (
+            <div key={item.step} className="usage-step-card">
+              <div className="usage-step-num" aria-hidden="true">0{item.step}</div>
+              <div className="usage-step-body">
+                <h3 className="usage-step-title">{item.title}</h3>
+                <p className="usage-step-desc">{item.desc}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 3. PETA KONSEP MATERI LAJU REAKSI */}
+      <section className="concept-map-section" aria-labelledby="concept-map-title">
+        <div className="section-title-wrap">
+          <span className="section-eyebrow">STRUKTUR PENGETAHUAN</span>
+          <h2 id="concept-map-title" className="section-main-title">Peta Konsep Materi Laju Reaksi</h2>
+          <p className="section-lead-text">
+            Klik setiap cabang pada peta konsep di bawah ini untuk langsung membuka modul terkait:
+          </p>
+        </div>
+
+        <div className="concept-map-canvas">
+          {/* Simpul Pusat Peta Konsep */}
+          <div className="cmap-root-wrapper">
+            <div className="cmap-root-node">
+              <span className="cmap-root-badge">TOPIK UTAMA FASE F</span>
+              <h3>LAJU REAKSI KIMIA (r)</h3>
+              <p>Perubahan konsentrasi pereaksi (−Δ[R]/Δt) atau hasil reaksi (+Δ[P]/Δt) per satuan waktu</p>
+            </div>
           </div>
-          <ProgressBar percent={progressPercent} />
-          <div className="progress-meta">
-            <span>Data tersimpan otomatis di peramban (Local-First)</span>
-            <span>Simbol Laju: r (Satuan: M · s⁻¹) • Tanpa Biaya</span>
+
+          <div className="cmap-connector-line" aria-hidden="true" />
+
+          {/* 5 Cabang Utama Peta Konsep */}
+          <div className="cmap-branches-grid">
+            <button type="button" className="cmap-branch-node" onClick={() => onNavigate('modul-1')}>
+              <span className="cmap-branch-tag">Modul 1 • Konsep &amp; Stoikiometri</span>
+              <h4>Cara Menyatakan Laju</h4>
+              <ul>
+                <li>Laju rata-rata vs sesaat (tangen)</li>
+                <li>Tanda (−) Reaktan &amp; (+) Produk</li>
+                <li>Perbandingan koefisien setara</li>
+              </ul>
+            </button>
+
+            <button type="button" className="cmap-branch-node" onClick={() => onNavigate('modul-2')}>
+              <span className="cmap-branch-tag">Modul 2 • Teori Tumbukan</span>
+              <h4>4 Faktor Penentu Laju</h4>
+              <ul>
+                <li>Orientasi tepat &amp; E ≥ Eₐ</li>
+                <li>Konsentrasi &amp; Luas Permukaan</li>
+                <li>Suhu &amp; Katalis (Lab Virtual)</li>
+              </ul>
+            </button>
+
+            <button type="button" className="cmap-branch-node" onClick={() => onNavigate('modul-3')}>
+              <span className="cmap-branch-tag">Modul 3 • Persamaan Laju</span>
+              <h4>Orde Reaksi &amp; Tetapan k</h4>
+              <ul>
+                <li>Hukum laju r = k[A]ᵐ[B]ⁿ</li>
+                <li>Grafik &amp; sifat Orde 0, 1, dan 2</li>
+                <li>Analisis data percobaan tabel</li>
+              </ul>
+            </button>
+
+            <button type="button" className="cmap-branch-node" onClick={() => onNavigate('modul-4')}>
+              <span className="cmap-branch-tag">Modul 4 • Energetika</span>
+              <h4>Energi Aktivasi &amp; Mekanisme</h4>
+              <ul>
+                <li>Kurva Eksoterm &amp; Endoterm</li>
+                <li>Kompleks teraktivasi &amp; jalur katalis</li>
+                <li>Tahap penentu laju &amp; industri</li>
+              </ul>
+            </button>
+
+            <button type="button" className="cmap-branch-node" onClick={() => onNavigate('modul-5')}>
+              <span className="cmap-branch-tag">Modul 5 • Evaluasi Akhir</span>
+              <h4>Penguasaan &amp; Sertifikasi</h4>
+              <ul>
+                <li>Uji komprehensif 20 soal C3–C5</li>
+                <li>Analisis diagnostik per modul</li>
+                <li>Sertifikat kelulusan resmi</li>
+              </ul>
+            </button>
           </div>
         </div>
       </section>
 
-      {/* 1.5 PITA FITUR KHAS KINETIKA KIMIA */}
-      <div className="kinetic-features-ribbon" role="region" aria-label="Sorotan Fitur Laboratorium">
-        <div className="ribbon-item">
-          <span className="ribbon-icon">🧪</span>
-          <div>
-            <strong>Lab Virtual 3 Eksperimen</strong>
-            <span>Effervescent, Uji Silang Na₂S₂O₃, H₂O₂ + Katalis</span>
-          </div>
+      {/* 4. TOMBOL & DAFTAR MODUL 1 S.D. 5 BESERTA INFORMASI MATERI */}
+      <section className="all-modules-section" ref={moduleSectionRef} aria-labelledby="modules-title">
+        <div className="section-title-wrap">
+          <span className="section-eyebrow">NAVIGASI MODUL PEMBELAJARAN</span>
+          <h2 id="modules-title" className="section-main-title">Pilih Modul Pembelajaran (Modul 1 s.d. Modul 5)</h2>
+          <p className="section-lead-text">
+            Setiap modul dilengkapi materi terstruktur, simulasi/visualisasi, dan <strong>kuis khusus 5 soal</strong> di akhir modul:
+          </p>
         </div>
-        <div className="ribbon-item">
-          <span className="ribbon-icon">⚛️</span>
-          <div>
-            <strong>Simulasi Tumbukan 2D</strong>
-            <span>PhET Diffusion & Tumbukan Efektif Mikroskopis</span>
-          </div>
-        </div>
-        <div className="ribbon-item">
-          <span className="ribbon-icon">📈</span>
-          <div>
-            <strong>Grafik Orde 0, 1, dan 2</strong>
-            <span>Visualisasi Kurva r vs [A] & Waktu Paruh</span>
-          </div>
-        </div>
-        <div className="ribbon-item">
-          <span className="ribbon-icon">👩‍🏫</span>
-          <div>
-            <strong>Panel Guru & Ekspor Nilai</strong>
-            <span>Manajemen Rombel/Kelompok & Unduh Nilai CSV</span>
-          </div>
-        </div>
-      </div>
 
-      {/* 2. BANNER SPESIAL KUIS INTERAKTIF */}
+        <div className="modules-catalog-grid">
+          {COURSE_CHAPTERS.map((module) => {
+            const pageTarget = `modul-${module.number}`;
+            const isCompleted = module.subchapters.every((s) => isSubchapterComplete(s.id));
+            const info = MODULE_LEARNING_INFO[module.number];
+
+            return (
+              <Card key={module.id} className="catalog-module-card">
+                <div className="catalog-card-header">
+                  <div className="catalog-badge-strip">
+                    <span className="catalog-mod-num">{info.icon} MODUL 0{module.number}</span>
+                    <Badge variant={isCompleted ? 'effective' : 'warning'}>
+                      {isCompleted ? '✓ Selesai' : info.badge}
+                    </Badge>
+                  </div>
+                  <h3 className="catalog-mod-title">{module.title}</h3>
+                  <p className="catalog-mod-desc">{module.description}</p>
+                </div>
+
+                <div className="catalog-subchapters-list">
+                  <span className="list-label">Yang Akan Dipelajari di Modul {module.number}:</span>
+                  <ul>
+                    {info.topics.map((topic) => (
+                      <li key={topic}>{topic}</li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="catalog-card-actions">
+                  <Button
+                    variant="primary"
+                    size="md"
+                    className="btn-open-catalog"
+                    onClick={() => onNavigate(pageTarget)}
+                  >
+                    Buka Modul {module.number} — {module.shortTitle} →
+                  </Button>
+                </div>
+              </Card>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* 5. BANNER KUIS EVALUASI MENYELURUH (20 SOAL C3-C5) */}
       <section className="quiz-highlight-banner" aria-labelledby="quiz-banner-title">
         <div className="quiz-banner-content">
           <div className="quiz-banner-badge">
             <span className="star-icon">⭐</span>
-            <span>ARENA EVALUASI BARU</span>
+            <span>EVALUASI KOMPREHENSIF • TINGKAT C3–C5</span>
           </div>
           <h2 id="quiz-banner-title" className="quiz-banner-title">
-            Kuis Interaktif Kinetika Kimia (10 Soal Pilihan Ganda)
+            Kuis Evaluasi Keseluruhan Laju Reaksi (20 Soal Pilihan Ganda)
           </h2>
           <p className="quiz-banner-desc">
-            Uji pemahaman Anda dengan umpan balik langsung, pembahasan kimia langkah demi langkah, 
-            dan klaim sertifikat kelulusan digital setelah menyelesaikan evaluasi!
+            Mengukur kemampuan penerapan (C3), analisis data &amp; grafik (C4), serta evaluasi mekanisme kimia (C5) 
+            dari seluruh Modul 1 sampai Modul 5 sebagai syarat penerbitan Sertifikat Kelulusan.
           </p>
         </div>
         <div className="quiz-banner-action">
@@ -168,165 +390,12 @@ export function HomePage({ onNavigate }) {
             variant="primary"
             size="lg"
             className="btn-banner-quiz"
-            onClick={() => onNavigate(isLoggedIn ? 'kuis' : 'login')}
+            onClick={() => onNavigate('kuis')}
           >
-            {isLoggedIn ? 'Mulai Kuis Sekarang (10 Soal) →' : '🔐 Masuk untuk Mengikuti Kuis →'}
+            Mulai Kuis 20 Soal (C3–C5) →
           </Button>
         </div>
       </section>
-
-      {/* 3. SASARAN PENGGUNA (USER PERSONA) */}
-      <section className="audience-section" aria-labelledby="audience-title">
-        <div className="section-title-wrap">
-          <span className="section-eyebrow">TARGET AUDIENCE</span>
-          <h2 id="audience-title" className="section-main-title">Sasaran Pengguna Platform</h2>
-          <p className="section-lead-text">
-            ChemVerse dirancang spesifik untuk mendukung proses belajar mengajar kimia di tingkat SMA:
-          </p>
-        </div>
-
-        <div className="audience-grid">
-          {/* Persona 1: Siswa SMA */}
-          <div className="audience-card student-persona">
-            <div className="persona-header">
-              <div className="persona-avatar student-avatar">🎓</div>
-              <div>
-                <h3 className="persona-role">Siswa Kelas 11 SMA</h3>
-                <span className="persona-stage">Fase F Kurikulum Merdeka</span>
-              </div>
-            </div>
-            <ul className="persona-benefits">
-              <li>
-                <strong>Visual & Tidak Membosankan:</strong> Memahami rumus laju reaksi (r) bukan dengan hafalan buta, 
-                melainkan lewat peraga grafik dan lembar kerja laboratorium terstruktur.
-              </li>
-              <li>
-                <strong>Akses Fleksibel di Ponsel:</strong> Tampilan responsif dengan ruang rumus yang lega, 
-                nyaman dibaca saat belajar mandiri di smartphone maupun laptop.
-              </li>
-              <li>
-                <strong>Alur Belajar Mandiri:</strong> Dilengkapi penanda progres otomatis untuk memeriksa 
-                pemahaman langkah demi langkah.
-              </li>
-            </ul>
-          </div>
-
-          {/* Persona 2: Guru Kimia */}
-          <div className="audience-card teacher-persona">
-            <div className="persona-header">
-              <div className="persona-avatar teacher-avatar">👩‍🏫</div>
-              <div>
-                <h3 className="persona-role">Guru Kimia SMA</h3>
-                <span className="persona-stage">Pendidik & Demonstrator Kelas</span>
-              </div>
-            </div>
-            <ul className="persona-benefits">
-              <li>
-                <strong>Media Peraga Digital:</strong> Mendemonstrasikan perbandingan laju reaksi dan hubungan koefisien 
-                di depan kelas tanpa perlu alat serta bahan kimia basah yang berbahaya.
-              </li>
-              <li>
-                <strong>Standar Capaian Pembelajaran:</strong> Selaras dengan materi esensial kinetika kimia Kurikulum Merdeka.
-              </li>
-              <li>
-                <strong>Praktis & Terintegrasi:</strong> Langsung masuk dengan Akun Google atau Email tanpa biaya langganan apapun.
-              </li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* 4. DAFTAR 5 MODUL LENGKAP CHEMVERSE */}
-      <section className="all-modules-section" ref={moduleSectionRef} aria-labelledby="modules-title">
-        <div className="section-title-wrap">
-          <span className="section-eyebrow">KURIKULUM KINETIKA LENGKAP</span>
-          <h2 id="modules-title" className="section-main-title">Daftar Modul Pembelajaran (Modul 1 s.d. 5)</h2>
-          <p className="section-lead-text">
-            {isLoggedIn
-              ? 'Seluruh modul telah terbuka dan siap dipelajari secara mendalam:'
-              : 'Pilihan modul hanya dapat diakses setelah siswa atau guru masuk (login) ke platform:'}
-          </p>
-        </div>
-
-        {/* JIKA BELUM LOGIN: TAMPILKAN GATE PENGUNCI DENGAN TOMBOL LOGIN DI TENGAH */}
-        {!isLoggedIn ? (
-          <div className="modules-locked-gate">
-            <div className="gate-lock-icon">🔒</div>
-            <h3 className="gate-title">Pilihan Modul Terkunci untuk Tamu</h3>
-            <p className="gate-desc">
-              Pilihan Modul 1 sampai Modul 5, simulasi partikel PhET, 3 eksperimen laboratorium virtual, 
-              dan kuis kinetika kimia hanya dapat dibuka setelah Anda masuk menggunakan <strong>Email</strong> atau <strong>Akun Google</strong>.
-            </p>
-            <div className="gate-center-action">
-              <Button
-                variant="primary"
-                size="lg"
-                className="btn-gate-login"
-                onClick={() => onNavigate('login')}
-              >
-                🔐 Masuk Sekarang untuk Membuka Seluruh Modul (Email / Google) →
-              </Button>
-            </div>
-            <div className="gate-preview-strip">
-              <span className="gate-pill">Modul 1: Konsep & Hubungan Koefisien (+/−)</span>
-              <span className="gate-pill">Modul 2: Teori Tumbukan & Lab Virtual (3 Eksperimen)</span>
-              <span className="gate-pill">Modul 3: Grafik Kinetika Orde 0, 1, 2 & Solver</span>
-              <span className="gate-pill">Modul 4: Diagram Profil Energi Kinetik (SVG)</span>
-              <span className="gate-pill">Modul 5: Rangkuman & Sertifikat Kelulusan</span>
-            </div>
-          </div>
-        ) : (
-          <div className="modules-catalog-grid">
-            {COURSE_CHAPTERS.map((module) => {
-              const pageTarget = `modul-${module.number}`;
-              const isCompleted = module.subchapters.every((s) => isSubchapterComplete(s.id));
-
-              return (
-                <Card key={module.id} className="catalog-module-card">
-                  <div className="catalog-card-header">
-                    <div className="catalog-badge-strip">
-                      <span className="catalog-mod-num">MODUL 0{module.number}</span>
-                      <Badge variant={isCompleted ? 'effective' : 'primary'}>
-                        {isCompleted ? '✓ Selesai' : 'Siap Dipelajari'}
-                      </Badge>
-                    </div>
-                    <h3 className="catalog-mod-title">{module.title}</h3>
-                    <p className="catalog-mod-desc">{module.description}</p>
-                  </div>
-
-                  <div className="catalog-subchapters-list">
-                    <span className="list-label">Rincian Materi:</span>
-                    <ul>
-                      {module.subchapters.slice(0, 3).map((sub) => (
-                        <li key={sub.id}>
-                          {sub.id} {sub.title}
-                        </li>
-                      ))}
-                      {module.subchapters.length > 3 && (
-                        <li className="more-item">+ {module.subchapters.length - 3} subbagian lainnya...</li>
-                      )}
-                    </ul>
-                  </div>
-
-                  <div className="catalog-card-actions">
-                    <Button
-                      variant="primary"
-                      size="md"
-                      className="btn-open-catalog"
-                      onClick={() => onNavigate(pageTarget)}
-                    >
-                      Buka Halaman Modul {module.number} →
-                    </Button>
-                  </div>
-                </Card>
-              );
-            })}
-          </div>
-        )}
-      </section>
-
-      {/* 5. RUANG RUMUS LEMBAR LABORATORIUM */}
-      <FormulaLabSheet />
     </div>
   );
 }

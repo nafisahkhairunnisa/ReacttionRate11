@@ -1,39 +1,48 @@
 /**
  * KinetiLab 11 - Design Tokens & Variables
- * Theme: Clean Academic Light Mode
+ * Theme Palette:
+ * - #5D688B (Indigo Slate Primary)
+ * - #F7A6A6 (Coral Blush Secondary)
+ * - #FFDCB7 (Warm Peach Cream Accent)
+ * - #FFF2EF (Soft Blush Ivory Background)
  */
 :root {
-  /* Primary & Brand */
-  --color-primary: #0284c7;        /* Biru Kimia Sains */
-  --color-primary-hover: #0369a1;
-  --color-primary-light: #e0f2fe;
-  --color-primary-subtle: #f0f9ff;
+  /* Primary & Brand (#5D688B) */
+  --color-primary: #5d688b;
+  --color-primary-hover: #495373;
+  --color-primary-light: #e8eaf2;
+  --color-primary-subtle: #f4f5fa;
 
-  /* Semantics */
-  --color-lab-cyan: #06b6d4;       /* Lab & Grafik Utama */
-  --color-lab-cyan-subtle: #ecfeff;
-  --color-effective: #10b981;      /* Emerald - Tumbukan Efektif / Benar */
-  --color-effective-subtle: #ecfdf5;
-  --color-warning: #f59e0b;        /* Amber - Ea / Peringatan */
-  --color-warning-subtle: #fffbeb;
-  --color-ineffective: #ef4444;    /* Rose - Tumbukan Tidak Efektif / Salah */
-  --color-ineffective-subtle: #fef2f2;
-  --color-catalyst: #8b5cf6;       /* Violet - Katalis */
-  --color-catalyst-subtle: #f5f3ff;
+  /* Semantics & Palette Accents */
+  --color-lab-cyan: #f7a6a6;       /* Coral Blush Accent */
+  --color-lab-cyan-subtle: #fde8e8;
+  --color-coral-text: #b85454;     /* High-contrast coral for text/badges */
+  --color-peach: #ffdcb7;          /* Warm Peach Cream */
+  --color-peach-subtle: #fff4e8;
+  --color-peach-text: #9c5b22;     /* High-contrast peach/amber for text */
 
-  /* Neutrals & Surfaces */
-  --color-bg-app: #f8fafc;
+  --color-effective: #3d8b6f;      /* Harmonized Sage Emerald - Benar / Efektif */
+  --color-effective-subtle: #ebf7f2;
+  --color-warning: #d9822b;        /* Harmonized Warm Amber - Ea / Peringatan */
+  --color-warning-subtle: #fff4e5;
+  --color-ineffective: #c95656;    /* Harmonized Coral Rose - Salah */
+  --color-ineffective-subtle: #fdecec;
+  --color-catalyst: #6c639e;       /* Harmonized Soft Indigo-Violet - Katalis */
+  --color-catalyst-subtle: #f2effa;
+
+  /* Neutrals & Surfaces (#FFF2EF Blush Ivory Theme) */
+  --color-bg-app: #fff2ef;
   --color-bg-surface: #ffffff;
   --color-bg-card: #ffffff;
-  --color-bg-elevated: #ffffff;
-  --color-border: #e2e8f0;
-  --color-border-subtle: #f1f5f9;
-  --color-border-strong: #cbd5e1;
+  --color-bg-elevated: #fff9f7;
+  --color-border: #edd6d1;
+  --color-border-subtle: #f7e6e2;
+  --color-border-strong: #d8b8b1;
 
   /* Typography Colors */
-  --color-text-main: #0f172a;
-  --color-text-muted: #475569;
-  --color-text-subtle: #94a3b8;
+  --color-text-main: #2b3245;
+  --color-text-muted: #525b76;
+  --color-text-subtle: #7c849c;
   --color-text-inverse: #ffffff;
 
   /* Typography Fonts */
@@ -41,10 +50,10 @@
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   /* Elevations & Shadows */
-  --shadow-sm: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
-  --shadow-md: 0 4px 6px -1px rgba(15, 23, 42, 0.07), 0 2px 4px -2px rgba(15, 23, 42, 0.05);
-  --shadow-lg: 0 10px 15px -3px rgba(15, 23, 42, 0.08), 0 4px 6px -4px rgba(15, 23, 42, 0.04);
-  --shadow-hover: 0 12px 20px -3px rgba(2, 132, 199, 0.12), 0 4px 6px -4px rgba(15, 23, 42, 0.04);
+  --shadow-sm: 0 1px 3px 0 rgba(93, 104, 139, 0.08);
+  --shadow-md: 0 4px 10px -1px rgba(93, 104, 139, 0.10), 0 2px 4px -2px rgba(93, 104, 139, 0.06);
+  --shadow-lg: 0 10px 22px -3px rgba(93, 104, 139, 0.14), 0 4px 6px -4px rgba(93, 104, 139, 0.06);
+  --shadow-hover: 0 12px 24px -3px rgba(93, 104, 139, 0.18), 0 4px 8px -4px rgba(247, 166, 166, 0.18);
 
   /* Radii */
   --radius-sm: 6px;
