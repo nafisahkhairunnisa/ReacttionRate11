@@ -1,10 +1,113 @@
 /**
  * ChemistryLabDecor Component - ChemVerse
- * Ilustrasi animasi peralatan laboratorium kimia (labu alas bulat, erlenmeyer,
- * tabung reaksi, botol reagen, gelembung & tetesan larutan) sesuai referensi gambar,
- * disesuaikan dengan Color Palette: #5D688B, #F7A6A6, #FFDCB7, #FFF2EF.
+ * Dekorasi animasi kimia ringan yang terinspirasi dari ilustrasi referensi pengguna:
+ * - variant="flasks": 3 labu reaksi bergelembung & uap hangat (untuk Hero Beranda)
+ * - variant="distillation": Rangkaian labu destilasi & pembakar (untuk Login / Lab)
+ * - variant="molecules": Ornamen molekul, tabung reaksi, & atom berputar ringan
+ * Seluruh warna disesuaikan dengan Color Palette: #5D688B, #F7A6A6, #FFDCB7, #FFF2EF.
  */
-export function ChemistryLabDecor({ compact = false }) {
+export function ChemistryLabDecor({ variant = 'flasks', compact = false }) {
+  if (variant === 'molecules') {
+    return (
+      <div
+        className={`chem-lab-decor-wrap chem-lab-decor-wrap--mini${compact ? ' chem-lab-decor-wrap--compact' : ''}`}
+        aria-hidden="true"
+      >
+        <svg className="chem-lab-svg" viewBox="0 0 220 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+          {/* Model Atom Berputar Ringan */}
+          <g className="lab-anim-orbit">
+            <ellipse cx="62" cy="72" rx="34" ry="13" transform="rotate(30 62 72)" stroke="#5D688B" strokeWidth="2.2" opacity="0.7" />
+            <ellipse cx="62" cy="72" rx="34" ry="13" transform="rotate(-30 62 72)" stroke="#F7A6A6" strokeWidth="2.2" opacity="0.85" />
+            <ellipse cx="62" cy="72" rx="34" ry="13" transform="rotate(90 62 72)" stroke="#5D688B" strokeWidth="2" opacity="0.55" />
+            <circle cx="62" cy="72" r="8" fill="#F7A6A6" stroke="#5D688B" strokeWidth="2" />
+            <circle cx="90" cy="56" r="4" fill="#5D688B" />
+            <circle cx="34" cy="88" r="4" fill="#FFDCB7" stroke="#5D688B" strokeWidth="1.5" />
+          </g>
+
+          {/* Rangkaian Molekul Ball-and-Stick */}
+          <g className="lab-anim-float-gentle">
+            <line x1="138" y1="54" x2="168" y2="38" stroke="#5D688B" strokeWidth="3" strokeLinecap="round" />
+            <line x1="168" y1="38" x2="192" y2="62" stroke="#5D688B" strokeWidth="3" strokeLinecap="round" />
+            <line x1="168" y1="38" x2="164" y2="82" stroke="#5D688B" strokeWidth="3" strokeLinecap="round" />
+            <circle cx="138" cy="54" r="9" fill="#FFDCB7" stroke="#5D688B" strokeWidth="2.4" />
+            <circle cx="168" cy="38" r="11" fill="#5D688B" stroke="#495373" strokeWidth="2.4" />
+            <circle cx="192" cy="62" r="8" fill="#F7A6A6" stroke="#5D688B" strokeWidth="2.2" />
+            <circle cx="164" cy="82" r="10" fill="#FFF2EF" stroke="#5D688B" strokeWidth="2.4" />
+          </g>
+
+          {/* Kartu Unsur Mini */}
+          <g className="lab-anim-tilt-soft">
+            <rect x="118" y="94" width="34" height="32" rx="7" fill="#FFDCB7" stroke="#5D688B" strokeWidth="2" />
+            <text x="135" y="114" textAnchor="middle" fill="#2B3245" fontSize="12" fontWeight="800" fontFamily="sans-serif">Eₐ</text>
+          </g>
+        </svg>
+      </div>
+    );
+  }
+
+  if (variant === 'distillation') {
+    return (
+      <div
+        className={`chem-lab-decor-wrap${compact ? ' chem-lab-decor-wrap--compact' : ''}`}
+        aria-hidden="true"
+      >
+        <svg className="chem-lab-svg" viewBox="0 0 320 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+          {/* Dudukan Dasar */}
+          <rect x="44" y="214" width="104" height="10" rx="4" fill="#E8EAF2" stroke="#5D688B" strokeWidth="2.5" />
+          <line x1="60" y1="202" x2="132" y2="202" stroke="#5D688B" strokeWidth="3" strokeLinecap="round" />
+
+          {/* Labu Kiri Berisi Cairan Soft Coral/Peach */}
+          <g className="lab-anim-float-gentle">
+            <rect x="82" y="88" width="28" height="36" rx="4" fill="#FFFFFF" stroke="#5D688B" strokeWidth="2.8" />
+            <rect x="78" y="84" width="36" height="8" rx="4" fill="#FFF2EF" stroke="#5D688B" strokeWidth="2.5" />
+            <circle cx="96" cy="156" r="46" fill="#FFFFFF" stroke="#5D688B" strokeWidth="2.8" />
+            <path d="M54 156 A42 42 0 0 0 138 156 Z" fill="#F7A6A6" opacity="0.82" />
+            <circle className="lab-bubble lab-bubble-1" cx="82" cy="172" r="5" fill="#FFF2EF" />
+            <circle className="lab-bubble lab-bubble-2" cx="108" cy="166" r="4" fill="#FFDCB7" />
+          </g>
+
+          {/* Gelas Ukur Tengah Tinggi */}
+          <rect x="148" y="42" width="36" height="162" rx="6" fill="#FFFFFF" fillOpacity="0.92" stroke="#5D688B" strokeWidth="2.8" />
+          <rect x="151" y="76" width="30" height="125" rx="3" fill="#5D688B" opacity="0.85" />
+          <line x1="150" y1="98" x2="163" y2="98" stroke="#FFF2EF" strokeWidth="2" />
+          <line x1="150" y1="122" x2="163" y2="122" stroke="#FFF2EF" strokeWidth="2" />
+          <line x1="150" y1="146" x2="163" y2="146" stroke="#FFF2EF" strokeWidth="2" />
+          <circle className="lab-bubble lab-bubble-3" cx="166" cy="64" r="4" fill="#F7A6A6" />
+
+          {/* Erlenmeyer Kanan + Nyala Api Pembakar */}
+          <g className="lab-anim-erlenmeyer">
+            <path
+              d="M214 82 L248 82 L248 112 L276 196 C279 205, 273 212, 264 212 L198 212 C189 212, 183 205, 186 196 L214 112 Z"
+              fill="#FFFFFF"
+              fillOpacity="0.92"
+              stroke="#5D688B"
+              strokeWidth="2.8"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M204 142 L258 142 L273 196 C275 202, 270 208, 263 208 L199 208 C192 208, 187 202, 189 196 Z"
+              fill="#FFDCB7"
+            />
+            <circle className="lab-bubble lab-bubble-1" cx="222" cy="176" r="5" fill="#FFF2EF" />
+            <circle className="lab-bubble lab-bubble-2" cx="242" cy="162" r="6" fill="#F7A6A6" opacity="0.85" />
+          </g>
+
+          {/* Lampu Pembakar Spiritus + Api Berkedip Lembut */}
+          <rect x="190" y="196" width="38" height="26" rx="5" fill="#5D688B" stroke="#495373" strokeWidth="2.2" />
+          <path
+            className="lab-anim-flame"
+            d="M209 170 C209 170, 219 182, 215 191 C212 196, 206 196, 203 191 C199 182, 209 170, 209 170 Z"
+            fill="#F7A6A6"
+            stroke="#5D688B"
+            strokeWidth="1.8"
+          />
+          <rect x="242" y="138" width="12" height="84" rx="2" fill="#E8EAF2" stroke="#5D688B" strokeWidth="2" />
+        </svg>
+      </div>
+    );
+  }
+
+  // Default variant="flasks": Terinspirasi ilustrasi 3 labu bergelembung & uap (Image 2) dengan palet warna
   return (
     <div
       className={`chem-lab-decor-wrap${compact ? ' chem-lab-decor-wrap--compact' : ''}`}
@@ -12,147 +115,113 @@ export function ChemistryLabDecor({ compact = false }) {
     >
       <svg
         className="chem-lab-svg"
-        viewBox="0 0 340 380"
+        viewBox="0 0 340 320"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
       >
         <defs>
           <linearGradient id="palIndigoGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#7782A6" />
+            <stop offset="0%" stopColor="#7581A6" />
             <stop offset="100%" stopColor="#5D688B" />
           </linearGradient>
-          <linearGradient id="palCoralGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#F9BDBD" />
+          <linearGradient id="palCoralGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#FBB9B9" />
             <stop offset="100%" stopColor="#F7A6A6" />
           </linearGradient>
           <linearGradient id="palPeachGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#FFE6CA" />
+            <stop offset="0%" stopColor="#FFE8CE" />
             <stop offset="100%" stopColor="#FFDCB7" />
-          </linearGradient>
-          <linearGradient id="palSoftBlend" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#F7A6A6" stopOpacity="0.85" />
-            <stop offset="100%" stopColor="#5D688B" stopOpacity="0.85" />
           </linearGradient>
         </defs>
 
-        {/* Latar Halo Halus */}
-        <circle cx="176" cy="185" r="138" fill="#FFF2EF" stroke="#F7A6A6" strokeWidth="1.5" strokeDasharray="6 6" opacity="0.85" />
-        <circle cx="176" cy="185" r="112" fill="#FFDCB7" opacity="0.22" />
+        {/* Halo Lembut Di Belakang Labu */}
+        <circle cx="170" cy="176" r="122" fill="#FFF2EF" stroke="#F7A6A6" strokeWidth="1.5" strokeDasharray="6 6" opacity="0.9" />
+        <circle cx="170" cy="176" r="96" fill="#FFDCB7" opacity="0.22" />
 
-        {/* 1. LABU ALAS BULAT (KANAN ATAS) — Cairan Indigo Slate #5D688B */}
+        {/* 1. LABU TENGAH TINGGI — Cairan Coral Blush (#F7A6A6) + Gelembung Naik */}
         <g className="lab-anim-flask-round">
-          {/* Leher labu */}
+          {/* Mulut & Leher Labu */}
+          <rect x="152" y="72" width="36" height="82" rx="6" fill="#FFFFFF" fillOpacity="0.9" stroke="#5D688B" strokeWidth="4.2" />
+          <rect x="144" y="66" width="52" height="12" rx="6" fill="#FFF2EF" stroke="#5D688B" strokeWidth="4" />
+          {/* Badan Bulat */}
+          <circle cx="170" cy="192" r="56" fill="#FFFFFF" fillOpacity="0.92" stroke="#5D688B" strokeWidth="4.5" />
+          {/* Cairan Coral */}
           <path
-            d="M148 28 L178 72 L152 92 L122 48 Z"
-            fill="#FFFFFF"
-            fillOpacity="0.82"
-            stroke="#5D688B"
-            strokeWidth="3.2"
-            strokeLinejoin="round"
+            d="M120 184 Q146 174 170 184 Q194 194 220 184 A51 51 0 0 1 120 184 Z"
+            fill="url(#palCoralGrad)"
           />
-          <ellipse cx="135" cy="38" rx="18" ry="7" transform="rotate(-38 135 38)" fill="#FFF2EF" stroke="#5D688B" strokeWidth="3.2" />
+          <circle cx="156" cy="212" r="9" fill="#E68A8A" opacity="0.65" />
+          <circle cx="186" cy="204" r="6" fill="#E68A8A" opacity="0.65" />
+          <path d="M132 198 A40 40 0 0 0 156 232" stroke="#FFF2EF" strokeWidth="4.5" strokeLinecap="round" />
 
-          {/* Bola labu */}
-          <circle cx="222" cy="118" r="68" fill="#FFFFFF" fillOpacity="0.85" stroke="#5D688B" strokeWidth="3.5" />
-          {/* Cairan bergelombang #5D688B */}
-          <path
-            className="lab-anim-liquid-wave"
-            d="M162 128 C185 112, 212 142, 240 124 C258 112, 275 116, 285 128 A64 64 0 0 1 162 128 Z"
-            fill="url(#palIndigoGrad)"
-            opacity="0.88"
-          />
-          {/* Highlight kaca */}
-          <path d="M250 72 A52 52 0 0 1 274 114" stroke="#FFF2EF" strokeWidth="5" strokeLinecap="round" opacity="0.9" />
-          {/* Gelembung melayang di dalam labu */}
-          <circle className="lab-bubble lab-bubble-1" cx="195" cy="108" r="6" fill="#FFDCB7" stroke="#5D688B" strokeWidth="1.8" />
-          <circle className="lab-bubble lab-bubble-2" cx="235" cy="96" r="4" fill="#F7A6A6" stroke="#5D688B" strokeWidth="1.5" />
+          {/* Gelembung keluar ke atas dari labu tengah */}
+          <circle className="lab-bubble lab-bubble-1" cx="170" cy="50" r="6.5" fill="#F7A6A6" />
+          <circle className="lab-bubble lab-bubble-2" cx="162" cy="26" r="5.5" fill="#F7A6A6" />
+          <circle className="lab-bubble lab-bubble-3" cx="186" cy="36" r="3.5" fill="#5D688B" opacity="0.7" />
+          <circle className="lab-bubble lab-bubble-2" cx="170" cy="108" r="4.5" fill="#F7A6A6" />
+          <circle className="lab-bubble lab-bubble-1" cx="175" cy="136" r="5" fill="#F7A6A6" />
         </g>
 
-        {/* 2. TABUNG REAKSI KIRI ATAS — Cairan Coral Blush #F7A6A6 */}
+        {/* 2. LABU KIRI DEPAN — Cairan Indigo Slate (#5D688B) + Gelembung */}
         <g className="lab-anim-tube-top">
-          <g transform="rotate(36 105 95)">
-            <rect x="86" y="18" width="38" height="148" rx="19" fill="#FFFFFF" fillOpacity="0.88" stroke="#5D688B" strokeWidth="3.4" />
-            <ellipse cx="105" cy="20" rx="22" ry="6" fill="#FFF2EF" stroke="#5D688B" strokeWidth="3" />
-            {/* Cairan coral */}
-            <path
-              d="M90 88 Q105 80 120 88 L120 144 A15 15 0 0 1 90 144 Z"
-              fill="url(#palCoralGrad)"
-            />
-            <line x1="96" y1="42" x2="96" y2="128" stroke="#FFF2EF" strokeWidth="3" strokeLinecap="round" opacity="0.8" />
-          </g>
-          {/* Gelembung keluar dari tabung atas */}
-          <circle className="lab-bubble lab-bubble-3" cx="62" cy="82" r="14" fill="#FFDCB7" fillOpacity="0.8" stroke="#5D688B" strokeWidth="2.2" />
-          <circle className="lab-bubble lab-bubble-1" cx="64" cy="106" r="6" fill="#F7A6A6" stroke="#5D688B" strokeWidth="1.8" />
+          <rect x="82" y="138" width="28" height="48" rx="5" fill="#FFFFFF" fillOpacity="0.92" stroke="#5D688B" strokeWidth="4" />
+          <rect x="75" y="132" width="42" height="11" rx="5.5" fill="#FFF2EF" stroke="#5D688B" strokeWidth="3.8" />
+          <circle cx="96" cy="222" r="42" fill="#FFFFFF" fillOpacity="0.94" stroke="#5D688B" strokeWidth="4.4" />
+          <path
+            d="M58 214 Q77 205 96 214 Q115 223 134 214 A38 38 0 0 1 58 214 Z"
+            fill="url(#palIndigoGrad)"
+          />
+          <circle cx="84" cy="238" r="6.5" fill="#495373" opacity="0.55" />
+          <circle cx="110" cy="232" r="5" fill="#495373" opacity="0.55" />
+          <path d="M68 228 A30 30 0 0 0 88 250" stroke="#FFF2EF" strokeWidth="4" strokeLinecap="round" />
+
+          {/* Gelembung labu kiri */}
+          <circle className="lab-bubble lab-bubble-2" cx="84" cy="112" r="6" fill="#5D688B" opacity="0.8" />
+          <circle className="lab-bubble lab-bubble-3" cx="102" cy="96" r="6.5" fill="#F7A6A6" />
+          <circle className="lab-bubble lab-bubble-1" cx="96" cy="162" r="4" fill="#5D688B" opacity="0.75" />
         </g>
 
-        {/* 3. BOTOL PIPET / REAGEN KANAN TENGAH — Campuran Coral + Indigo */}
-        <g className="lab-anim-bottle">
-          <g transform="rotate(38 228 210)">
-            {/* Ujung pipet */}
-            <path d="M219 124 C219 108, 228 100, 228 100 C228 100, 237 108, 237 124 Z" fill="#FFF2EF" stroke="#5D688B" strokeWidth="3" />
-            <rect x="213" y="124" width="30" height="14" rx="5" fill="#FFDCB7" stroke="#5D688B" strokeWidth="3" />
-            {/* Badan botol */}
-            <rect x="196" y="138" width="64" height="118" rx="18" fill="#FFFFFF" fillOpacity="0.9" stroke="#5D688B" strokeWidth="3.4" />
-            {/* Cairan lembut */}
-            <path
-              d="M200 185 Q228 175 256 185 L256 238 A14 14 0 0 1 242 252 L214 252 A14 14 0 0 1 200 238 Z"
-              fill="url(#palSoftBlend)"
-              opacity="0.82"
-            />
-            <line x1="208" y1="152" x2="208" y2="228" stroke="#FFF2EF" strokeWidth="3.5" strokeLinecap="round" />
-          </g>
-        </g>
-
-        {/* 4. LABU ERLENMEYER KIRI BAWAH — Cairan Warm Peach #FFDCB7 */}
+        {/* 3. LABU ERLENMEYER KANAN — Cairan Warm Peach (#FFDCB7) + Uap Hangat */}
         <g className="lab-anim-erlenmeyer">
           <path
-            d="M84 146 L122 142 L130 198 L178 268 C184 278, 178 292, 165 294 L82 304 C69 306, 61 293, 66 282 L94 202 Z"
+            d="M222 154 L250 154 L250 184 L286 254 C290 264, 282 276, 270 276 L202 276 C190 276, 182 264, 186 254 L222 184 Z"
             fill="#FFFFFF"
-            fillOpacity="0.9"
+            fillOpacity="0.94"
             stroke="#5D688B"
-            strokeWidth="3.5"
+            strokeWidth="4.4"
             strokeLinejoin="round"
           />
-          <ellipse cx="103" cy="144" rx="22" ry="5.5" transform="rotate(-7 103 144)" fill="#FFF2EF" stroke="#5D688B" strokeWidth="3" />
-          {/* Cairan Peach Cream */}
+          <rect x="214" y="148" width="44" height="11" rx="5.5" fill="#FFF2EF" stroke="#5D688B" strokeWidth="3.8" />
           <path
-            className="lab-anim-liquid-wave"
-            d="M82 232 Q118 220 148 232 L173 268 C178 276, 173 288, 162 289 L84 299 C74 300, 68 290, 72 281 Z"
+            d="M204 224 Q236 215 268 224 L282 254 C285 261, 279 270, 269 270 L203 270 C193 270, 187 261, 190 254 Z"
             fill="url(#palPeachGrad)"
           />
-          {/* Garis takaran */}
-          <line x1="90" y1="248" x2="104" y2="246" stroke="#5D688B" strokeWidth="2" strokeLinecap="round" opacity="0.55" />
-          <line x1="88" y1="264" x2="106" y2="262" stroke="#5D688B" strokeWidth="2" strokeLinecap="round" opacity="0.55" />
-          {/* Gelembung naik */}
-          <circle className="lab-bubble lab-bubble-2" cx="106" cy="204" r="7" fill="#F7A6A6" stroke="#5D688B" strokeWidth="2" />
-          <circle className="lab-bubble lab-bubble-1" cx="114" cy="222" r="3.5" fill="#FFDCB7" stroke="#5D688B" strokeWidth="1.6" />
-        </g>
+          <circle cx="222" cy="248" r="7" fill="#F2BE8A" opacity="0.75" />
+          <circle cx="250" cy="242" r="5" fill="#F2BE8A" opacity="0.75" />
+          <path d="M198 250 L207 262" stroke="#FFFFFF" strokeWidth="4" strokeLinecap="round" />
 
-        {/* 5. TABUNG REAKSI BAWAH MENUANG TETESAN — Cairan Indigo #5D688B */}
-        <g className="lab-anim-pour-tube">
-          <g transform="rotate(40 165 296)">
-            <rect x="148" y="216" width="34" height="132" rx="17" fill="#FFFFFF" fillOpacity="0.9" stroke="#5D688B" strokeWidth="3.4" />
-            <path
-              d="M153 230 Q165 238 177 230 L177 330 A12 12 0 0 1 153 330 Z"
-              fill="url(#palIndigoGrad)"
-              opacity="0.88"
-            />
-            <ellipse cx="165" cy="346" rx="19" ry="5.5" fill="#FFF2EF" stroke="#5D688B" strokeWidth="3" />
-          </g>
-          {/* Tetesan cairan animasi jatuh */}
+          {/* Uap Bergelombang Hangat di atas Erlenmeyer */}
           <path
-            className="lab-anim-droplet"
-            d="M126 322 C126 322, 134 342, 128 352 C123 360, 113 356, 114 347 C115 339, 126 322, 126 322 Z"
-            fill="#5D688B"
-            stroke="#495373"
-            strokeWidth="2"
+            className="lab-anim-steam"
+            d="M226 138 C220 130, 232 122, 226 114 C220 106, 232 98, 226 90"
+            stroke="#F2B880"
+            strokeWidth="4.5"
+            strokeLinecap="round"
+            fill="none"
           />
-          <circle className="lab-anim-droplet-mini" cx="136" cy="364" r="4.5" fill="#F7A6A6" stroke="#5D688B" strokeWidth="1.8" />
+          <path
+            className="lab-anim-steam lab-anim-steam-2"
+            d="M244 138 C238 130, 250 122, 244 114 C238 106, 250 98, 244 90"
+            stroke="#F7A6A6"
+            strokeWidth="4.5"
+            strokeLinecap="round"
+            fill="none"
+          />
         </g>
 
-        {/* Aksen Sparkle Molekul Kecil */}
-        <circle className="lab-bubble lab-bubble-3" cx="290" cy="210" r="5" fill="#F7A6A6" opacity="0.85" />
-        <circle className="lab-bubble lab-bubble-2" cx="44" cy="225" r="4" fill="#5D688B" opacity="0.6" />
+        {/* Bintang Kilau Halus */}
+        <path className="lab-bubble lab-bubble-3" d="M294 92 L297 99 L304 102 L297 105 L294 112 L291 105 L284 102 L291 99 Z" fill="#F7A6A6" opacity="0.75" />
+        <path className="lab-bubble lab-bubble-1" d="M46 138 L48 143 L53 145 L48 147 L46 152 L44 147 L39 145 L44 143 Z" fill="#5D688B" opacity="0.55" />
       </svg>
     </div>
   );

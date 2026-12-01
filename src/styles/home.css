@@ -6975,3 +6975,270 @@
   font-size: 0.88rem;
   color: var(--color-text-muted);
 }
+
+
+/* ==========================================================================
+   18. CONCEPT MAP TREE (IMAGE 1 STRUCTURE) & COMPACT DECOR ANIMATIONS
+   ========================================================================== */
+.guide-header-with-decor {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-lg);
+}
+
+.section-title-wrap--left {
+  text-align: left;
+  margin-bottom: 0;
+  flex: 1;
+}
+
+.guide-decor-slot {
+  flex-shrink: 0;
+}
+
+.chem-lab-decor-wrap--mini {
+  max-width: 170px;
+}
+
+.login-hero-split {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-lg);
+}
+
+.login-hero-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.login-hero-decor {
+  flex-shrink: 0;
+}
+
+@media (max-width: 720px) {
+  .guide-decor-slot,
+  .login-hero-decor {
+    display: none;
+  }
+}
+
+/* Additional SVG animations */
+.lab-anim-steam {
+  animation: labSteamWave 2.8s ease-in-out infinite;
+}
+
+.lab-anim-steam-2 {
+  animation-delay: 0.9s;
+}
+
+.lab-anim-flame {
+  transform-origin: 209px 192px;
+  animation: labFlameFlicker 1.4s ease-in-out infinite;
+}
+
+.lab-anim-orbit {
+  transform-origin: 62px 72px;
+  animation: labOrbitFloat 6s ease-in-out infinite;
+}
+
+.lab-anim-float-gentle {
+  animation: labFloatSlow 5s ease-in-out infinite;
+}
+
+.lab-anim-tilt-soft {
+  transform-origin: 135px 110px;
+  animation: labTiltFloat 4.5s ease-in-out infinite;
+}
+
+@keyframes labSteamWave {
+  0%, 100% { transform: translateY(0px); opacity: 0.85; }
+  50% { transform: translateY(-7px); opacity: 0.4; }
+}
+
+@keyframes labFlameFlicker {
+  0%, 100% { transform: scaleY(1) scaleX(1); opacity: 0.95; }
+  50% { transform: scaleY(1.12) scaleX(0.92); opacity: 0.78; }
+}
+
+@keyframes labOrbitFloat {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-4px) rotate(6deg); }
+}
+
+/* Concept Map Hierarchical Tree */
+.cmap-connector-stem {
+  width: 3px;
+  height: 24px;
+  background: linear-gradient(180deg, #5d688b, #f7a6a6);
+}
+
+.cmap-three-columns {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-md);
+  border-top: 3px solid #5d688b;
+  padding-top: var(--space-md);
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .cmap-three-columns {
+    grid-template-columns: 1fr;
+    border-top: none;
+    padding-top: 0;
+  }
+}
+
+.cmap-column-box {
+  background: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.cmap-node-btn {
+  width: 100%;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 0.5rem 0.75rem;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--color-text-main);
+  background: #ffffff;
+  cursor: pointer;
+  text-align: center;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+}
+
+.cmap-node-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+  border-color: #5d688b;
+}
+
+.cmap-node-primary {
+  background: #e8eaf2;
+  border-color: #5d688b;
+  color: #2b3245;
+}
+
+.cmap-node-peach {
+  background: #fff4e8;
+  border-color: #ffdcb7;
+  color: #5e3814;
+}
+
+.cmap-node-coral {
+  background: #fde8e8;
+  border-color: #f7a6a6;
+  color: #7d3232;
+}
+
+.cmap-node-soft {
+  background: #fff9f7;
+  border-color: var(--color-border);
+}
+
+.cmap-node-effective {
+  background: var(--color-effective-subtle);
+  border-color: var(--color-effective);
+  color: #215743;
+}
+
+.cmap-node-ineffective {
+  background: var(--color-ineffective-subtle);
+  border-color: #f7a6a6;
+  color: #8f3232;
+}
+
+.cmap-rel-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--color-text-subtle);
+  font-style: italic;
+  text-align: center;
+}
+
+.cmap-rel-bridge {
+  color: #5d688b;
+}
+
+.cmap-dual-pair {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.cmap-bi-arrow {
+  font-weight: 800;
+  color: #5d688b;
+  flex-shrink: 0;
+}
+
+.cmap-sub-stack {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.cmap-order-pills,
+.cmap-catalyst-split {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.3rem;
+  width: 100%;
+}
+
+.cmap-mini-pill {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.22rem 0.55rem;
+  border-radius: var(--radius-full);
+  background: #fff2ef;
+  border: 1px solid #edd6d1;
+  color: var(--color-text-muted);
+}
+
+.cmap-factors-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.cmap-outcome-box {
+  width: 100%;
+  padding: 0.42rem 0.55rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.cmap-outcome-box.effective {
+  background: #ebf7f2;
+  color: #215743;
+  border: 1px dashed var(--color-effective);
+}
+
+.cmap-outcome-box.ineffective {
+  background: #fdecec;
+  color: #8f3232;
+  border: 1px dashed #f7a6a6;
+}
