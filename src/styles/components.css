@@ -1,5 +1,6 @@
 /**
  * Common Components Styling (Buttons, Cards, Badges, Sliders)
+ * Palette: #5D688B, #F7A6A6, #FFDCB7, #FFF2EF
  */
 
 /* Cards */
@@ -52,9 +53,9 @@
   color: var(--color-text-inverse);
 }
 
-.btn-primary:hover {
+.btn-primary:hover:not(:disabled) {
   background: var(--color-primary-hover);
-  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
+  box-shadow: 0 4px 12px rgba(93, 104, 139, 0.3);
 }
 
 .btn-secondary {
@@ -63,9 +64,9 @@
   border-color: var(--color-border);
 }
 
-.btn-secondary:hover {
-  background: var(--color-border-subtle);
-  border-color: var(--color-border-strong);
+.btn-secondary:hover:not(:disabled) {
+  background: var(--color-bg-app);
+  border-color: var(--color-primary);
 }
 
 .btn-subtle {
@@ -73,8 +74,14 @@
   color: var(--color-primary-hover);
 }
 
-.btn-subtle:hover {
-  background: #bae6fd;
+.btn-subtle:hover:not(:disabled) {
+  background: #ffdcb7;
+  color: #2b3245;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
 }
 
 .btn-sm {
@@ -96,7 +103,7 @@
   gap: 0.35rem;
   font-size: 0.75rem;
   font-weight: 600;
-  padding: 0.25rem 0.6rem;
+  padding: 0.25rem 0.65rem;
   border-radius: var(--radius-full);
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -109,27 +116,29 @@
 
 .badge-cyan {
   background: var(--color-lab-cyan-subtle);
-  color: #0891b2;
+  color: var(--color-coral-text);
+  border: 1px solid rgba(247, 166, 166, 0.45);
 }
 
 .badge-effective {
   background: var(--color-effective-subtle);
-  color: #059669;
+  color: #2c6e56;
 }
 
 .badge-warning {
-  background: var(--color-warning-subtle);
-  color: #d97706;
+  background: var(--color-peach-subtle);
+  color: var(--color-peach-text);
+  border: 1px solid rgba(255, 220, 183, 0.8);
 }
 
 .badge-ineffective {
   background: var(--color-ineffective-subtle);
-  color: #dc2626;
+  color: #b84444;
 }
 
 .badge-catalyst {
   background: var(--color-catalyst-subtle);
-  color: #7c3aed;
+  color: #5b518c;
 }
 
 /* Progress Bar */
@@ -143,7 +152,7 @@
 
 .progress-bar-fill {
   height: 100%;
-  background: linear-gradient(90deg, var(--color-primary) 0%, var(--color-lab-cyan) 100%);
+  background: linear-gradient(90deg, var(--color-primary) 0%, #f7a6a6 55%, #ffdcb7 100%);
   border-radius: var(--radius-full);
   transition: width var(--transition-normal);
 }

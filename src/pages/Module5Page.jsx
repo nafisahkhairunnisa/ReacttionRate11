@@ -4,6 +4,7 @@ import { useAuth } from '../hooks/useAuth';
 import { getStorageItem, setStorageItem, STORAGE_KEYS } from '../utils/storage';
 import { Button } from '../components/common/Button';
 import { Badge } from '../components/common/Badge';
+import { ModuleQuiz } from '../components/chemistry/ModuleQuiz';
 
 /**
  * Module5Page Component - ChemVerse
@@ -69,7 +70,7 @@ export function Module5Page({ onNavigate }) {
             ← Ke Modul 4
           </Button>
           <Button variant="primary" size="sm" onClick={() => onNavigate('kuis')}>
-            📝 Buka Kuis (10 Soal) →
+            📝 Buka Kuis (20 Soal) →
           </Button>
         </div>
       </nav>
@@ -78,14 +79,14 @@ export function Module5Page({ onNavigate }) {
       <header className="module-page-hero">
         <div className="hero-badge-row">
           <Badge variant="primary">LKPD DIGITAL #05</Badge>
-          <Badge variant="cyan">Kelulusan & Sertifikasi</Badge>
+          <Badge variant="cyan">Kelulusan &amp; Sertifikasi</Badge>
           <span className="hero-time-estimate">⏱ Evaluasi Mandiri</span>
         </div>
         <h1 className="module-page-title">
-          Modul 5: Evaluasi Akhir & Klaim Sertifikat Kelulusan
+          Modul 5: Evaluasi Akhir &amp; Klaim Sertifikat Kelulusan
         </h1>
         <p className="module-page-desc">
-          Uji pemahaman komprehensif Anda melalui arena kuis 10 soal, tinjau analisis diagnostik per bab, 
+          Uji pemahaman komprehensif Anda melalui arena kuis 20 soal HOTS (C3–C5), kerjakan kuis latihan Modul 5, tinjau analisis diagnostik per bab, 
           dan klaim sertifikat digital kelulusan resmi ChemVerse.
         </p>
       </header>
@@ -129,6 +130,18 @@ export function Module5Page({ onNavigate }) {
               <span className="tab-label">Sertifikat Digital</span>
               {isSubchapterComplete('5.3') && <span className="tab-check">✓</span>}
             </button>
+
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === '5.4'}
+              className={`study-tab-btn ${activeTab === '5.4' ? 'active' : ''}`}
+              onClick={() => setActiveTab('5.4')}
+            >
+              <span className="tab-num">5.4</span>
+              <span className="tab-label">Kuis Modul 5 (5 Soal)</span>
+              {isSubchapterComplete('5.4') && <span className="tab-check">✓</span>}
+            </button>
           </div>
 
           <div className="study-content-panel">
@@ -151,9 +164,9 @@ export function Module5Page({ onNavigate }) {
 
                 <div className="subchapter-body">
                   <p>
-                    Ujian komprehensif terdiri atas <strong>10 soal pilihan ganda interaktif</strong> yang menguji 
-                    pemahaman Anda pada Modul 1 (Konsep & Stoikiometri Laju), Modul 2 (Teori Tumbukan & 4 Faktor), 
-                    Modul 3 (Persamaan Laju & Orde), serta Modul 4 (Energi Aktivasi & Katalis).
+                    Ujian komprehensif terdiri atas <strong>20 soal pilihan ganda berstandar HOTS (C3–C5)</strong> yang menguji 
+                    pemahaman Anda pada Modul 1 (Konsep &amp; Stoikiometri Laju), Modul 2 (Teori Tumbukan &amp; 4 Faktor), 
+                    Modul 3 (Persamaan Laju &amp; Orde), serta Modul 4 (Energi Aktivasi &amp; Katalis).
                   </p>
 
                   <div className="exam-card-cta">
@@ -180,7 +193,7 @@ export function Module5Page({ onNavigate }) {
                         className="btn-launch-quiz"
                         onClick={() => onNavigate('kuis')}
                       >
-                        📝 {bestScore !== null ? 'Kerjakan Ulang Kuis (10 Soal)' : 'Mulai Kerjakan Kuis Sekarang (10 Soal)'}
+                        📝 {bestScore !== null ? 'Kerjakan Ulang Kuis (20 Soal C3–C5)' : 'Mulai Kerjakan Kuis Sekarang (20 Soal C3–C5)'}
                       </Button>
                       <span className="exam-hint">
                         Dilengkapi pembahasan lengkap dan umpan balik langsung setelah submit.
@@ -324,7 +337,7 @@ export function Module5Page({ onNavigate }) {
                       </div>
                       <p style={{ margin: 0, fontSize: '0.92rem' }}>
                         {!hasValidScore
-                          ? 'Anda belum mengerjakan kuis evaluasi. Selesaikan kuis komprehensif 10 soal dengan nilai minimal 70 (Standar KKM) untuk menerbitkan dan mencetak sertifikat resmi.'
+                          ? 'Anda belum mengerjakan kuis evaluasi. Selesaikan kuis komprehensif 20 soal dengan nilai minimal 70 (Standar KKM) untuk menerbitkan dan mencetak sertifikat resmi.'
                           : `Nilai kuis Anda saat ini adalah ${bestScore}/100 (belum mencapai batas KKM minimal 70). Silakan ulangi kuis untuk memperbaiki nilai Anda.`}
                       </p>
                       <div>
@@ -447,8 +460,46 @@ export function Module5Page({ onNavigate }) {
                   <Button variant="secondary" onClick={() => setActiveTab('5.2')}>
                     ← Kembali ke Bagian 5.2
                   </Button>
+                  <Button variant="primary" onClick={() => setActiveTab('5.4')}>
+                    Lanjut ke Kuis Modul 5 (5 Soal) →
+                  </Button>
+                </div>
+              </article>
+            )}
+
+            {/* SUBBAB 5.4 KUIS MODUL 5 (5 SOAL) */}
+            {activeTab === '5.4' && (
+              <article className="subchapter-card">
+                <div className="subchapter-header">
+                  <div>
+                    <span className="section-label">Bagian 5.4 • Kuis Latihan Bab 5</span>
+                    <h3 className="section-heading">Kuis Modul 5: Sintesis &amp; Aplikasi Kinetika Kimia (5 Soal)</h3>
+                  </div>
+                  <button
+                    type="button"
+                    className={`check-completion-btn ${isSubchapterComplete('5.4') ? 'completed' : ''}`}
+                    onClick={() => toggleSubchapter('5.4')}
+                  >
+                    {isSubchapterComplete('5.4') ? '✓ Selesai Dipelajari' : 'Tandai Selesai'}
+                  </button>
+                </div>
+
+                <div className="subchapter-body">
+                  <ModuleQuiz
+                    moduleId="modul-5"
+                    moduleLabel="Modul 5"
+                    onCompleteQuiz={() => {
+                      if (!isSubchapterComplete('5.4')) toggleSubchapter('5.4');
+                    }}
+                  />
+                </div>
+
+                <div className="subchapter-footer">
+                  <Button variant="secondary" onClick={() => setActiveTab('5.3')}>
+                    ← Kembali ke Bagian 5.3
+                  </Button>
                   <Button variant="primary" onClick={() => onNavigate('home')}>
-                    🏠 Selesai & Kembali ke Beranda
+                    🏠 Selesai &amp; Kembali ke Dashboard
                   </Button>
                 </div>
               </article>

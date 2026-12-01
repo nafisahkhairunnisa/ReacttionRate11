@@ -13,7 +13,6 @@ import { Module5Page } from './pages/Module5Page';
 import { QuizPage } from './pages/QuizPage';
 import { LoginPage } from './pages/LoginPage';
 import { TeacherDashboardPage } from './pages/TeacherDashboardPage';
-import { Footer } from './components/layout/Footer';
 
 /**
  * Mendapatkan ID halaman awal dari hash URL peramban
@@ -158,8 +157,6 @@ function App() {
               <main className="app-main-content">
                 <AppContent currentPage={currentPage} navigateTo={navigateTo} />
               </main>
-
-              <Footer />
             </div>
           </div>
         </GamificationProvider>

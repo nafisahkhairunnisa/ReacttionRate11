@@ -10,7 +10,7 @@
 .site-sidebar {
   width: var(--active-sidebar-width, 264px);
   flex-shrink: 0;
-  background-color: #f9fafb;
+  background-color: #fff9f7;
   border-right: 1px solid var(--color-border);
   position: sticky;
   top: 0;
@@ -130,7 +130,7 @@
   align-items: center;
   justify-content: center;
   color: #ffffff;
-  box-shadow: 0 2px 6px rgba(2, 132, 199, 0.25);
+  box-shadow: 0 2px 6px rgba(93, 104, 139, 0.25);
   flex-shrink: 0;
 }
 
@@ -188,7 +188,7 @@
 }
 
 .sidebar-toggle-btn:hover {
-  background-color: #e2e8f0;
+  background-color: #edd6d1;
   color: var(--color-text-main);
 }
 
@@ -250,7 +250,7 @@
 }
 
 .sidebar-nav-btn:hover {
-  background-color: #eef2f6;
+  background-color: #f4e6e3;
 }
 
 .sidebar-nav-btn:focus-visible {
@@ -259,7 +259,7 @@
 }
 
 .sidebar-nav-btn.active {
-  background-color: #e2e8f0;
+  background-color: #edd6d1;
   color: var(--color-primary-hover);
   font-weight: 700;
 }
@@ -293,7 +293,7 @@
 .sidebar-footer {
   padding: 0.75rem;
   border-top: 1px solid var(--color-border);
-  background-color: #f9fafb;
+  background-color: #fff9f7;
   flex-shrink: 0;
 }
 
@@ -409,7 +409,7 @@
     height: 34px;
     border-radius: var(--radius-full);
     border: 1px solid var(--color-border);
-    background-color: #f1f5f9;
+    background-color: #f7eae6;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -755,8 +755,8 @@
    5. FEATURED MODULE 1 CARD
    ========================================================================== */
 .module-one-card {
-  border: 2px solid #bae6fd;
-  background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%);
+  border: 2px solid #f3c6c6;
+  background: linear-gradient(180deg, #ffffff 0%, #fff5f2 100%);
   padding: var(--space-xl);
   display: flex;
   flex-direction: column;
@@ -874,7 +874,7 @@
   flex-direction: column;
   gap: 0.5rem;
   padding-top: var(--space-sm);
-  border-top: 1px solid rgba(2, 132, 199, 0.15);
+  border-top: 1px solid rgba(93, 104, 139, 0.15);
 }
 
 .btn-start-module {
@@ -900,7 +900,7 @@
 }
 
 .lab-sheet-header {
-  background: linear-gradient(90deg, #0f172a 0%, #1e293b 100%);
+  background: linear-gradient(90deg, #2b3245 0%, #1e293b 100%);
   color: #ffffff;
   padding: 0.85rem var(--space-xl);
   display: flex;
@@ -963,7 +963,7 @@
 
 /* Kotak Rumus Utama */
 .formula-display-card {
-  background-color: #f8fafc;
+  background-color: #fff2ef;
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-lg);
   padding: var(--space-xl) var(--space-lg);
@@ -1168,7 +1168,7 @@
 }
 
 .reaction-box {
-  background-color: #f1f5f9;
+  background-color: #f7eae6;
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-md);
   padding: 0.75rem 1.25rem;
@@ -1190,8 +1190,8 @@
 }
 
 .stoichiometry-equation-box {
-  background-color: #f0f9ff;
-  border: 1px solid #bae6fd;
+  background-color: #fff5f2;
+  border: 1px solid #f3c6c6;
   border-radius: var(--radius-md);
   padding: 1rem 1.25rem;
   display: flex;
@@ -1271,7 +1271,7 @@
   font-size: 1.25rem;
   font-weight: 700;
   color: var(--color-text-main);
-  background-color: #f8fafc;
+  background-color: #fff2ef;
   padding: 0.75rem 1rem;
   border-radius: var(--radius-md);
   border-left: 4px solid var(--color-primary);
@@ -1310,7 +1310,7 @@
 
 .chip-product {
   background-color: var(--color-lab-cyan-subtle);
-  color: #0891b2;
+  color: #b85454;
 }
 
 .chip-sep {
@@ -1319,7 +1319,7 @@
 }
 
 .calculation-box {
-  background-color: #f8fafc;
+  background-color: #fff2ef;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   padding: 0.85rem 1.15rem;
@@ -1383,7 +1383,7 @@
   background-color: var(--color-bg-surface);
   border: 2px solid var(--color-primary);
   border-radius: var(--radius-xl);
-  box-shadow: 0 10px 25px -5px rgba(2, 132, 199, 0.15);
+  box-shadow: 0 10px 25px -5px rgba(93, 104, 139, 0.15);
   overflow: hidden;
   animation: fadeIn 0.25s ease-out;
 }
@@ -1394,7 +1394,7 @@
 }
 
 .study-header-banner {
-  background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+  background: linear-gradient(135deg, #5d688b 0%, #495373 100%);
   color: #ffffff;
   padding: var(--space-xl);
   display: flex;
@@ -1427,7 +1427,7 @@
 
 .study-module-subtitle {
   font-size: 0.95rem;
-  color: #e0f2fe;
+  color: #e8eaf2;
   margin: 0;
   line-height: 1.5;
 }
@@ -1446,7 +1446,7 @@
 /* Navigasi Tab Belajar */
 .study-tabs-nav {
   display: flex;
-  background-color: #f1f5f9;
+  background-color: #f7eae6;
   border-bottom: 1px solid var(--color-border);
   overflow-x: auto;
 }
@@ -1580,7 +1580,7 @@
 }
 
 .concept-callout.info {
-  background-color: #f0f9ff;
+  background-color: #fff5f2;
   border-left: 4px solid var(--color-primary);
 }
 
@@ -1618,7 +1618,7 @@
 }
 
 .compare-box {
-  background-color: #f8fafc;
+  background-color: #fff2ef;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   padding: 1rem;
@@ -1679,7 +1679,7 @@
 }
 
 .rate-card {
-  background-color: #f8fafc;
+  background-color: #fff2ef;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   padding: 1rem;
@@ -1755,7 +1755,7 @@
 /* Interactive Calc Module (1.3) */
 .interactive-calc-module {
   background-color: #ffffff;
-  border: 2px solid #bae6fd;
+  border: 2px solid #f3c6c6;
   border-radius: var(--radius-lg);
   padding: var(--space-lg);
   display: flex;
@@ -1874,7 +1874,7 @@
   display: flex;
   align-items: flex-start;
   gap: 0.75rem;
-  background-color: #f8fafc;
+  background-color: #fff2ef;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   padding: 0.85rem 1rem;
@@ -1983,7 +1983,7 @@
   gap: 0.35rem;
   font-size: 0.75rem;
   font-weight: 700;
-  background-color: #f1f5f9;
+  background-color: #f7eae6;
   color: #64748b;
   padding: 0.2rem 0.65rem;
   border-radius: var(--radius-full);
@@ -2009,7 +2009,7 @@
 }
 
 .locked-features-box {
-  background-color: #f8fafc;
+  background-color: #fff2ef;
   border: 1px solid var(--color-border-subtle);
   border-radius: var(--radius-md);
   padding: 0.85rem 1rem;
@@ -2142,7 +2142,7 @@
 }
 
 .badge-dot.green { background-color: #10b981; }
-.badge-dot.blue { background-color: #0284c7; }
+.badge-dot.blue { background-color: #5d688b; }
 .badge-dot.purple { background-color: #8b5cf6; }
 
 .footer-bottom {
@@ -2539,7 +2539,7 @@
 /* Visual Equation Box in Subchapter 1.3 */
 .stoichiometry-visual-box {
   background-color: #ffffff;
-  border: 1px solid #bae6fd;
+  border: 1px solid #f3c6c6;
   border-radius: var(--radius-md);
   padding: 1.25rem;
   display: flex;
@@ -2715,7 +2715,7 @@
 
 /* Quiz Highlight Banner on Home */
 .quiz-highlight-banner {
-  background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+  background: linear-gradient(135deg, #5d688b 0%, #495373 100%);
   border-radius: var(--radius-xl);
   padding: var(--space-xl);
   color: #ffffff;
@@ -2723,7 +2723,7 @@
   justify-content: space-between;
   align-items: center;
   gap: var(--space-xl);
-  box-shadow: 0 10px 25px -5px rgba(2, 132, 199, 0.25);
+  box-shadow: 0 10px 25px -5px rgba(93, 104, 139, 0.25);
   flex-wrap: wrap;
 }
 
@@ -2757,21 +2757,21 @@
 
 .quiz-banner-desc {
   font-size: 0.95rem;
-  color: #e0f2fe;
+  color: #e8eaf2;
   line-height: 1.55;
   margin: 0;
 }
 
 .btn-banner-quiz {
   background-color: #ffffff;
-  color: #0284c7;
+  color: #5d688b;
   font-weight: 700;
   white-space: nowrap;
 }
 
 .btn-banner-quiz:hover {
-  background-color: #f0f9ff;
-  color: #0369a1;
+  background-color: #fff5f2;
+  color: #495373;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
@@ -2831,7 +2831,7 @@
 }
 
 .catalog-subchapters-list {
-  background-color: #f8fafc;
+  background-color: #fff2ef;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   padding: 0.75rem;
@@ -2887,7 +2887,7 @@
 }
 
 .chem-data-table th {
-  background-color: #f1f5f9;
+  background-color: #f7eae6;
   color: var(--color-text-main);
   font-weight: 700;
 }
@@ -2898,8 +2898,8 @@
 }
 
 .highlight-table tr.row-active td {
-  background-color: #f0f9ff;
-  border-color: #bae6fd;
+  background-color: #fff5f2;
+  border-color: #f3c6c6;
 }
 
 .table-responsive {
@@ -2971,7 +2971,7 @@
 }
 
 .curve-property-box {
-  background-color: #f8fafc;
+  background-color: #fff2ef;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   padding: 0.65rem 0.85rem;
@@ -3011,11 +3011,11 @@
   background-color: var(--color-primary);
   border-color: var(--color-primary);
   color: #ffffff;
-  box-shadow: 0 2px 6px rgba(2, 132, 199, 0.25);
+  box-shadow: 0 2px 6px rgba(93, 104, 139, 0.25);
 }
 
 .solver-step-display {
-  background-color: #f8fafc;
+  background-color: #fff2ef;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   padding: var(--space-lg);
@@ -3036,7 +3036,7 @@
 
 .calc-callout {
   background-color: #ffffff;
-  border: 1px solid #bae6fd;
+  border: 1px solid #f3c6c6;
   border-radius: var(--radius-md);
   padding: 0.85rem 1.15rem;
   display: flex;
@@ -3079,7 +3079,7 @@
 
 .chem-number-input:focus {
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+  box-shadow: 0 0 0 3px rgba(93, 104, 139, 0.15);
 }
 
 .chem-number-input.input-error {
@@ -3201,7 +3201,7 @@
 .energy-profile-svg {
   width: 100%;
   height: auto;
-  background-color: #f8fafc;
+  background-color: #fff2ef;
   border: 1px solid var(--color-border-subtle);
   border-radius: var(--radius-md);
 }
@@ -3210,7 +3210,7 @@
   font-size: 0.85rem;
   color: var(--color-text-muted);
   line-height: 1.5;
-  background-color: #f1f5f9;
+  background-color: #f7eae6;
   padding: 0.75rem 1rem;
   border-radius: var(--radius-md);
 }
@@ -3245,7 +3245,7 @@
 
 /* Exam CTA & Diagnostics in Modul 5 */
 .exam-card-cta {
-  background-color: #f8fafc;
+  background-color: #fff2ef;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   padding: var(--space-xl);
@@ -3366,12 +3366,12 @@
 
 .cert-text-input:focus {
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+  box-shadow: 0 0 0 3px rgba(93, 104, 139, 0.15);
 }
 
 .certificate-frame {
   background: #ffffff;
-  border: 8px solid #0f172a;
+  border: 8px solid #2b3245;
   border-radius: var(--radius-lg);
   padding: var(--space-xl);
   box-shadow: 0 15px 35px -5px rgba(0, 0, 0, 0.15);
@@ -3381,7 +3381,7 @@
 }
 
 .cert-inner-border {
-  border: 2px dashed #0284c7;
+  border: 2px dashed #5d688b;
   padding: var(--space-xl);
   display: flex;
   flex-direction: column;
@@ -3395,7 +3395,7 @@
   position: absolute;
   font-size: 6.5rem;
   font-weight: 900;
-  color: rgba(2, 132, 199, 0.04);
+  color: rgba(93, 104, 139, 0.04);
   letter-spacing: 0.15em;
   pointer-events: none;
   top: 50%;
@@ -3421,7 +3421,7 @@
   font-size: 2rem;
   font-weight: 900;
   letter-spacing: 0.08em;
-  color: #0f172a;
+  color: #2b3245;
   margin: 0;
   text-transform: uppercase;
 }
@@ -3442,7 +3442,7 @@
 .cert-recipient-name {
   font-size: 2.25rem;
   font-weight: 800;
-  color: #0f172a;
+  color: #2b3245;
   text-decoration: underline;
   text-underline-offset: 8px;
   text-decoration-color: var(--color-primary);
@@ -3484,7 +3484,7 @@
 
 .detail-val {
   font-size: 1rem;
-  color: #0f172a;
+  color: #2b3245;
 }
 
 .cert-footer {
@@ -3507,14 +3507,14 @@
 .sign-line {
   width: 180px;
   height: 2px;
-  background-color: #0f172a;
+  background-color: #2b3245;
   margin-bottom: 0.35rem;
 }
 
 .sign-name {
   font-weight: 700;
   font-size: 0.9rem;
-  color: #0f172a;
+  color: #2b3245;
 }
 
 .sign-role {
@@ -3749,21 +3749,21 @@
 
 .option-choice-item:hover {
   border-color: var(--color-primary);
-  background-color: #f0f9ff;
+  background-color: #fff5f2;
   transform: translateY(-1px);
 }
 
 .option-choice-item.selected {
   border-color: var(--color-primary);
-  background-color: #e0f2fe;
-  box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.2);
+  background-color: #e8eaf2;
+  box-shadow: 0 0 0 2px rgba(93, 104, 139, 0.2);
 }
 
 .option-letter {
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background-color: #f1f5f9;
+  background-color: #f7eae6;
   color: var(--color-text-main);
   font-weight: 800;
   font-size: 0.95rem;
@@ -3923,7 +3923,7 @@
 }
 
 .review-answer-status {
-  background-color: #f8fafc;
+  background-color: #fff2ef;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   padding: 0.75rem 1rem;
@@ -4100,14 +4100,14 @@
 .btn-header-login:hover {
   background-color: var(--color-primary);
   color: #ffffff;
-  box-shadow: 0 2px 8px rgba(2, 132, 199, 0.25);
+  box-shadow: 0 2px 8px rgba(93, 104, 139, 0.25);
 }
 
 .user-profile-badge {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  background-color: #f1f5f9;
+  background-color: #f7eae6;
   border: 1px solid var(--color-border);
   padding: 0.25rem 0.6rem 0.25rem 0.4rem;
   border-radius: var(--radius-full);
@@ -4301,14 +4301,14 @@
 
 .role-tab-btn:hover {
   border-color: var(--color-primary);
-  background-color: #f0f9ff;
+  background-color: #fff5f2;
   transform: translateY(-1px);
 }
 
 .role-tab-btn.active {
   border-color: var(--color-primary);
-  background-color: #f0f9ff;
-  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+  background-color: #fff5f2;
+  box-shadow: 0 0 0 3px rgba(93, 104, 139, 0.15);
 }
 
 .role-tab-icon {
@@ -4384,7 +4384,7 @@
 .chem-text-input:focus,
 .chem-select-input:focus {
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+  box-shadow: 0 0 0 3px rgba(93, 104, 139, 0.15);
 }
 
 /* Avatar Picker */
@@ -4431,7 +4431,7 @@
 }
 
 .btn-quick-demo {
-  background-color: #f8fafc;
+  background-color: #fff2ef;
   color: var(--color-primary-hover);
   border: 1px dashed var(--color-primary);
 }
@@ -4582,7 +4582,7 @@
 
 .reset-success-banner {
   background-color: #ecfeff;
-  border: 1px solid #06b6d4;
+  border: 1px solid #f7a6a6;
   border-radius: var(--radius-md);
   padding: 0.75rem 1.25rem;
   font-size: 0.95rem;
@@ -4844,10 +4844,10 @@
   font-family: var(--font-mono, monospace);
   background: rgba(255, 255, 255, 0.9);
   backdrop-filter: blur(8px);
-  border: 1px solid rgba(2, 132, 199, 0.25);
+  border: 1px solid rgba(93, 104, 139, 0.25);
   border-radius: 9999px;
-  color: var(--color-primary-dark, #0369a1);
-  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.12);
+  color: var(--color-primary-dark, #495373);
+  box-shadow: 0 4px 14px rgba(93, 104, 139, 0.12);
   animation: floatPill 6s ease-in-out infinite alternate;
   user-select: none;
 }
@@ -4890,7 +4890,7 @@
   right: 1.25rem;
   animation-duration: 9s;
   animation-delay: 1.5s;
-  color: #0284c7;
+  color: #5d688b;
 }
 
 @keyframes floatPill {
@@ -4924,7 +4924,7 @@
   align-items: center;
   gap: 0.85rem;
   padding: 1rem 1.15rem;
-  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+  background: linear-gradient(135deg, #ffffff 0%, #fff2ef 100%);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
@@ -5013,7 +5013,7 @@
 }
 
 .phet-external-link:hover {
-  background: rgba(2, 132, 199, 0.2);
+  background: rgba(93, 104, 139, 0.2);
 }
 
 .phet-iframe-wrapper {
@@ -5039,7 +5039,7 @@
 
 .phet-guide-tips {
   margin-top: var(--space-lg);
-  background: #f8fafc;
+  background: #fff2ef;
   border-left: 4px solid var(--color-primary);
   padding: var(--space-md) var(--space-lg);
   border-radius: 0 var(--radius-md) var(--radius-md) 0;
@@ -5165,7 +5165,7 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: var(--space-md);
-  background: #f8fafc;
+  background: #fff2ef;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   padding: var(--space-md) var(--space-lg);
@@ -5188,7 +5188,7 @@
 }
 
 .exp-intro-banner code {
-  background: #e2e8f0;
+  background: #edd6d1;
   padding: 0.15rem 0.4rem;
   border-radius: 4px;
   font-size: 0.825rem;
@@ -5247,7 +5247,7 @@
   background: var(--color-primary);
   color: #ffffff;
   border-color: var(--color-primary);
-  box-shadow: 0 2px 6px rgba(2, 132, 199, 0.3);
+  box-shadow: 0 2px 6px rgba(93, 104, 139, 0.3);
 }
 
 .control-pill:disabled {
@@ -5262,7 +5262,7 @@
 }
 
 .stopwatch-display-card {
-  background: #0f172a;
+  background: #2b3245;
   color: #ffffff;
   padding: var(--space-lg);
   border-radius: var(--radius-lg);
@@ -5315,7 +5315,7 @@
 
 /* VISUALISASI GELAS BEKER (EXPERIMENT A) */
 .exp-visual-stage {
-  background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);
+  background: linear-gradient(180deg, #fff2ef 0%, #edd6d1 100%);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-xl);
   padding: var(--space-xl);
@@ -5376,7 +5376,7 @@
 .bubble {
   position: absolute;
   bottom: 10px;
-  color: #0284c7;
+  color: #5d688b;
   font-weight: 800;
   animation: bubbleRise 1.2s infinite ease-in;
   opacity: 0;
@@ -5391,7 +5391,7 @@
 
 .bubble-emission.furious .bubble {
   animation-duration: 0.6s;
-  color: #0369a1;
+  color: #495373;
 }
 
 @keyframes bubbleRise {
@@ -5430,7 +5430,7 @@
 .tablet-pieces {
   display: inline-block;
   background: #ffffff;
-  border: 1.5px dashed #0284c7;
+  border: 1.5px dashed #5d688b;
   padding: 0.25rem 0.55rem;
   border-radius: 8px;
   font-size: 0.725rem;
@@ -5496,7 +5496,7 @@
 .cross-mark-x {
   font-size: 5rem;
   font-weight: 900;
-  color: #0f172a;
+  color: #2b3245;
   user-select: none;
   z-index: 1;
 }
@@ -5586,7 +5586,7 @@
 .delivery-tube-line {
   font-size: 0.8rem;
   font-weight: 700;
-  color: #0284c7;
+  color: #5d688b;
   padding-bottom: 80px;
 }
 
@@ -5603,7 +5603,7 @@
   border: 3px solid #64748b;
   border-bottom: none;
   border-radius: 6px 6px 0 0;
-  background: #bae6fd;
+  background: #f3c6c6;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -5612,7 +5612,7 @@
 .gas-pocket {
   width: 100%;
   background: #ffffff;
-  border-bottom: 2px solid #0284c7;
+  border-bottom: 2px solid #5d688b;
   transition: height 0.1s linear;
   display: flex;
   align-items: center;
@@ -5622,7 +5622,7 @@
 .gas-label {
   font-size: 0.675rem;
   font-weight: 700;
-  color: #0284c7;
+  color: #5d688b;
   transform: rotate(-90deg);
   white-space: nowrap;
 }
@@ -5689,7 +5689,7 @@
 }
 
 .chem-data-table th {
-  background: #f8fafc;
+  background: #fff2ef;
   color: var(--color-text-main);
   font-weight: 700;
   text-align: left;
@@ -5706,7 +5706,7 @@
 .data-time {
   font-family: var(--font-mono, monospace);
   font-weight: 700;
-  color: #0369a1;
+  color: #495373;
 }
 
 .data-rate {
@@ -5726,8 +5726,8 @@
 .badge-med {
   font-size: 0.75rem;
   font-weight: 700;
-  color: #0369a1;
-  background: #e0f2fe;
+  color: #495373;
+  background: #e8eaf2;
   padding: 0.2rem 0.5rem;
   border-radius: 9999px;
 }
@@ -5774,7 +5774,7 @@
 }
 
 .order-chart-box {
-  background: var(--color-bg-app, #f8fafc);
+  background: var(--color-bg-app, #fff2ef);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   padding: 0.65rem;
@@ -5868,7 +5868,7 @@
 }
 
 .stat-metric-card {
-  background: #f8fafc;
+  background: #fff2ef;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   padding: var(--space-md);
@@ -5959,7 +5959,7 @@
 
 .class-badge-pill {
   display: inline-block;
-  background: #f1f5f9;
+  background: #f7eae6;
   border: 1px solid #cbd5e1;
   padding: 0.2rem 0.55rem;
   border-radius: 9999px;
@@ -6036,7 +6036,7 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.45rem 0.85rem;
-  background: #f8fafc;
+  background: #fff2ef;
   border: 1.5px solid var(--color-border);
   border-radius: 9999px;
   font-size: 0.875rem;
@@ -6067,7 +6067,7 @@
 
 .chip-action-btn:hover {
   color: var(--color-text-main);
-  background: #e2e8f0;
+  background: #edd6d1;
 }
 
 .chip-action-btn.delete:hover {
@@ -6165,14 +6165,14 @@
   font-size: 1.15rem !important;
   font-weight: 800 !important;
   border-radius: var(--radius-lg) !important;
-  box-shadow: 0 8px 24px rgba(2, 132, 199, 0.35) !important;
+  box-shadow: 0 8px 24px rgba(93, 104, 139, 0.35) !important;
   letter-spacing: 0.02em;
   transition: transform 0.2s ease, box-shadow 0.2s ease !important;
 }
 
 .btn-hero-login-center:hover {
   transform: translateY(-2px);
-  box-shadow: 0 12px 28px rgba(2, 132, 199, 0.45) !important;
+  box-shadow: 0 12px 28px rgba(93, 104, 139, 0.45) !important;
 }
 
 .hero-login-subtext {
@@ -6184,7 +6184,7 @@
 
 /* Modul Locked Gate (Saat Pengguna Belum Login) */
 .modules-locked-gate {
-  background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+  background: linear-gradient(180deg, #fff2ef 0%, #ffffff 100%);
   border: 2px dashed #93c5fd;
   border-radius: var(--radius-xl);
   padding: var(--space-2xl) var(--space-xl);
@@ -6207,7 +6207,7 @@
   background: #eff6ff;
   border: 1px solid #bfdbfe;
   border-radius: 50%;
-  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.15);
+  box-shadow: 0 4px 12px rgba(93, 104, 139, 0.15);
 }
 
 .gate-title {
@@ -6234,7 +6234,7 @@
   font-size: 1.05rem !important;
   font-weight: 700 !important;
   border-radius: var(--radius-lg) !important;
-  box-shadow: 0 6px 20px rgba(2, 132, 199, 0.3) !important;
+  box-shadow: 0 6px 20px rgba(93, 104, 139, 0.3) !important;
 }
 
 .gate-preview-strip {
@@ -6250,7 +6250,7 @@
   font-size: 0.775rem;
   font-weight: 600;
   color: #475569;
-  background: #f1f5f9;
+  background: #f7eae6;
   border: 1px solid #cbd5e1;
   padding: 0.35rem 0.75rem;
   border-radius: 9999px;
@@ -6311,7 +6311,7 @@
 }
 
 .btn-google-sign-in:hover:not(:disabled) {
-  background: #f8fafc;
+  background: #fff2ef;
   border-color: #94a3b8;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
   transform: translateY(-1px);
@@ -6359,7 +6359,7 @@
 .auth-mode-switch {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  background: #f1f5f9;
+  background: #f7eae6;
   padding: 4px;
   border-radius: var(--radius-lg);
   margin-bottom: var(--space-lg);
@@ -6475,4 +6475,503 @@
   0% { transform: scale(0.9) rotate(0deg); }
   50% { transform: scale(1.15) rotate(15deg); }
   100% { transform: scale(0.9) rotate(0deg); }
+}
+
+
+/* ==========================================================================
+   17. NEW PALETTE DASHBOARD, CONCEPT MAP, MODULE QUIZ & ANIMATED LAB DECOR
+   Palette: #5D688B | #F7A6A6 | #FFDCB7 | #FFF2EF
+   ========================================================================== */
+
+/* Split Hero Layout with Chemistry Illustration */
+.hero-section--split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(240px, 0.85fr);
+  align-items: center;
+  gap: var(--space-xl);
+  text-align: left;
+  background: linear-gradient(135deg, #ffffff 0%, #fff2ef 60%, #ffe6d5 100%);
+  border: 1.5px solid #edd6d1;
+}
+
+.hero-main-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.hero-badge-row--left {
+  justify-content: flex-start;
+}
+
+.hero-main-title--left {
+  text-align: left;
+  max-width: 100%;
+}
+
+.hero-description--left {
+  text-align: left;
+  max-width: 100%;
+}
+
+.hero-cta-group--left,
+.hero-cta-left {
+  justify-content: flex-start;
+  align-items: flex-start;
+}
+
+.hero-decor-col {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 900px) {
+  .hero-section--split {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .hero-main-col {
+    align-items: center;
+  }
+
+  .hero-badge-row--left,
+  .hero-cta-group--left,
+  .hero-cta-left {
+    justify-content: center;
+    align-items: center;
+  }
+
+  .hero-main-title--left,
+  .hero-description--left {
+    text-align: center;
+  }
+
+  .hero-decor-col {
+    order: -1;
+    max-width: 240px;
+    margin: 0 auto;
+  }
+}
+
+/* Animated Chemistry Glassware Decor */
+.chem-lab-decor-wrap {
+  width: 100%;
+  max-width: 310px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 12px 24px rgba(93, 104, 139, 0.14));
+}
+
+.chem-lab-decor-wrap--compact {
+  max-width: 180px;
+}
+
+.chem-lab-svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.lab-anim-flask-round {
+  transform-origin: 210px 115px;
+  animation: labFloatSlow 5.5s ease-in-out infinite;
+}
+
+.lab-anim-tube-top {
+  transform-origin: 105px 95px;
+  animation: labTiltFloat 4.8s ease-in-out infinite;
+}
+
+.lab-anim-erlenmeyer {
+  transform-origin: 115px 250px;
+  animation: labFloatSlow 6s ease-in-out infinite reverse;
+}
+
+.lab-anim-bottle {
+  transform-origin: 228px 210px;
+  animation: labTiltFloat 5.2s ease-in-out infinite 0.6s;
+}
+
+.lab-anim-pour-tube {
+  transform-origin: 165px 290px;
+  animation: labPourTilt 4.2s ease-in-out infinite;
+}
+
+.lab-bubble {
+  animation: labBubbleRise 3.2s ease-in-out infinite;
+}
+
+.lab-bubble-2 {
+  animation-duration: 2.6s;
+  animation-delay: 0.7s;
+}
+
+.lab-bubble-3 {
+  animation-duration: 3.8s;
+  animation-delay: 1.2s;
+}
+
+.lab-anim-droplet {
+  animation: labDropFall 2.4s ease-in infinite;
+}
+
+.lab-anim-droplet-mini {
+  animation: labDropFall 2.4s ease-in infinite 1.1s;
+}
+
+@keyframes labFloatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes labTiltFloat {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-5px) rotate(2.2deg); }
+}
+
+@keyframes labPourTilt {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-3.5deg) translateY(-3px); }
+}
+
+@keyframes labBubbleRise {
+  0%, 100% { transform: translateY(0px) scale(1); opacity: 0.9; }
+  50% { transform: translateY(-9px) scale(1.12); opacity: 0.65; }
+}
+
+@keyframes labDropFall {
+  0% { transform: translateY(-6px) scale(0.85); opacity: 0; }
+  30% { opacity: 1; }
+  85% { transform: translateY(12px) scale(1); opacity: 0.9; }
+  100% { transform: translateY(18px) scale(0.75); opacity: 0; }
+}
+
+/* Usage Guide (Petunjuk Runtut) */
+.usage-guide-section {
+  background: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-xl);
+  box-shadow: var(--shadow-sm);
+}
+
+.usage-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-md);
+  margin-top: var(--space-lg);
+}
+
+.usage-step-card {
+  background: var(--color-bg-app);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  transition: transform var(--transition-fast), border-color var(--transition-fast);
+}
+
+.usage-step-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-primary);
+}
+
+.usage-step-num {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-full);
+  background: linear-gradient(135deg, #5d688b 0%, #f7a6a6 100%);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.usage-step-title {
+  margin: 0 0 0.25rem 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--color-text-main);
+}
+
+.usage-step-desc {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+/* Concept Map (Peta Konsep Materi Laju Reaksi) */
+.concept-map-section {
+  background: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-xl);
+  box-shadow: var(--shadow-sm);
+}
+
+.concept-map-canvas {
+  margin-top: var(--space-lg);
+  background: linear-gradient(180deg, #fff9f7 0%, #fff2ef 100%);
+  border: 1.5px dashed #e2b8b3;
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl) var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.cmap-root-wrapper {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.cmap-root-node {
+  background: linear-gradient(135deg, #5d688b 0%, #495373 100%);
+  color: #ffffff;
+  padding: 1.1rem 1.75rem;
+  border-radius: var(--radius-lg);
+  text-align: center;
+  max-width: 520px;
+  box-shadow: 0 8px 20px rgba(93, 104, 139, 0.25);
+  border: 2px solid #ffdcb7;
+}
+
+.cmap-root-badge {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  background: #ffdcb7;
+  color: #2b3245;
+  padding: 0.18rem 0.6rem;
+  border-radius: var(--radius-full);
+  margin-bottom: 0.4rem;
+}
+
+.cmap-root-node h3 {
+  margin: 0 0 0.25rem 0;
+  font-size: 1.2rem;
+  color: #ffffff;
+}
+
+.cmap-root-node p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #f4f5fa;
+  line-height: 1.45;
+}
+
+.cmap-connector-line {
+  width: 3px;
+  height: 28px;
+  background: linear-gradient(180deg, #5d688b, #f7a6a6);
+}
+
+.cmap-branches-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-md);
+  border-top: 3px solid #f7a6a6;
+  padding-top: var(--space-md);
+}
+
+.cmap-branch-node {
+  background: #ffffff;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 1rem;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all var(--transition-fast);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  position: relative;
+}
+
+.cmap-branch-node:hover {
+  border-color: #5d688b;
+  background: #fff9f7;
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.cmap-branch-tag {
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: #b85454;
+  background: #fde8e8;
+  padding: 0.18rem 0.55rem;
+  border-radius: var(--radius-full);
+  align-self: flex-start;
+}
+
+.cmap-branch-node h4 {
+  margin: 0;
+  font-size: 0.98rem;
+  color: var(--color-text-main);
+  font-weight: 700;
+}
+
+.cmap-branch-node ul {
+  margin: 0;
+  padding-left: 1.05rem;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+
+/* Teacher Passcode Box in LoginPage */
+.teacher-passcode-box {
+  background: #fff4e8;
+  border: 1.5px solid #ffdcb7;
+  border-radius: var(--radius-lg);
+  padding: 1rem;
+  margin-bottom: var(--space-lg);
+}
+
+/* Per-Module 5-Question Quiz Box */
+.module-quiz-box {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.mod-quiz-top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.mod-quiz-heading {
+  margin: 0.4rem 0 0 0;
+  font-size: 1.15rem;
+  color: var(--color-text-main);
+}
+
+.mod-quiz-best-pill {
+  background: #fff4e8;
+  border: 1px solid #ffdcb7;
+  color: #9c5b22;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-full);
+  font-size: 0.84rem;
+}
+
+.mod-quiz-result-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-lg);
+  border: 1.5px solid;
+}
+
+.mod-quiz-result-banner.pass {
+  background: var(--color-effective-subtle);
+  border-color: var(--color-effective);
+  color: #215743;
+}
+
+.mod-quiz-result-banner.review {
+  background: #fff4e8;
+  border-color: #f7a6a6;
+  color: #2b3245;
+}
+
+.mod-quiz-questions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.mod-quiz-q-card {
+  background: #fff9f7;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 1.15rem;
+}
+
+.mod-quiz-q-card.is-correct {
+  border-color: var(--color-effective);
+  background: #f5fbf8;
+}
+
+.mod-quiz-q-card.is-wrong {
+  border-color: #f7a6a6;
+  background: #fff5f5;
+}
+
+.mod-quiz-q-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+}
+
+.mod-quiz-q-num {
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  letter-spacing: 0.04em;
+}
+
+.mod-quiz-q-text {
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--color-text-main);
+  margin: 0 0 0.9rem 0;
+  white-space: pre-line;
+  line-height: 1.55;
+}
+
+.mod-quiz-opt {
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
+}
+
+.mod-quiz-opt.opt-right {
+  border-color: var(--color-effective) !important;
+  background: var(--color-effective-subtle) !important;
+}
+
+.mod-quiz-opt.opt-wrong {
+  border-color: var(--color-ineffective) !important;
+  background: var(--color-ineffective-subtle) !important;
+}
+
+.mod-quiz-submit-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.mod-quiz-counter {
+  font-size: 0.88rem;
+  color: var(--color-text-muted);
 }

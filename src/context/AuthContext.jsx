@@ -21,13 +21,17 @@ import {
 /**
  * AuthProvider Component - ChemVerse
  * Mendukung autentikasi Firebase asli (Email & Google Sign-In)
- * dengan sinkronisasi profil Firestore serta fallback Local-First.
+ * dengan sinkronisasi profil Firestore. Mode tamu/demo telah dinonaktifkan.
  */
 export function AuthProvider({ children }) {
-  const [currentUser, setCurrentUser] = useState(() =>
-    getStorageItem(STORAGE_KEYS.AUTH, null)
-  );
-  // Initialize loading directly based on auth presence to avoid synchronous setState in effect
+  const [currentUser, setCurrentUser] = useState(() => {
+    const cached = getStorageItem(STORAGE_KEYS.AUTH, null);
+    // Pastikan hanya sesi terautentikasi Firebase yang valid yang dipulihkan
+    if (cached && cached.isFirebaseUser) {
+      return cached;
+    }
+    return null;
+  });
   const [authLoading, setAuthLoading] = useState(() => Boolean(auth));
   const [authError, setAuthError] = useState('');
 
@@ -59,7 +63,7 @@ export function AuthProvider({ children }) {
           }
         }
 
-        // Cek localStorage jika Firestore belum diset
+        // Cek localStorage jika ada pembaruan peran terbaru pada sesi yang sama
         const localCached = getStorageItem(STORAGE_KEYS.AUTH, null);
         if (localCached && localCached.id === firebaseUser.uid) {
           userRole = localCached.role || userRole;
@@ -85,14 +89,8 @@ export function AuthProvider({ children }) {
           setStorageItem(STORAGE_KEYS.PROFILE, { name: userObj.name });
         }
       } else {
-        // Jika tidak ada user Firebase yang login
-        const localCached = getStorageItem(STORAGE_KEYS.AUTH, null);
-        if (localCached && !localCached.isFirebaseUser) {
-          setCurrentUser(localCached);
-        } else {
-          setCurrentUser(null);
-          removeStorageItem(STORAGE_KEYS.AUTH);
-        }
+        setCurrentUser(null);
+        removeStorageItem(STORAGE_KEYS.AUTH);
       }
       setAuthLoading(false);
     });
@@ -101,14 +99,67 @@ export function AuthProvider({ children }) {
   }, []);
 
   // 2. Masuk dengan Email & Password Firebase
-  const loginWithEmail = async (email, password) => {
+  const loginWithEmail = async (email, password, role = 'siswa') => {
     setAuthError('');
     if (!auth) {
       throw new Error('Firebase Auth belum terhubung. Periksa konfigurasi .env Anda.');
     }
     try {
       const cred = await signInWithEmailAndPassword(auth, email, password);
-      return cred.user;
+      const user = cred.user;
+
+      let finalRole = role;
+      let finalClass = role === 'guru' ? 'Pendidik Kimia SMA' : 'XI MIPA 1';
+      let finalAvatar = role === 'guru' ? '👩‍🏫' : '🧪';
+
+      if (db) {
+        try {
+          const userDocRef = doc(db, 'users', user.uid);
+          const snap = await getDoc(userDocRef);
+          if (snap.exists()) {
+            const data = snap.data();
+            finalRole = role === 'guru' ? 'guru' : (data.role || role);
+            finalClass = data.className || finalClass;
+            finalAvatar = data.avatar || finalAvatar;
+          }
+          if (role === 'guru') {
+            await setDoc(
+              userDocRef,
+              {
+                uid: user.uid,
+                email: user.email,
+                name: user.displayName || user.email?.split('@')[0],
+                role: 'guru',
+                className: finalClass,
+                avatar: finalAvatar
+              },
+              { merge: true }
+            );
+          }
+        } catch (dbErr) {
+          console.warn('[Firestore Login Sync Warning]', dbErr);
+        }
+      }
+
+      const userObj = {
+        id: user.uid,
+        email: user.email || '',
+        name: user.displayName || user.email?.split('@')[0] || 'Pengguna ChemVerse',
+        role: finalRole,
+        className: finalClass,
+        avatar: finalAvatar,
+        photoURL: user.photoURL || null,
+        isFirebaseUser: true,
+        loggedInAt: new Date().toISOString()
+      };
+
+      setCurrentUser(userObj);
+      setStorageItem(STORAGE_KEYS.AUTH, userObj);
+      if (userObj.name) {
+        setStorageItem(STORAGE_KEYS.PROFILE, { name: userObj.name });
+      }
+
+      return userObj;
     } catch (err) {
       const friendlyMsg = getFriendlyErrorMessage(err);
       setAuthError(friendlyMsg);
@@ -126,10 +177,8 @@ export function AuthProvider({ children }) {
       const cred = await createUserWithEmailAndPassword(auth, email, password);
       const user = cred.user;
 
-      // Perbarui Display Name di Firebase Auth
       await updateProfile(user, { displayName });
 
-      // Simpan data profil ke Firestore
       if (db) {
         try {
           const userDocRef = doc(db, 'users', user.uid);
@@ -181,7 +230,6 @@ export function AuthProvider({ children }) {
       const result = await signInWithPopup(auth, googleProvider);
       const user = result.user;
 
-      // Periksa apakah user sudah punya dokumen profil di Firestore
       let finalRole = role;
       let finalClass = className;
       let finalAvatar = avatar;
@@ -192,12 +240,13 @@ export function AuthProvider({ children }) {
           const snap = await getDoc(userDocRef);
           if (snap.exists()) {
             const data = snap.data();
-            finalRole = data.role || role;
+            finalRole = role === 'guru' ? 'guru' : (data.role || role);
             finalClass = data.className || className;
             finalAvatar = data.avatar || avatar;
-          } else {
-            // Pengguna Google baru, buat dokumen profil awal
-            await setDoc(userDocRef, {
+          }
+          await setDoc(
+            userDocRef,
+            {
               uid: user.uid,
               email: user.email,
               name: user.displayName || user.email?.split('@')[0],
@@ -205,9 +254,10 @@ export function AuthProvider({ children }) {
               className: finalClass,
               avatar: finalAvatar,
               photoURL: user.photoURL,
-              createdAt: new Date().toISOString()
-            });
-          }
+              updatedAt: new Date().toISOString()
+            },
+            { merge: true }
+          );
         } catch (dbErr) {
           console.warn('[Firestore Google Profile Warning]', dbErr);
         }
@@ -239,24 +289,7 @@ export function AuthProvider({ children }) {
     }
   };
 
-  // 5. Masuk Mode Demo / Offline (Instan untuk pengujian)
-  const loginDemo = (userData) => {
-    const user = {
-      id: userData.id || `demo_${Date.now()}`,
-      name: userData.name || 'Siswa Kinetika',
-      role: userData.role || 'siswa',
-      className: userData.className || 'XI MIPA 1',
-      avatar: userData.avatar || '🧪',
-      isFirebaseUser: false,
-      loggedInAt: new Date().toISOString()
-    };
-    setCurrentUser(user);
-    setStorageItem(STORAGE_KEYS.AUTH, user);
-    setStorageItem(STORAGE_KEYS.PROFILE, { name: user.name });
-    return user;
-  };
-
-  // 6. Keluar (Logout)
+  // 5. Keluar (Logout)
   const logout = async () => {
     if (auth && currentUser?.isFirebaseUser) {
       try {
@@ -282,8 +315,6 @@ export function AuthProvider({ children }) {
         loginWithEmail,
         registerWithEmail,
         loginWithGoogle,
-        loginDemo,
-        login: loginDemo,
         logout
       }}
     >

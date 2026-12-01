@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useCourseProgress } from '../hooks/useCourseProgress';
 import { Button } from '../components/common/Button';
 import { Badge } from '../components/common/Badge';
+import { ModuleQuiz } from '../components/chemistry/ModuleQuiz';
 
 /**
  * Module4Page Component - ChemVerse
@@ -115,6 +116,18 @@ export function Module4Page({ onNavigate }) {
               <span className="tab-num">4.5</span>
               <span className="tab-label">Rangkuman Pembelajaran</span>
               {isSubchapterComplete('4.5') && <span className="tab-check">✓</span>}
+            </button>
+
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === '4.6'}
+              className={`study-tab-btn ${activeTab === '4.6' ? 'active' : ''}`}
+              onClick={() => setActiveTab('4.6')}
+            >
+              <span className="tab-num">4.6</span>
+              <span className="tab-label">Kuis Modul 4 (5 Soal)</span>
+              {isSubchapterComplete('4.6') && <span className="tab-check">✓</span>}
             </button>
           </div>
 
@@ -477,16 +490,16 @@ export function Module4Page({ onNavigate }) {
                   </div>
 
                   <div className="next-chapter-teaser">
-                    <div className="teaser-badge">EVALUASI AKHIR & SERTIFIKAT</div>
+                    <div className="teaser-badge">EVALUASI AKHIR &amp; SERTIFIKAT</div>
                     <h4>Siap Uji Pemahaman di Arena Kuis?</h4>
                     <p>
                       Anda telah menyelesaikan materi inti dari Modul 1 hingga Modul 4! 
-                      Sekarang Anda dapat menguji kemampuan melalui <strong>Kuis Interaktif 10 Soal</strong> 
+                      Sekarang Anda dapat mengerjakan kuis Modul 4 (5 soal), lalu mengikuti <strong>Kuis Evaluasi Komprehensif 20 Soal (C3–C5)</strong> 
                       dan mengklaim <strong>Sertifikat Digital</strong> di Modul 5.
                     </p>
                     <div className="teaser-status">
                       <Button variant="primary" size="sm" onClick={() => onNavigate('kuis')}>
-                        Mulai Kuis Interaktif (10 Soal) 📝 →
+                        Mulai Kuis Komprehensif (20 Soal C3–C5) 📝 →
                       </Button>
                     </div>
                   </div>
@@ -495,6 +508,44 @@ export function Module4Page({ onNavigate }) {
                 <div className="subchapter-footer">
                   <Button variant="secondary" onClick={() => setActiveTab('4.4')}>
                     ← Kembali ke Bagian 4.4
+                  </Button>
+                  <Button variant="primary" onClick={() => setActiveTab('4.6')}>
+                    Lanjut ke Kuis Modul 4 (5 Soal) →
+                  </Button>
+                </div>
+              </article>
+            )}
+
+            {/* SUBBAB 4.6 KUIS MODUL 4 (5 SOAL) */}
+            {activeTab === '4.6' && (
+              <article className="subchapter-card">
+                <div className="subchapter-header">
+                  <div>
+                    <span className="section-label">Bagian 4.6 • Kuis Latihan Bab 4</span>
+                    <h3 className="section-heading">Kuis Modul 4: Energi Aktivasi &amp; Mekanisme Reaksi (5 Soal)</h3>
+                  </div>
+                  <button
+                    type="button"
+                    className={`check-completion-btn ${isSubchapterComplete('4.6') ? 'completed' : ''}`}
+                    onClick={() => toggleSubchapter('4.6')}
+                  >
+                    {isSubchapterComplete('4.6') ? '✓ Selesai Dipelajari' : 'Tandai Selesai'}
+                  </button>
+                </div>
+
+                <div className="subchapter-body">
+                  <ModuleQuiz
+                    moduleId="modul-4"
+                    moduleLabel="Modul 4"
+                    onCompleteQuiz={() => {
+                      if (!isSubchapterComplete('4.6')) toggleSubchapter('4.6');
+                    }}
+                  />
+                </div>
+
+                <div className="subchapter-footer">
+                  <Button variant="secondary" onClick={() => setActiveTab('4.5')}>
+                    ← Kembali ke Bagian 4.5
                   </Button>
                   <Button variant="primary" onClick={() => onNavigate('modul-5')}>
                     Lanjut ke Halaman Modul 5 (Evaluasi Akhir) →

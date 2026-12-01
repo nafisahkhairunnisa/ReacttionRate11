@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useCourseProgress } from '../../hooks/useCourseProgress';
 import { FormulaRenderer } from '../chemistry/FormulaRenderer';
+import { ModuleQuiz } from '../chemistry/ModuleQuiz';
 import { Button } from '../common/Button';
 import { Badge } from '../common/Badge';
 
@@ -87,6 +88,18 @@ export function ModuleStudyView({ onClose }) {
           <span className="tab-num">1.4</span>
           <span className="tab-label">Rangkuman Pembelajaran</span>
           {isSubchapterComplete('1.4') && <span className="tab-check">✓</span>}
+        </button>
+
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === '1.5'}
+          className={`study-tab-btn ${activeTab === '1.5' ? 'active' : ''}`}
+          onClick={() => setActiveTab('1.5')}
+        >
+          <span className="tab-num">1.5</span>
+          <span className="tab-label">Kuis Modul 1 (5 Soal)</span>
+          {isSubchapterComplete('1.5') && <span className="tab-check">✓</span>}
         </button>
       </div>
 
@@ -460,12 +473,50 @@ export function ModuleStudyView({ onClose }) {
               <Button variant="secondary" onClick={() => setActiveTab('1.3')}>
                 ← Kembali ke Bagian 1.3
               </Button>
+              <Button variant="primary" onClick={() => setActiveTab('1.5')}>
+                Lanjut ke Kuis Modul 1 (5 Soal) →
+              </Button>
+            </div>
+          </article>
+        )}
+
+        {/* BAGIAN 1.5: KUIS MODUL 1 (5 SOAL) */}
+        {activeTab === '1.5' && (
+          <article className="subchapter-card">
+            <div className="subchapter-header">
+              <div>
+                <span className="section-label">Bagian 1.5 • Kuis Latihan Bab 1</span>
+                <h3 className="section-heading">Kuis Modul 1: Konsep &amp; Stoikiometri Laju Reaksi (5 Soal)</h3>
+              </div>
+              <button
+                type="button"
+                className={`check-completion-btn ${isSubchapterComplete('1.5') ? 'completed' : ''}`}
+                onClick={() => toggleSubchapter('1.5')}
+              >
+                {isSubchapterComplete('1.5') ? '✓ Selesai Dipelajari' : 'Tandai Selesai'}
+              </button>
+            </div>
+
+            <div className="subchapter-body">
+              <ModuleQuiz
+                moduleId="modul-1"
+                moduleLabel="Modul 1"
+                onCompleteQuiz={() => {
+                  if (!isSubchapterComplete('1.5')) toggleSubchapter('1.5');
+                }}
+              />
+            </div>
+
+            <div className="subchapter-footer">
+              <Button variant="secondary" onClick={() => setActiveTab('1.4')}>
+                ← Kembali ke Bagian 1.4
+              </Button>
               {onClose ? (
                 <Button variant="primary" onClick={onClose}>
-                  Selesai & Kembali ke Beranda
+                  Selesai &amp; Kembali ke Beranda
                 </Button>
               ) : (
-                <span className="footer-done-badge">✓ Modul 1 Siap Dipelajari Ulang Kapan Saja</span>
+                <span className="footer-done-badge">✓ Kuis Modul 1 Selesai Dikerjakan</span>
               )}
             </div>
           </article>

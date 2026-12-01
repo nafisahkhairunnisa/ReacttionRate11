@@ -6,13 +6,14 @@ import { Button } from '../components/common/Button';
 import { Badge } from '../components/common/Badge';
 
 // Versi soal — bump ini jika bank soal berubah agar attempt lama tidak bercampur
-const QUESTION_VERSION = 'v1';
+const QUESTION_VERSION = 'v2-20-c3c5';
 
 /**
  * QuizPage Component - ChemVerse
- * Halaman Kuis Interaktif 10 Soal Pilihan Ganda Kinetika Kimia Kelas 11 SMA.
- * Dilengkapi navigasi nomor soal, petunjuk rumus, umpan balik instan,
- * pembahasan kimia mendalam, penyimpanan skor lokal dengan riwayat attempt,
+ * Halaman Kuis Evaluasi Komprehensif 20 Soal Pilihan Ganda (Tingkat C3–C5)
+ * Kinetika Kimia Kelas 11 SMA.
+ * Dilengkapi navigasi nomor soal, petunjuk rumus, lencana level kognitif C3–C5,
+ * umpan balik instan, pembahasan kimia mendalam, penyimpanan draf & riwayat lokal,
  * dan integrasi poin XP.
  *
  * Fix S2-05-02: Draf disimpan per butir ke localStorage; riwayat tidak tertimpa.
@@ -165,11 +166,11 @@ export function QuizPage({ onNavigate }) {
             Beranda
           </button>
           <span className="breadcrumb-sep">/</span>
-          <span className="breadcrumb-current">Kuis Interaktif (10 Soal Pilihan Ganda)</span>
+          <span className="breadcrumb-current">Kuis Komprehensif (20 Soal C3–C5)</span>
         </div>
         <div className="page-nav-actions">
           <Button variant="secondary" size="sm" onClick={() => onNavigate('home')}>
-            ← Ke Beranda
+            ← Ke Dashboard
           </Button>
           <Button variant="secondary" size="sm" onClick={() => onNavigate('modul-5')}>
             Ke Modul 5 →
@@ -181,15 +182,15 @@ export function QuizPage({ onNavigate }) {
       <header className="quiz-page-hero">
         <div className="hero-badge-row">
           <Badge variant="primary">EVALUASI KOMPREHENSIF</Badge>
-          <Badge variant="cyan">10 Soal Pilihan Ganda</Badge>
+          <Badge variant="cyan">20 Soal Pilihan Ganda • Level C3–C5</Badge>
           <span className="hero-time-estimate">⏱ Tanpa Batas Waktu • Umpan Balik Instan</span>
         </div>
         <h1 className="quiz-page-title">
-          Kuis Interaktif: Laju Reaksi Kimia Kelas 11 SMA
+          Kuis Evaluasi Keseluruhan: Laju Reaksi Kimia (20 Soal C3–C5)
         </h1>
         <p className="quiz-page-desc">
-          Uji pemahaman Anda mengenai konsep laju reaksi (r), stoikiometri laju, teori tumbukan, 
-          faktor-faktor penentu, penentuan orde reaksi, dan diagram profil energi.
+          Uji kemampuan penerapan (C3), analisis data &amp; grafik (C4), serta evaluasi desain kinetika kimia (C5) 
+          mencakup seluruh Modul 1 sampai Modul 5.
         </p>
       </header>
 
@@ -244,22 +245,24 @@ export function QuizPage({ onNavigate }) {
             </div>
           </div>
 
-          {/* PEMBAHASAN LENGKAP TIAP SOAL (1-10) */}
+          {/* PEMBAHASAN LENGKAP TIAP SOAL (1-20) */}
           <div className="quiz-review-wrapper">
-            <h3 className="review-title">Pembahasan Mendalam Langkah demi Langkah (10 Soal)</h3>
+            <h3 className="review-title">Pembahasan Mendalam Langkah demi Langkah ({totalQuestions} Soal C3–C5)</h3>
             <div className="review-list">
               {QUIZ_QUESTIONS.map((q, index) => {
                 const userAns = selectedAnswers[q.id];
                 const isCorrect = userAns === q.correctAnswer;
+                const pointPerQuestion = Math.round(100 / totalQuestions);
                 return (
                   <article key={q.id} className={`review-item-card ${isCorrect ? 'correct' : 'incorrect'}`}>
                     <div className="review-item-header">
                       <div className="review-num-badge">
                         <span className="q-badge">Soal #{index + 1}</span>
+                        {q.level && <Badge variant="warning">Level {q.level}</Badge>}
                         <span className="q-cat">{q.category}</span>
                       </div>
                       <Badge variant={isCorrect ? 'effective' : 'ineffective'}>
-                        {isCorrect ? '✓ Jawaban Benar (+10)' : '✗ Jawaban Salah (0)'}
+                        {isCorrect ? `✓ Jawaban Benar (+${pointPerQuestion})` : '✗ Jawaban Salah (0)'}
                       </Badge>
                     </div>
 
@@ -325,6 +328,7 @@ export function QuizPage({ onNavigate }) {
             <div className="q-card-header">
               <div className="q-header-meta">
                 <span className="q-sequence">SOAL {currentIdx + 1} DARI {totalQuestions}</span>
+                {currentQ.level && <Badge variant="warning">Level {currentQ.level}</Badge>}
                 <Badge variant="cyan">{currentQ.category}</Badge>
               </div>
               <button

@@ -399,7 +399,7 @@ export function Header({
                     onClick={() => handleNav('kuis')}
                   >
                     <span className="sidebar-nav-icon" aria-hidden="true">📝</span>
-                    <span className="sidebar-nav-label">Kuis (10 Soal)</span>
+                    <span className="sidebar-nav-label">Kuis (20 Soal)</span>
                   </button>
                 </div>
               </>

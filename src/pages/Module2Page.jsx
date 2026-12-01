@@ -3,6 +3,7 @@ import { useCourseProgress } from '../hooks/useCourseProgress';
 import { Button } from '../components/common/Button';
 import { Badge } from '../components/common/Badge';
 import { VirtualLab } from '../components/chemistry/VirtualLab';
+import { ModuleQuiz } from '../components/chemistry/ModuleQuiz';
 
 /**
  * Module2Page Component - ChemVerse
@@ -138,6 +139,18 @@ export function Module2Page({ onNavigate }) {
               <span className="tab-num">2.7</span>
               <span className="tab-label">Rangkuman Pembelajaran</span>
               {isSubchapterComplete('2.7') && <span className="tab-check">✓</span>}
+            </button>
+
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === '2.8'}
+              className={`study-tab-btn ${activeTab === '2.8' ? 'active' : ''}`}
+              onClick={() => setActiveTab('2.8')}
+            >
+              <span className="tab-num">2.8</span>
+              <span className="tab-label">Kuis Modul 2 (5 Soal)</span>
+              {isSubchapterComplete('2.8') && <span className="tab-check">✓</span>}
             </button>
           </div>
 
@@ -454,19 +467,19 @@ export function Module2Page({ onNavigate }) {
                     <div className="check-item">
                       <span className="check-icon">✓</span>
                       <div>
-                        <strong>Tumbukan Efektif:</strong> Memerlukan orientasi ruang yang tepat serta energi kinetik partikel \(E \ge E_a\).
+                        <strong>Tumbukan Efektif:</strong> Memerlukan orientasi ruang yang tepat serta energi kinetik partikel <em>E</em> ≥ <em>E</em><sub>a</sub>.
                       </div>
                     </div>
                     <div className="check-item">
                       <span className="check-icon">✓</span>
                       <div>
-                        <strong>Konsentrasi & Luas Permukaan:</strong> Meningkatkan frekuensi tumbukan per detik antarpartikel pereaksi.
+                        <strong>Konsentrasi &amp; Luas Permukaan:</strong> Meningkatkan frekuensi tumbukan per detik antarpartikel pereaksi.
                       </div>
                     </div>
                     <div className="check-item">
                       <span className="check-icon">✓</span>
                       <div>
-                        <strong>Suhu:</strong> Menambah energi kinetik dan melipatgandakan fraksi partikel dengan energi melampaui \(E_a\).
+                        <strong>Suhu:</strong> Menambah energi kinetik dan melipatgandakan fraksi partikel dengan energi melampaui <em>E</em><sub>a</sub>.
                       </div>
                     </div>
                     <div className="check-item">
@@ -482,8 +495,46 @@ export function Module2Page({ onNavigate }) {
                   <Button variant="secondary" onClick={() => setActiveTab('2.6')}>
                     ← Kembali ke Bagian 2.6
                   </Button>
-                  <Button variant="primary" onClick={() => onNavigate('home')}>
-                    Selesai & Kembali ke Beranda
+                  <Button variant="primary" onClick={() => setActiveTab('2.8')}>
+                    Lanjut ke Kuis Modul 2 (5 Soal) →
+                  </Button>
+                </div>
+              </article>
+            )}
+
+            {/* 2.8 KUIS MODUL 2 (5 SOAL) */}
+            {activeTab === '2.8' && (
+              <article className="subchapter-card">
+                <div className="subchapter-header">
+                  <div>
+                    <span className="section-label">Bagian 2.8 • Kuis Latihan Bab 2</span>
+                    <h3 className="section-heading">Kuis Modul 2: Teori Tumbukan &amp; Faktor Laju (5 Soal)</h3>
+                  </div>
+                  <button
+                    type="button"
+                    className={`check-completion-btn ${isSubchapterComplete('2.8') ? 'completed' : ''}`}
+                    onClick={() => toggleSubchapter('2.8')}
+                  >
+                    {isSubchapterComplete('2.8') ? '✓ Selesai Dipelajari' : 'Tandai Selesai'}
+                  </button>
+                </div>
+
+                <div className="subchapter-body">
+                  <ModuleQuiz
+                    moduleId="modul-2"
+                    moduleLabel="Modul 2"
+                    onCompleteQuiz={() => {
+                      if (!isSubchapterComplete('2.8')) toggleSubchapter('2.8');
+                    }}
+                  />
+                </div>
+
+                <div className="subchapter-footer">
+                  <Button variant="secondary" onClick={() => setActiveTab('2.7')}>
+                    ← Kembali ke Bagian 2.7
+                  </Button>
+                  <Button variant="primary" onClick={() => onNavigate('modul-3')}>
+                    Lanjut ke Modul 3: Persamaan Laju →
                   </Button>
                 </div>
               </article>

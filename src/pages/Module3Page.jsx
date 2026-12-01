@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useCourseProgress } from '../hooks/useCourseProgress';
 import { Button } from '../components/common/Button';
 import { Badge } from '../components/common/Badge';
+import { ModuleQuiz } from '../components/chemistry/ModuleQuiz';
 
 /**
  * Module3Page Component - ChemVerse
@@ -149,6 +150,18 @@ export function Module3Page({ onNavigate }) {
               <span className="tab-num">3.5</span>
               <span className="tab-label">Rangkuman Pembelajaran</span>
               {isSubchapterComplete('3.5') && <span className="tab-check">✓</span>}
+            </button>
+
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === '3.6'}
+              className={`study-tab-btn ${activeTab === '3.6' ? 'active' : ''}`}
+              onClick={() => setActiveTab('3.6')}
+            >
+              <span className="tab-num">3.6</span>
+              <span className="tab-label">Kuis Modul 3 (5 Soal)</span>
+              {isSubchapterComplete('3.6') && <span className="tab-check">✓</span>}
             </button>
           </div>
 
@@ -771,10 +784,10 @@ export function Module3Page({ onNavigate }) {
 
                   <div className="next-chapter-teaser">
                     <div className="teaser-badge">MODUL BERIKUTNYA</div>
-                    <h4>Menuju Modul 4: Energi Aktivasi & Aplikasi Kinetika</h4>
+                    <h4>Menuju Modul 4: Energi Aktivasi &amp; Aplikasi Kinetika</h4>
                     <p>
                       Pelajari diagram profil energi reaksi, kompleks teraktivasi, 
-                      peran katalis dalam menurunkan energi aktivasi (\(E_a\)), serta penerapan laju reaksi di industri.
+                      peran katalis dalam menurunkan energi aktivasi (<em>E</em><sub>a</sub>), serta penerapan laju reaksi di industri.
                     </p>
                     <div className="teaser-status">
                       <Button variant="primary" size="sm" onClick={() => onNavigate('modul-4')}>
@@ -787,6 +800,44 @@ export function Module3Page({ onNavigate }) {
                 <div className="subchapter-footer">
                   <Button variant="secondary" onClick={() => setActiveTab('3.4')}>
                     ← Kembali ke Bagian 3.4
+                  </Button>
+                  <Button variant="primary" onClick={() => setActiveTab('3.6')}>
+                    Lanjut ke Kuis Modul 3 (5 Soal) →
+                  </Button>
+                </div>
+              </article>
+            )}
+
+            {/* SUBBAB 3.6 KUIS MODUL 3 (5 SOAL) */}
+            {activeTab === '3.6' && (
+              <article className="subchapter-card">
+                <div className="subchapter-header">
+                  <div>
+                    <span className="section-label">Bagian 3.6 • Kuis Latihan Bab 3</span>
+                    <h3 className="section-heading">Kuis Modul 3: Persamaan Laju &amp; Orde Reaksi (5 Soal)</h3>
+                  </div>
+                  <button
+                    type="button"
+                    className={`check-completion-btn ${isSubchapterComplete('3.6') ? 'completed' : ''}`}
+                    onClick={() => toggleSubchapter('3.6')}
+                  >
+                    {isSubchapterComplete('3.6') ? '✓ Selesai Dipelajari' : 'Tandai Selesai'}
+                  </button>
+                </div>
+
+                <div className="subchapter-body">
+                  <ModuleQuiz
+                    moduleId="modul-3"
+                    moduleLabel="Modul 3"
+                    onCompleteQuiz={() => {
+                      if (!isSubchapterComplete('3.6')) toggleSubchapter('3.6');
+                    }}
+                  />
+                </div>
+
+                <div className="subchapter-footer">
+                  <Button variant="secondary" onClick={() => setActiveTab('3.5')}>
+                    ← Kembali ke Bagian 3.5
                   </Button>
                   <Button variant="primary" onClick={() => onNavigate('modul-4')}>
                     Lanjut ke Halaman Modul 4 →
