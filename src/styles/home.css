@@ -7242,3 +7242,163 @@
   color: #8f3232;
   border: 1px dashed #f7a6a6;
 }
+
+
+/* ==========================================================================
+   19. ORTHOGONAL HIERARCHICAL CONCEPT MAP DIAGRAM (SVG + POSITIONED NODES)
+   ========================================================================== */
+.concept-map-section--clean {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: var(--space-md) 0 var(--space-lg);
+}
+
+.cmap-diagram-scroll {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.5rem 0 1rem;
+  -webkit-overflow-scrolling: touch;
+}
+
+.cmap-diagram-stage {
+  position: relative;
+  width: 1120px;
+  height: 690px;
+  margin: 0 auto;
+  background: transparent;
+}
+
+.cmap-svg-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.cmap-svg-label {
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  font-style: italic;
+  fill: #495373;
+}
+
+.cmap-svg-label--bold {
+  font-style: normal;
+  font-weight: 700;
+  fill: #2b3245;
+}
+
+.cmap-box {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0.35rem 0.65rem;
+  border-radius: 10px;
+  font-family: var(--font-sans);
+  font-size: 0.83rem;
+  font-weight: 700;
+  line-height: 1.25;
+  cursor: pointer;
+  border: 1.75px solid #5d688b;
+  background: #ffffff;
+  color: #2b3245;
+  box-shadow: 0 3px 8px rgba(93, 104, 139, 0.14);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), filter var(--transition-fast);
+}
+
+.cmap-box:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(93, 104, 139, 0.24);
+  z-index: 5;
+}
+
+.cmap-box:focus-visible {
+  outline: 2.5px solid #5d688b;
+  outline-offset: 2px;
+}
+
+.cmap-box--root {
+  background: linear-gradient(135deg, #5d688b 0%, #495373 100%);
+  color: #ffffff;
+  border: 2px solid #2b3245;
+  font-size: 0.96rem;
+  font-weight: 800;
+  box-shadow: 0 6px 16px rgba(93, 104, 139, 0.28);
+}
+
+.cmap-box--primary {
+  background: #e8eaf2;
+  border-color: #5d688b;
+  color: #2b3245;
+}
+
+.cmap-box--peach {
+  background: #fff4e8;
+  border-color: #e3b482;
+  color: #5c3712;
+  font-weight: 600;
+}
+
+.cmap-box--coral {
+  background: #fde8e8;
+  border-color: #f7a6a6;
+  color: #7d2f2f;
+}
+
+.cmap-box--ivory {
+  background: #ffffff;
+  border-color: #edd6d1;
+  color: #2b3245;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.cmap-box--effective {
+  background: #ebf7f2;
+  border-color: #3d8b6f;
+  color: #215743;
+}
+
+.cmap-box--effective-soft {
+  background: #f5fbf8;
+  border-color: #84bfa8;
+  color: #215743;
+  font-weight: 600;
+}
+
+.cmap-box--ineffective {
+  background: #fdecec;
+  border-color: #f7a6a6;
+  color: #8f3232;
+}
+
+.cmap-box--ineffective-soft {
+  background: #fff7f7;
+  border-color: #f3c1c1;
+  color: #8f3232;
+  font-weight: 600;
+}
+
+@media (max-width: 1380px) {
+  .cmap-diagram-stage {
+    zoom: 0.9;
+  }
+}
+
+@media (max-width: 1180px) {
+  .cmap-diagram-stage {
+    zoom: 0.82;
+  }
+}
+
+@media (max-width: 960px) {
+  .cmap-diagram-stage {
+    zoom: 1;
+  }
+}
