@@ -9,7 +9,7 @@ export const QUIZ_QUESTIONS = [
   {
     id: 1,
     level: 'C3',
-    category: 'Modul 1 • C3 Aplikasi: Stoikiometri Laju',
+    category: 'Modul 1 • Aplikasi: Stoikiometri Laju',
     module: 'modul-1',
     question: 'Dalam reaktor tertutup bervolume 2,5 liter, reaksi sintesis amonia berlangsung menurut persamaan: N₂(g) + 3H₂(g) → 2NH₃(g). Jika sebanyak 0,50 mol gas N₂ bereaksi habis dalam selang waktu 20 detik, berapakah laju pembentukan gas amonia (NH₃)?',
     options: [
@@ -26,7 +26,7 @@ export const QUIZ_QUESTIONS = [
   {
     id: 2,
     level: 'C4',
-    category: 'Modul 1 • C4 Analisis: Data Perubahan Konsentrasi',
+    category: 'Modul 1 • Analisis: Data Perubahan Konsentrasi',
     module: 'modul-1',
     question: 'Pada percobaan kinetika suatu reaksi kimia, konsentrasi zat P, Q, dan R diamati pada t = 0 s dan t = 25 s dengan hasil berikut:\n• [P] berubah dari 0,80 M menjadi 0,50 M\n• [Q] berubah dari 0,50 M menjadi 0,30 M\n• [R] berubah dari 0,00 M menjadi 0,40 M\nBerdasarkan analisis laju perubahan antarzat, persamaan reaksi setara yang paling tepat adalah...',
     options: [
@@ -43,7 +43,7 @@ export const QUIZ_QUESTIONS = [
   {
     id: 3,
     level: 'C4',
-    category: 'Modul 1 • C4 Analisis: Laju Rata-rata vs Sesaat',
+    category: 'Modul 1 • Analisis: Laju Rata-rata vs Sesaat',
     module: 'modul-1',
     question: 'Seorang siswa memplot kurva konsentrasi produk [Z] terhadap waktu t pada reaksi orde positif. Dari grafik diperoleh laju rata-rata pada selang t = 0–10 s sebesar 0,045 M · s⁻¹, sedangkan pada selang t = 30–40 s sebesar 0,012 M · s⁻¹. Analisis fisis yang paling tepat mengenai fenomena tersebut adalah...',
     options: [
@@ -60,7 +60,7 @@ export const QUIZ_QUESTIONS = [
   {
     id: 4,
     level: 'C3',
-    category: 'Modul 2 • C3 Aplikasi: Pengaruh Suhu terhadap Waktu Reaksi',
+    category: 'Modul 2 • Aplikasi: Pengaruh Suhu terhadap Waktu Reaksi',
     module: 'modul-2',
     question: 'Suatu reaksi antara logam seng dan larutan asam sulfat berlangsung tuntas dalam waktu 64 detik pada suhu 25 °C. Jika setiap kenaikan suhu sebesar 10 °C menyebabkan laju reaksi (r) meningkat menjadi 2 kali lebih cepat, berapa lama waktu yang dibutuhkan reaksi agar tuntas pada suhu 55 °C?',
     options: [
@@ -77,7 +77,7 @@ export const QUIZ_QUESTIONS = [
   {
     id: 5,
     level: 'C4',
-    category: 'Modul 2 • C4 Analisis: Desain Uji Kekeruhan Na₂S₂O₃',
+    category: 'Modul 2 • Analisis: Desain Uji Kekeruhan Na₂S₂O₃',
     module: 'modul-2',
     question: 'Dalam eksperimen reaksi Na₂S₂O₃ dengan HCl (uji tanda silang X), dua kelompok mencampur 20 mL Na₂S₂O₃ 0,2 M dengan 10 mL HCl 1 M. Kelompok A langsung mereaksikannya (volume total 30 mL), sedangkan Kelompok B menambahkan 20 mL akuades terlebih dahulu sebelum menuangkan HCl (volume total 50 mL). Analisis dampak penambahan air oleh Kelompok B terhadap hasil pengamatan adalah...',
     options: [
@@ -94,7 +94,7 @@ export const QUIZ_QUESTIONS = [
   {
     id: 6,
     level: 'C5',
-    category: 'Modul 2 • C5 Evaluasi: Kompensasi Faktor Laju Reaksi',
+    category: 'Modul 2 • Evaluasi: Kompensasi Faktor Laju Reaksi',
     module: 'modul-2',
     question: 'Dua reaksiidentik CaCO₃(s) + 2HCl(aq) → CaCl₂(aq) + H₂O(l) + CO₂(g) dilakukan dalam dua gelas:\n• Gelas 1: 2 g kepingan pualam besar + 50 mL HCl 1 M pada suhu 45 °C\n• Gelas 2: 2 g serbuk pualam halus + 50 mL HCl 1 M pada suhu 25 °C\nTernyata keduanya habis tepat dalam waktu 24 detik. Evaluasi ilmiah yang paling tepat terhadap fenomena ini adalah...',
     options: [
@@ -111,7 +111,7 @@ export const QUIZ_QUESTIONS = [
   {
     id: 7,
     level: 'C4',
-    category: 'Modul 3 • C4 Analisis: Data Percobaan Non-Sederhana',
+    category: 'Modul 3 • Analisis: Data Percobaan Non-Sederhana',
     module: 'modul-3',
     question: 'Dari percobaan reaksi A + 2B → C diperoleh data laju awal:\n• Perc. 1: [A] = 0,10 M; [B] = 0,10 M; r = 0,015 M · s⁻¹\n• Perc. 2: [A] = 0,20 M; [B] = 0,10 M; r = 0,060 M · s⁻¹\n• Perc. 3: [A] = 0,20 M; [B] = 0,20 M; r = 0,120 M · s⁻¹\nBerdasarkan analisis data di atas, berapakah nilai laju reaksi pada Percobaan 4 jika [A] = 0,30 M dan [B] = 0,20 M?',
     options: [
@@ -128,7 +128,7 @@ export const QUIZ_QUESTIONS = [
   {
     id: 8,
     level: 'C3',
-    category: 'Modul 3 • C3 Aplikasi: Perubahan Volume Reaktor Gas',
+    category: 'Modul 3 • Aplikasi: Perubahan Volume Reaktor Gas',
     module: 'modul-3',
     question: 'Reaksi gas 2NO(g) + O₂(g) → 2NO₂(g) mengikuti persamaan laju r = k[NO]²[O₂]. Jika pada suhu tetap volume piston wadah diperkecil menjadi 1/2 kali volume semula, maka laju reaksi (r) setelah pemampatan menjadi...',
     options: [
@@ -145,7 +145,7 @@ export const QUIZ_QUESTIONS = [
   {
     id: 9,
     level: 'C4',
-    category: 'Modul 3 • C4 Analisis: Orde Reaksi dari Waktu Reaksi',
+    category: 'Modul 3 • Analisis: Orde Reaksi dari Waktu Reaksi',
     module: 'modul-3',
     question: 'Pada penelitian reaksi X + Y → Z dicatat waktu hingga reaksi selesai (t):\n• Perc. 1: [X] = 0,1 M; [Y] = 0,1 M; waktu t = 48 s\n• Perc. 2: [X] = 0,3 M; [Y] = 0,1 M; waktu t = 48 s\n• Perc. 3: [X] = 0,1 M; [Y] = 0,2 M; waktu t = 12 s\nManakah hukum laju reaksi (r) yang paling akurat berdasarkan data waktu tersebut?',
     options: [
@@ -162,7 +162,7 @@ export const QUIZ_QUESTIONS = [
   {
     id: 10,
     level: 'C4',
-    category: 'Modul 3 • C4 Analisis: Identifikasi Orde Melalui Waktu Paruh',
+    category: 'Modul 3 • Analisis: Identifikasi Orde Melalui Waktu Paruh',
     module: 'modul-3',
     question: 'Dalam suatu percobaan dekomposisi zat A → Produk, konsentrasi awal [A]₀ = 0,80 M berkurang menjadi 0,40 M dalam 15 menit, lalu dari 0,40 M menjadi 0,20 M dalam 15 menit berikutnya, dan dari 0,20 M menjadi 0,10 M juga tepat 15 menit. Pola waktu paruh (t₁/₂) ini membuktikan bahwa reaksi tersebut adalah...',
     options: [
@@ -179,7 +179,7 @@ export const QUIZ_QUESTIONS = [
   {
     id: 11,
     level: 'C3',
-    category: 'Modul 3 • C3 Aplikasi: Penentuan Nilai & Satuan k',
+    category: 'Modul 3 • Aplikasi: Penentuan Nilai & Satuan k',
     module: 'modul-3',
     question: 'Diketahui hukum laju suatu reaksi pada suhu 27 °C adalah r = k[A][B]. Apabila pada saat [A] = 0,20 M dan [B] = 0,50 M laju reaksi terukur sebesar 0,040 M · s⁻¹, maka besar dan satuan tetapan laju (k) adalah...',
     options: [
@@ -196,7 +196,7 @@ export const QUIZ_QUESTIONS = [
   {
     id: 12,
     level: 'C5',
-    category: 'Modul 3 • C5 Evaluasi: Ketergantungan Tetapan Laju k',
+    category: 'Modul 3 • Evaluasi: Ketergantungan Tetapan Laju k',
     module: 'modul-3',
     question: 'Seorang peneliti mengukur tetapan laju (k) reaksi hidrolisis ester pada suhu 25 °C dan memperoleh k = 0,025 M⁻¹·s⁻¹. Ketika konsentrasi ester dinaikkan tiga kali lipat pada suhu tetap, k tetap 0,025 M⁻¹·s⁻¹. Namun ketika suhu dinaikkan menjadi 45 °C, nilai k melonjak menjadi 0,120 M⁻¹·s⁻¹. Evaluasi konseptual yang benar mengenai tetapan laju k adalah...',
     options: [
@@ -213,7 +213,7 @@ export const QUIZ_QUESTIONS = [
   {
     id: 13,
     level: 'C3',
-    category: 'Modul 4 • C3 Aplikasi: Profil Energi Reaksi Berkatalis',
+    category: 'Modul 4 • Aplikasi: Profil Energi Reaksi Berkatalis',
     module: 'modul-4',
     question: 'Sebuah reaksi kimia memiliki tingkat energi Reaktan = 65 kJ, energi Produk = 110 kJ, puncak keadaan transisi tanpa katalis = 195 kJ, dan puncak keadaan transisi dengan katalis = 140 kJ. Berapakah besar energi aktivasi untuk reaksi BALIK (Produk → Reaktan) ketika katalis ditambahkan?',
     options: [
@@ -230,7 +230,7 @@ export const QUIZ_QUESTIONS = [
   {
     id: 14,
     level: 'C4',
-    category: 'Modul 4 • C4 Analisis: Mekanisme Reaksi Multi-Tahap',
+    category: 'Modul 4 • Analisis: Mekanisme Reaksi Multi-Tahap',
     module: 'modul-4',
     question: 'Reaksi 2NO(g) + 2H₂(g) → N₂(g) + 2H₂O(g) berlangsung melalui tiga tahap elementer:\n• Tahap 1 (Cepat, kesetimbangan): 2NO ⇌ N₂O₂\n• Tahap 2 (Lambat): N₂O₂ + H₂ → N₂O + H₂O\n• Tahap 3 (Cepat): N₂O + H₂ → N₂ + H₂O\nBerdasarkan analisis mekanisme tersebut, spesi yang bertindak sebagai zat antara (intermediet) dan hukum laju yang konsisten berturut-turut adalah...',
     options: [
@@ -247,7 +247,7 @@ export const QUIZ_QUESTIONS = [
   {
     id: 15,
     level: 'C5',
-    category: 'Modul 4 • C5 Evaluasi: Dampak Katalis pada Parameter Termodinamika & Kinetika',
+    category: 'Modul 4 • Evaluasi: Dampak Katalis pada Parameter Termodinamika & Kinetika',
     module: 'modul-4',
     question: 'Ketika suatu katalis homogen ditambahkan ke dalam sistem reaksi eksotermik yang dapat balik (reversibel), seorang siswa membuat empat klaim berikut:\n(1) Energi aktivasi reaksi maju turun\n(2) Energi aktivasi reaksi balik turun dengan selisih yang sama\n(3) Perubahan entalpi reaksi (ΔH) menjadi lebih negatif\n(4) Kompleks teraktivasi jalur alternatif memiliki energi lebih rendah\nEvaluasi manakah kombinasi klaim yang BENAR?',
     options: [
@@ -264,7 +264,7 @@ export const QUIZ_QUESTIONS = [
   {
     id: 16,
     level: 'C4',
-    category: 'Modul 2 & 4 • C4 Analisis: Kurva Distribusi Energi Maxwell-Boltzmann',
+    category: 'Modul 2 & 4 • Analisis: Kurva Distribusi Energi Maxwell-Boltzmann',
     module: 'modul-2',
     question: 'Perhatikan analisis kurva distribusi energi kinetik molekul pada dua suhu (T₁ = 300 K dan T₂ = 350 K) serta dua batas ambang energi aktivasi (Eₐ tanpa katalis dan Eₐ\' berkatalis dengan Eₐ\' < Eₐ). Manakah kondisi yang menghasilkan proporsi molekul terbanyak di sebelah kanan garis ambang energi?',
     options: [
@@ -281,7 +281,7 @@ export const QUIZ_QUESTIONS = [
   {
     id: 17,
     level: 'C3',
-    category: 'Modul 3 • C3 Aplikasi: Pengaruh Tekanan pada Hukum Laju Gas',
+    category: 'Modul 3 • Aplikasi: Pengaruh Tekanan pada Hukum Laju Gas',
     module: 'modul-3',
     question: 'Reaksi gas CO(g) + NO₂(g) → CO₂(g) + NO(g) pada suhu tinggi memiliki hukum laju r = k[CO][NO₂]. Jika tekanan total sistem dinaikkan menjadi 3 kali tekanan semula dengan memperkecil volume reaktor pada suhu konstan, berapakah perbandingan laju reaksi akhir terhadap laju awal?',
     options: [
@@ -298,7 +298,7 @@ export const QUIZ_QUESTIONS = [
   {
     id: 18,
     level: 'C4',
-    category: 'Modul 1 & 3 • C4 Analisis: Gabungan Hukum Laju & Stoikiometri',
+    category: 'Modul 1 & 3 • Analisis: Gabungan Hukum Laju & Stoikiometri',
     module: 'modul-3',
     question: 'Reaksi 2A + B → C memiliki persamaan laju pembentukan produk C: r(C) = k[A][B]². Saat [A] = 0,20 M dan [B] = 0,10 M, tercatat laju pembentukan C sebesar 0,008 M · s⁻¹. Berapakah laju pengurangan reaktan A ketika konsentrasi diubah menjadi [A] = 0,40 M dan [B] = 0,20 M?',
     options: [
@@ -315,7 +315,7 @@ export const QUIZ_QUESTIONS = [
   {
     id: 19,
     level: 'C5',
-    category: 'Modul 4 & 5 • C5 Evaluasi: Optimasi Desain Reaktor Industri',
+    category: 'Modul 4 & 5 • Evaluasi: Optimasi Desain Reaktor Industri',
     module: 'modul-5',
     question: 'Dalam proses Kontak industri asam sulfat (2SO₂ + O₂ ⇌ 2SO₃), seorang insinyur kimia diminta mempercepat pencapaian produksi SO₃ pada suhu operasional 450 °C tanpa memperbesar ukuran tangki reaktor. Evaluasilah opsi rekayasa berikut dan pilih strategi yang paling efektif berdasarkan prinsip kinetika kimia!',
     options: [
@@ -332,7 +332,7 @@ export const QUIZ_QUESTIONS = [
   {
     id: 20,
     level: 'C5',
-    category: 'Modul 3 & 5 • C5 Evaluasi: Validasi Prosedur Eksperimen Kinetika',
+    category: 'Modul 3 & 5 • Evaluasi: Validasi Prosedur Eksperimen Kinetika',
     module: 'modul-5',
     question: 'Sebuah kelompok praktikum menentukan hukum laju reaksi 2P + Q → R menggunakan 3 percobaan. Pada Percobaan 1 ([P]=0,1 M, [Q]=0,1 M) dan Percobaan 2 ([P]=0,2 M, [Q]=0,1 M), suhu dijaga tepat 25 °C. Namun pada Percobaan 3 ([P]=0,1 M, [Q]=0,2 M), larutan dipanaskan secara tidak sengaja hingga 40 °C sehingga lajunya melonjak drastis. Evaluasi ilmiah yang tepat atas data Percobaan 3 adalah...',
     options: [

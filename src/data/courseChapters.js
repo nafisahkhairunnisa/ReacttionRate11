@@ -73,7 +73,7 @@ export const COURSE_CHAPTERS = [
     number: 5,
     title: 'Evaluasi Akhir & Penghargaan Prestasi',
     shortTitle: 'Evaluasi Akhir',
-    description: 'Ujian komprehensif 20 soal C3–C5, analisis kelemahan per subbab, kuis sintesis, serta klaim sertifikat kelulusan digital.',
+    description: 'Ujian evaluasi komprehensif 20 soal, analisis kelemahan per subbab, kuis sintesis, serta klaim sertifikat kelulusan digital.',
     color: '#5d688b',
     subchapters: [
       { id: '5.1', title: 'Ujian Komprehensif Laju Reaksi' },

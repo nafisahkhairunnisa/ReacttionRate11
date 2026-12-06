@@ -548,10 +548,13 @@
 }
 
 .highlight-text {
-  color: var(--color-primary);
-  background: linear-gradient(120deg, var(--color-primary) 0%, var(--color-lab-cyan) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: #5d688b;
+  background-color: rgba(255, 220, 183, 0.45);
+  padding: 0 0.3rem;
+  border-radius: 6px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  border-bottom: 3px solid #f7a6a6;
 }
 
 .hero-description {
@@ -6709,128 +6712,11 @@
   color: var(--color-text-muted);
 }
 
-/* Concept Map (Peta Konsep Materi Laju Reaksi) */
+/* Concept Map Section Base */
 .concept-map-section {
-  background: #ffffff;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-xl);
-  padding: var(--space-xl);
-  box-shadow: var(--shadow-sm);
-}
-
-.concept-map-canvas {
-  margin-top: var(--space-lg);
-  background: linear-gradient(180deg, #fff9f7 0%, #fff2ef 100%);
-  border: 1.5px dashed #e2b8b3;
-  border-radius: var(--radius-lg);
-  padding: var(--space-xl) var(--space-lg);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.cmap-root-wrapper {
-  display: flex;
-  justify-content: center;
-  width: 100%;
-}
-
-.cmap-root-node {
-  background: linear-gradient(135deg, #5d688b 0%, #495373 100%);
-  color: #ffffff;
-  padding: 1.1rem 1.75rem;
-  border-radius: var(--radius-lg);
-  text-align: center;
-  max-width: 520px;
-  box-shadow: 0 8px 20px rgba(93, 104, 139, 0.25);
-  border: 2px solid #ffdcb7;
-}
-
-.cmap-root-badge {
-  display: inline-block;
-  font-size: 0.68rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  background: #ffdcb7;
-  color: #2b3245;
-  padding: 0.18rem 0.6rem;
-  border-radius: var(--radius-full);
-  margin-bottom: 0.4rem;
-}
-
-.cmap-root-node h3 {
-  margin: 0 0 0.25rem 0;
-  font-size: 1.2rem;
-  color: #ffffff;
-}
-
-.cmap-root-node p {
-  margin: 0;
-  font-size: 0.85rem;
-  color: #f4f5fa;
-  line-height: 1.45;
-}
-
-.cmap-connector-line {
-  width: 3px;
-  height: 28px;
-  background: linear-gradient(180deg, #5d688b, #f7a6a6);
-}
-
-.cmap-branches-grid {
-  width: 100%;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: var(--space-md);
-  border-top: 3px solid #f7a6a6;
-  padding-top: var(--space-md);
-}
-
-.cmap-branch-node {
-  background: #ffffff;
-  border: 1.5px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  padding: 1rem;
-  text-align: left;
-  cursor: pointer;
-  font-family: inherit;
-  transition: all var(--transition-fast);
-  display: flex;
-  flex-direction: column;
-  gap: 0.45rem;
-  position: relative;
-}
-
-.cmap-branch-node:hover {
-  border-color: #5d688b;
-  background: #fff9f7;
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-md);
-}
-
-.cmap-branch-tag {
-  font-size: 0.7rem;
-  font-weight: 800;
-  color: #b85454;
-  background: #fde8e8;
-  padding: 0.18rem 0.55rem;
-  border-radius: var(--radius-full);
-  align-self: flex-start;
-}
-
-.cmap-branch-node h4 {
-  margin: 0;
-  font-size: 0.98rem;
-  color: var(--color-text-main);
-  font-weight: 700;
-}
-
-.cmap-branch-node ul {
-  margin: 0;
-  padding-left: 1.05rem;
-  font-size: 0.8rem;
-  color: var(--color-text-muted);
-  line-height: 1.5;
+  background: transparent;
+  border: none;
+  padding: var(--space-md) 0;
 }
 
 /* Teacher Passcode Box in LoginPage */
@@ -7068,177 +6954,175 @@
   50% { transform: translateY(-4px) rotate(6deg); }
 }
 
-/* Concept Map Hierarchical Tree */
-.cmap-connector-stem {
-  width: 3px;
-  height: 24px;
-  background: linear-gradient(180deg, #5d688b, #f7a6a6);
+/* ==========================================================================
+   19. ORTHOGONAL HIERARCHICAL CONCEPT MAP DIAGRAM (SVG + POSITIONED NODES)
+   ========================================================================== */
+.concept-map-section--clean {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: var(--space-md) 0 var(--space-lg);
 }
 
-.cmap-three-columns {
+.cmap-diagram-scroll {
   width: 100%;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-md);
-  border-top: 3px solid #5d688b;
-  padding-top: var(--space-md);
-  align-items: start;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.5rem 0 1rem;
+  -webkit-overflow-scrolling: touch;
 }
 
-@media (max-width: 900px) {
-  .cmap-three-columns {
-    grid-template-columns: 1fr;
-    border-top: none;
-    padding-top: 0;
+.cmap-mobile-hint {
+  display: none;
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+  text-align: center;
+  margin: 0 0 0.5rem 0;
+}
+
+@media (max-width: 1040px) {
+  .cmap-mobile-hint {
+    display: block;
   }
 }
 
-.cmap-column-box {
-  background: #ffffff;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  padding: 1rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.45rem;
-  box-shadow: var(--shadow-sm);
+.cmap-diagram-stage {
+  position: relative;
+  width: 1120px;
+  height: 690px;
+  margin: 0 auto;
+  background: transparent;
 }
 
-.cmap-node-btn {
+.cmap-svg-lines {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  border: 1.5px solid var(--color-border);
-  border-radius: var(--radius-md);
-  padding: 0.5rem 0.75rem;
-  font-family: inherit;
-  font-size: 0.84rem;
+  height: 100%;
+  pointer-events: none;
+}
+
+.cmap-svg-label {
+  font-family: var(--font-sans);
+  font-size: 12.5px;
   font-weight: 600;
-  color: var(--color-text-main);
-  background: #ffffff;
-  cursor: pointer;
+  font-style: italic;
+  fill: #495373;
+}
+
+.cmap-svg-label--bold {
+  font-style: normal;
+  font-weight: 700;
+  fill: #2b3245;
+}
+
+.cmap-box {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   text-align: center;
-  transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+  padding: 0.35rem 0.65rem;
+  border-radius: 10px;
+  font-family: var(--font-sans);
+  font-size: 0.83rem;
+  font-weight: 700;
+  line-height: 1.25;
+  cursor: pointer;
+  border: 1.75px solid #5d688b;
+  background: #ffffff;
+  color: #2b3245;
+  box-shadow: 0 3px 8px rgba(93, 104, 139, 0.14);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), filter var(--transition-fast);
 }
 
-.cmap-node-btn:hover {
+.cmap-box:hover {
   transform: translateY(-2px);
-  box-shadow: var(--shadow-sm);
-  border-color: #5d688b;
+  box-shadow: 0 6px 14px rgba(93, 104, 139, 0.24);
+  z-index: 5;
 }
 
-.cmap-node-primary {
+.cmap-box:focus-visible {
+  outline: 2.5px solid #5d688b;
+  outline-offset: 2px;
+}
+
+.cmap-box--root {
+  background: linear-gradient(135deg, #5d688b 0%, #495373 100%);
+  color: #ffffff;
+  border: 2px solid #2b3245;
+  font-size: 0.96rem;
+  font-weight: 800;
+  box-shadow: 0 6px 16px rgba(93, 104, 139, 0.28);
+}
+
+.cmap-box--primary {
   background: #e8eaf2;
   border-color: #5d688b;
   color: #2b3245;
 }
 
-.cmap-node-peach {
+.cmap-box--peach {
   background: #fff4e8;
-  border-color: #ffdcb7;
-  color: #5e3814;
+  border-color: #e3b482;
+  color: #5c3712;
+  font-weight: 600;
 }
 
-.cmap-node-coral {
+.cmap-box--coral {
   background: #fde8e8;
   border-color: #f7a6a6;
-  color: #7d3232;
+  color: #7d2f2f;
 }
 
-.cmap-node-soft {
-  background: #fff9f7;
-  border-color: var(--color-border);
+.cmap-box--ivory {
+  background: #ffffff;
+  border-color: #edd6d1;
+  color: #2b3245;
+  font-size: 0.78rem;
+  font-weight: 600;
 }
 
-.cmap-node-effective {
-  background: var(--color-effective-subtle);
-  border-color: var(--color-effective);
+.cmap-box--effective {
+  background: #ebf7f2;
+  border-color: #3d8b6f;
   color: #215743;
 }
 
-.cmap-node-ineffective {
-  background: var(--color-ineffective-subtle);
+.cmap-box--effective-soft {
+  background: #f5fbf8;
+  border-color: #84bfa8;
+  color: #215743;
+  font-weight: 600;
+}
+
+.cmap-box--ineffective {
+  background: #fdecec;
   border-color: #f7a6a6;
   color: #8f3232;
 }
 
-.cmap-rel-label {
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: var(--color-text-subtle);
-  font-style: italic;
-  text-align: center;
-}
-
-.cmap-rel-bridge {
-  color: #5d688b;
-}
-
-.cmap-dual-pair {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
-}
-
-.cmap-bi-arrow {
-  font-weight: 800;
-  color: #5d688b;
-  flex-shrink: 0;
-}
-
-.cmap-sub-stack {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.35rem;
-  min-width: 0;
-}
-
-.cmap-order-pills,
-.cmap-catalyst-split {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.3rem;
-  width: 100%;
-}
-
-.cmap-mini-pill {
-  font-size: 0.72rem;
-  font-weight: 600;
-  padding: 0.22rem 0.55rem;
-  border-radius: var(--radius-full);
-  background: #fff2ef;
-  border: 1px solid #edd6d1;
-  color: var(--color-text-muted);
-}
-
-.cmap-factors-list {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 0.45rem;
-}
-
-.cmap-outcome-box {
-  width: 100%;
-  padding: 0.42rem 0.55rem;
-  border-radius: var(--radius-sm);
-  font-size: 0.76rem;
-  font-weight: 700;
-  text-align: center;
-}
-
-.cmap-outcome-box.effective {
-  background: #ebf7f2;
-  color: #215743;
-  border: 1px dashed var(--color-effective);
-}
-
-.cmap-outcome-box.ineffective {
-  background: #fdecec;
+.cmap-box--ineffective-soft {
+  background: #fff7f7;
+  border-color: #f3c1c1;
   color: #8f3232;
-  border: 1px dashed #f7a6a6;
+  font-weight: 600;
+}
+
+@media (max-width: 1380px) {
+  .cmap-diagram-stage {
+    zoom: 0.9;
+  }
+}
+
+@media (max-width: 1180px) {
+  .cmap-diagram-stage {
+    zoom: 0.82;
+  }
+}
+
+@media (max-width: 960px) {
+  .cmap-diagram-stage {
+    zoom: 1;
+  }
 }

@@ -1,6 +1,7 @@
 import { useCourseProgress } from '../../hooks/useCourseProgress';
 import { useAuth } from '../../hooks/useAuth';
 import { ChemistryLabDecor } from '../chemistry/ChemistryLabDecor';
+import { ReactionRateConceptMap } from './ReactionRateConceptMap';
 import { Button } from '../common/Button';
 import { Badge } from '../common/Badge';
 import { ProgressBar } from '../common/ProgressBar';
@@ -28,8 +29,8 @@ const USAGE_STEPS = [
   },
   {
     step: 5,
-    title: 'Evaluasi Akhir (20 Soal C3–C5) & Sertifikat',
-    desc: 'Selesaikan Kuis Komprehensif 20 soal berlevel HOTS (C3–C5), lalu klaim dan cetak Sertifikat Kelulusan Digital di Modul 5 (KKM ≥ 70).'
+    title: 'Evaluasi Akhir (20 Soal) & Sertifikat',
+    desc: 'Selesaikan Evaluasi 20 soal, lalu klaim dan cetak Sertifikat Kelulusan Digital di Modul 5 (KKM ≥ 70).'
   }
 ];
 
@@ -104,7 +105,7 @@ export function HomePage({ onNavigate }) {
 
           <p className="hero-description hero-description--left">
             Selamat datang di pusat belajar kinetika kimia. Gunakan sidebar di sebelah kiri untuk membuka
-            Modul 1 sampai Modul 5 serta Kuis Evaluasi, dan ikuti panduan di bawah ini secara bertahap.
+            Modul 1 sampai Modul 5 serta Evaluasi, dan ikuti panduan di bawah ini secara bertahap.
           </p>
 
           <div className="hero-cta-group hero-cta-group--left">
@@ -122,7 +123,7 @@ export function HomePage({ onNavigate }) {
               className="btn-hero-outline"
               onClick={() => onNavigate('kuis')}
             >
-              📝 Kuis Evaluasi (20 Soal C3–C5)
+              📝 Evaluasi
             </Button>
           </div>
 
@@ -175,146 +176,12 @@ export function HomePage({ onNavigate }) {
       </section>
 
       {/* 3. STRUKTUR PENGETAHUAN (Tanpa Judul "Peta Konsep Materi Laju Reaksi") */}
-      <section className="concept-map-section" aria-label="Struktur Pengetahuan Laju Reaksi">
+      <section className="concept-map-section concept-map-section--clean" aria-label="Struktur Pengetahuan Laju Reaksi">
         <div className="section-title-wrap">
           <span className="section-eyebrow">STRUKTUR PENGETAHUAN</span>
         </div>
 
-        <div className="concept-map-canvas">
-          {/* Simpul Puncak: Laju Reaksi */}
-          <div className="cmap-root-wrapper">
-            <div className="cmap-root-node">
-              <h3>Laju Reaksi (r)</h3>
-            </div>
-          </div>
-
-          <div className="cmap-connector-stem" aria-hidden="true" />
-
-          {/* 3 Kolom Utama sesuai Struktur Konsep Referensi */}
-          <div className="cmap-three-columns">
-            {/* KOLOM 1: PENGERTIAN, PERSAMAAN, HUKUM, & ORDE REAKSI */}
-            <div className="cmap-column-box">
-              <button
-                type="button"
-                className="cmap-node-btn cmap-node-primary"
-                onClick={() => onNavigate('modul-1')}
-                title="Klik untuk mempelajari Pengertian & Persamaan Laju di Modul 1"
-              >
-                <strong>Pengertian Laju Reaksi</strong>
-              </button>
-
-              <span className="cmap-rel-label">berhubungan dengan</span>
-
-              <div className="cmap-dual-pair">
-                <button type="button" className="cmap-node-btn cmap-node-peach" onClick={() => onNavigate('modul-1')}>
-                  Perubahan Konsentrasi (Δ[Zat])
-                </button>
-                <span className="cmap-bi-arrow" aria-hidden="true">↔</span>
-                <button type="button" className="cmap-node-btn cmap-node-peach" onClick={() => onNavigate('modul-1')}>
-                  Perubahan Waktu (Δt)
-                </button>
-              </div>
-
-              <span className="cmap-rel-label">↓ dinyatakan dalam</span>
-
-              <button type="button" className="cmap-node-btn cmap-node-coral" onClick={() => onNavigate('modul-1')}>
-                Persamaan Laju Reaksi
-              </button>
-
-              <span className="cmap-rel-label">↓</span>
-
-              <button type="button" className="cmap-node-btn cmap-node-coral" onClick={() => onNavigate('modul-3')}>
-                Hukum Laju Reaksi (r = k[A]ᵐ[B]ⁿ)
-              </button>
-
-              <div className="cmap-dual-pair" style={{ marginTop: '0.5rem' }}>
-                <div className="cmap-sub-stack">
-                  <button type="button" className="cmap-node-btn cmap-node-primary" onClick={() => onNavigate('modul-3')}>
-                    Orde Reaksi
-                  </button>
-                  <div className="cmap-order-pills">
-                    <span className="cmap-mini-pill">Orde Nol (0)</span>
-                    <span className="cmap-mini-pill">Orde Satu (1)</span>
-                    <span className="cmap-mini-pill">Orde Dua (2)</span>
-                  </div>
-                </div>
-                <button type="button" className="cmap-node-btn cmap-node-soft" onClick={() => onNavigate('modul-3')}>
-                  Tetapan Laju (k)
-                </button>
-              </div>
-            </div>
-
-            {/* KOLOM 2: FAKTOR YANG MEMENGARUHI LAJU REAKSI */}
-            <div className="cmap-column-box">
-              <button
-                type="button"
-                className="cmap-node-btn cmap-node-primary"
-                onClick={() => onNavigate('modul-2')}
-                title="Klik untuk mempelajari Faktor Laju di Modul 2"
-              >
-                <strong>Faktor yang Memengaruhi Laju Reaksi</strong>
-              </button>
-
-              <span className="cmap-rel-label">meliputi 4 faktor utama</span>
-
-              <div className="cmap-factors-list">
-                <button type="button" className="cmap-node-btn cmap-node-peach" onClick={() => onNavigate('modul-2')}>
-                  🌡️ Suhu
-                </button>
-                <button type="button" className="cmap-node-btn cmap-node-peach" onClick={() => onNavigate('modul-2')}>
-                  🧪 Konsentrasi
-                </button>
-                <button type="button" className="cmap-node-btn cmap-node-peach" onClick={() => onNavigate('modul-2')}>
-                  🪨 Luas Permukaan
-                </button>
-                <button type="button" className="cmap-node-btn cmap-node-coral" onClick={() => onNavigate('modul-4')}>
-                  ⚡ Katalis
-                </button>
-                <div className="cmap-catalyst-split">
-                  <span className="cmap-mini-pill">Katalis Homogen</span>
-                  <span className="cmap-mini-pill">Katalis Heterogen</span>
-                </div>
-              </div>
-            </div>
-
-            {/* KOLOM 3: TEORI TUMBUKAN & ENERGI AKTIVASI */}
-            <div className="cmap-column-box">
-              <span className="cmap-rel-label cmap-rel-bridge">Dapat dijelaskan oleh →</span>
-              <button
-                type="button"
-                className="cmap-node-btn cmap-node-primary"
-                onClick={() => onNavigate('modul-2')}
-                title="Klik untuk mempelajari Teori Tumbukan di Modul 2"
-              >
-                <strong>Teori Tumbukan</strong>
-              </button>
-
-              <div className="cmap-dual-pair" style={{ marginTop: '0.65rem', alignItems: 'stretch' }}>
-                <div className="cmap-sub-stack">
-                  <button type="button" className="cmap-node-btn cmap-node-effective" onClick={() => onNavigate('modul-2')}>
-                    Tumbukan Efektif
-                  </button>
-                  <span className="cmap-rel-label">↓ maka</span>
-                  <div className="cmap-outcome-box effective">Reaksi Berlangsung</div>
-                </div>
-
-                <div className="cmap-sub-stack">
-                  <button type="button" className="cmap-node-btn cmap-node-ineffective" onClick={() => onNavigate('modul-2')}>
-                    Tumbukan Tidak Efektif
-                  </button>
-                  <span className="cmap-rel-label">↓ maka</span>
-                  <div className="cmap-outcome-box ineffective">Reaksi Tidak Berlangsung</div>
-                </div>
-              </div>
-
-              <span className="cmap-rel-label" style={{ marginTop: '0.6rem' }}>membutuhkan ambang minimum</span>
-
-              <button type="button" className="cmap-node-btn cmap-node-coral" onClick={() => onNavigate('modul-4')}>
-                🔥 Energi Aktivasi (Eₐ)
-              </button>
-            </div>
-          </div>
-        </div>
+        <ReactionRateConceptMap onNavigate={onNavigate} />
       </section>
     </div>
   );

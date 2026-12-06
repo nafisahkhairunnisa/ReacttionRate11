@@ -166,7 +166,7 @@ export function QuizPage({ onNavigate }) {
             Beranda
           </button>
           <span className="breadcrumb-sep">/</span>
-          <span className="breadcrumb-current">Kuis Komprehensif (20 Soal C3–C5)</span>
+          <span className="breadcrumb-current">Evaluasi (20 Soal Pilihan Ganda)</span>
         </div>
         <div className="page-nav-actions">
           <Button variant="secondary" size="sm" onClick={() => onNavigate('home')}>
@@ -182,14 +182,14 @@ export function QuizPage({ onNavigate }) {
       <header className="quiz-page-hero">
         <div className="hero-badge-row">
           <Badge variant="primary">EVALUASI KOMPREHENSIF</Badge>
-          <Badge variant="cyan">20 Soal Pilihan Ganda • Level C3–C5</Badge>
+          <Badge variant="cyan">20 Soal Pilihan Ganda</Badge>
           <span className="hero-time-estimate">⏱ Tanpa Batas Waktu • Umpan Balik Instan</span>
         </div>
         <h1 className="quiz-page-title">
-          Kuis Evaluasi Keseluruhan: Laju Reaksi Kimia (20 Soal C3–C5)
+          Evaluasi Keseluruhan: Laju Reaksi Kimia (20 Soal)
         </h1>
         <p className="quiz-page-desc">
-          Uji kemampuan penerapan (C3), analisis data &amp; grafik (C4), serta evaluasi desain kinetika kimia (C5) 
+          Uji kemampuan penerapan konsep, analisis data &amp; grafik, serta evaluasi mekanisme kinetika kimia 
           mencakup seluruh Modul 1 sampai Modul 5.
         </p>
       </header>
@@ -247,7 +247,7 @@ export function QuizPage({ onNavigate }) {
 
           {/* PEMBAHASAN LENGKAP TIAP SOAL (1-20) */}
           <div className="quiz-review-wrapper">
-            <h3 className="review-title">Pembahasan Mendalam Langkah demi Langkah ({totalQuestions} Soal C3–C5)</h3>
+            <h3 className="review-title">Pembahasan Mendalam Langkah demi Langkah ({totalQuestions} Soal)</h3>
             <div className="review-list">
               {QUIZ_QUESTIONS.map((q, index) => {
                 const userAns = selectedAnswers[q.id];
@@ -258,7 +258,6 @@ export function QuizPage({ onNavigate }) {
                     <div className="review-item-header">
                       <div className="review-num-badge">
                         <span className="q-badge">Soal #{index + 1}</span>
-                        {q.level && <Badge variant="warning">Level {q.level}</Badge>}
                         <span className="q-cat">{q.category}</span>
                       </div>
                       <Badge variant={isCorrect ? 'effective' : 'ineffective'}>
@@ -328,7 +327,6 @@ export function QuizPage({ onNavigate }) {
             <div className="q-card-header">
               <div className="q-header-meta">
                 <span className="q-sequence">SOAL {currentIdx + 1} DARI {totalQuestions}</span>
-                {currentQ.level && <Badge variant="warning">Level {currentQ.level}</Badge>}
                 <Badge variant="cyan">{currentQ.category}</Badge>
               </div>
               <button

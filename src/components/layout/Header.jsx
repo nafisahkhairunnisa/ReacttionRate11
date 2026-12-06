@@ -1,6 +1,16 @@
 import { useState, useEffect, useRef } from 'react';
 import { useAuth } from '../../hooks/useAuth';
+import { useCourseProgress } from '../../hooks/useCourseProgress';
+import { COURSE_CHAPTERS } from '../../data/courseChapters';
 import { getStorageItem, setStorageItem, STORAGE_KEYS } from '../../utils/storage';
+
+const MODULE_ICONS = {
+  1: '🧪',
+  2: '⚗️',
+  3: '📊',
+  4: '⚡',
+  5: '🎓'
+};
 
 const DEFAULT_SIDEBAR_WIDTH = 264;
 const MIN_SIDEBAR_WIDTH = 190;
@@ -29,6 +39,7 @@ function saveSidebarWidth(width) {
  */
 export function Header({
   currentPage = 'home',
+  activeSubchapter = '',
   onNavigate,
   isCollapsed = false,
   onToggleCollapse,
@@ -37,6 +48,8 @@ export function Header({
   onCloseMobile
 }) {
   const { currentUser, isLoggedIn, isTeacher, logout } = useAuth();
+  const { isSubchapterComplete } = useCourseProgress();
+  const [manualCollapsedMods, setManualCollapsedMods] = useState({});
 
   // Lebar sidebar persisten (dapat digeser-geser dengan mouse/touch/keyboard)
   const [sidebarWidth, setSidebarWidth] = useState(() => {
@@ -176,13 +189,29 @@ export function Header({
     }
   };
 
-  const handleNav = (pageId) => {
+  const handleNav = (pageId, subchapterId) => {
+    if (subchapterId === undefined && pageId.startsWith('modul-')) {
+      setManualCollapsedMods((prev) => ({ ...prev, [pageId]: false }));
+    }
     if (onNavigate) {
-      onNavigate(pageId);
+      onNavigate(pageId, subchapterId);
     }
     if (onCloseMobile) {
       onCloseMobile();
     }
+  };
+
+  const toggleModuleExpand = (pageId) => {
+    setManualCollapsedMods((prev) => {
+      const currentlyExpanded = isModuleExpanded(pageId);
+      return { ...prev, [pageId]: currentlyExpanded };
+    });
+  };
+
+  const isModuleExpanded = (pageId) => {
+    if (manualCollapsedMods[pageId] === true) return false;
+    if (manualCollapsedMods[pageId] === false) return true;
+    return currentPage === pageId;
   };
 
   const sidebarInlineStyle = {
@@ -347,48 +376,66 @@ export function Header({
 
             {isLoggedIn && (
               <>
-                <div className="sidebar-section-label">Modul Belajar</div>
+                <div className="sidebar-section-label">Modul &amp; Sub-bab</div>
                 <div className="sidebar-nav-group">
-                  <button
-                    type="button"
-                    className={`sidebar-nav-btn ${currentPage === 'modul-1' ? 'active' : ''}`}
-                    onClick={() => handleNav('modul-1')}
-                  >
-                    <span className="sidebar-nav-icon" aria-hidden="true">🧪</span>
-                    <span className="sidebar-nav-label">Modul 1</span>
-                  </button>
-                  <button
-                    type="button"
-                    className={`sidebar-nav-btn ${currentPage === 'modul-2' ? 'active' : ''}`}
-                    onClick={() => handleNav('modul-2')}
-                  >
-                    <span className="sidebar-nav-icon" aria-hidden="true">⚗️</span>
-                    <span className="sidebar-nav-label">Modul 2</span>
-                  </button>
-                  <button
-                    type="button"
-                    className={`sidebar-nav-btn ${currentPage === 'modul-3' ? 'active' : ''}`}
-                    onClick={() => handleNav('modul-3')}
-                  >
-                    <span className="sidebar-nav-icon" aria-hidden="true">📊</span>
-                    <span className="sidebar-nav-label">Modul 3</span>
-                  </button>
-                  <button
-                    type="button"
-                    className={`sidebar-nav-btn ${currentPage === 'modul-4' ? 'active' : ''}`}
-                    onClick={() => handleNav('modul-4')}
-                  >
-                    <span className="sidebar-nav-icon" aria-hidden="true">⚡</span>
-                    <span className="sidebar-nav-label">Modul 4</span>
-                  </button>
-                  <button
-                    type="button"
-                    className={`sidebar-nav-btn ${currentPage === 'modul-5' ? 'active' : ''}`}
-                    onClick={() => handleNav('modul-5')}
-                  >
-                    <span className="sidebar-nav-icon" aria-hidden="true">🎓</span>
-                    <span className="sidebar-nav-label">Modul 5</span>
-                  </button>
+                  {COURSE_CHAPTERS.map((chapter) => {
+                    const pageId = `modul-${chapter.number}`;
+                    const isModActive = currentPage === pageId;
+                    const expanded = isModuleExpanded(pageId);
+
+                    return (
+                      <div key={chapter.id} className={`sidebar-module-block${isModActive ? ' is-active' : ''}`}>
+                        {/* Heading 1: Modul 1 dst */}
+                        <div className="sidebar-module-row">
+                          <button
+                            type="button"
+                            className={`sidebar-nav-btn sidebar-nav-h1 ${isModActive ? 'active' : ''}`}
+                            onClick={() => handleNav(pageId)}
+                          >
+                            <span className="sidebar-nav-icon" aria-hidden="true">{MODULE_ICONS[chapter.number] || '📘'}</span>
+                            <span className="sidebar-nav-label">Modul {chapter.number}</span>
+                          </button>
+
+                          <button
+                            type="button"
+                            className={`sidebar-expand-btn${expanded ? ' expanded' : ''}`}
+                            onClick={() => toggleModuleExpand(pageId)}
+                            aria-label={`${expanded ? 'Tutup' : 'Buka'} daftar sub-bab Modul ${chapter.number}`}
+                            aria-expanded={expanded}
+                            title={`${expanded ? 'Sembunyikan' : 'Lihat'} sub-bab Modul ${chapter.number}`}
+                          >
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                              <polyline points="9 18 15 12 9 6" />
+                            </svg>
+                          </button>
+                        </div>
+
+                        {/* Heading 2: Daftar Sub-bab di bawah Modul */}
+                        {expanded && (
+                          <div className="sidebar-subnav-list" role="group" aria-label={`Sub-bab Modul ${chapter.number}`}>
+                            {chapter.subchapters.map((sub) => {
+                              const isSubActive = isModActive && activeSubchapter === sub.id;
+                              const isDone = isSubchapterComplete(sub.id);
+
+                              return (
+                                <button
+                                  key={sub.id}
+                                  type="button"
+                                  className={`sidebar-nav-h2${isSubActive ? ' active' : ''}`}
+                                  onClick={() => handleNav(pageId, sub.id)}
+                                  title={`${sub.id} ${sub.title}`}
+                                >
+                                  <span className="sidebar-sub-num">{sub.id}</span>
+                                  <span className="sidebar-sub-title">{sub.title}</span>
+                                  {isDone && <span className="sidebar-sub-check" aria-label="Selesai">✓</span>}
+                                </button>
+                              );
+                            })}
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
                 </div>
 
                 <div className="sidebar-section-label">Evaluasi</div>
@@ -399,7 +446,7 @@ export function Header({
                     onClick={() => handleNav('kuis')}
                   >
                     <span className="sidebar-nav-icon" aria-hidden="true">📝</span>
-                    <span className="sidebar-nav-label">Kuis (20 Soal)</span>
+                    <span className="sidebar-nav-label">Evaluasi (20 Soal)</span>
                   </button>
                 </div>
               </>

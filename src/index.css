@@ -15,13 +15,17 @@ html, body {
   padding: 0;
   width: 100%;
   min-height: 100%;
-  background-color: var(--color-bg-app);
+  color-scheme: only light;
+  background-color: #fff2ef;
+  color: #2b3245;
 }
 
 #root {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  color-scheme: only light;
+  background-color: #fff2ef;
 }
 
 /* App Shell Layout — Sidebar Kiri ala ChatGPT */

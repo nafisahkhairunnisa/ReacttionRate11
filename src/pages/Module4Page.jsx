@@ -41,7 +41,7 @@ export function Module4Page({ onNavigate }) {
       {/* Hero Header Modul 4 */}
       <header className="module-page-hero">
         <div className="hero-badge-row">
-          <Badge variant="primary">LKPD DIGITAL #04</Badge>
+          <Badge variant="primary">MODUL DIGITAL #04</Badge>
           <Badge variant="cyan">Materi Lanjutan</Badge>
           <span className="hero-time-estimate">⏱ Estimasi Belajar: 30 Menit</span>
         </div>
@@ -494,12 +494,12 @@ export function Module4Page({ onNavigate }) {
                     <h4>Siap Uji Pemahaman di Arena Kuis?</h4>
                     <p>
                       Anda telah menyelesaikan materi inti dari Modul 1 hingga Modul 4! 
-                      Sekarang Anda dapat mengerjakan kuis Modul 4 (5 soal), lalu mengikuti <strong>Kuis Evaluasi Komprehensif 20 Soal (C3–C5)</strong> 
+                      Sekarang Anda dapat mengerjakan kuis Modul 4 (5 soal), lalu mengikuti <strong>Evaluasi Komprehensif 20 Soal</strong> 
                       dan mengklaim <strong>Sertifikat Digital</strong> di Modul 5.
                     </p>
                     <div className="teaser-status">
                       <Button variant="primary" size="sm" onClick={() => onNavigate('kuis')}>
-                        Mulai Kuis Komprehensif (20 Soal C3–C5) 📝 →
+                        Mulai Evaluasi (20 Soal) 📝 →
                       </Button>
                     </div>
                   </div>

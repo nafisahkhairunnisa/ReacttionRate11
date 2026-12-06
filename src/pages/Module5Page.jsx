@@ -78,7 +78,7 @@ export function Module5Page({ onNavigate }) {
       {/* Hero Header Modul 5 */}
       <header className="module-page-hero">
         <div className="hero-badge-row">
-          <Badge variant="primary">LKPD DIGITAL #05</Badge>
+          <Badge variant="primary">MODUL DIGITAL #05</Badge>
           <Badge variant="cyan">Kelulusan &amp; Sertifikasi</Badge>
           <span className="hero-time-estimate">⏱ Evaluasi Mandiri</span>
         </div>
@@ -86,7 +86,7 @@ export function Module5Page({ onNavigate }) {
           Modul 5: Evaluasi Akhir &amp; Klaim Sertifikat Kelulusan
         </h1>
         <p className="module-page-desc">
-          Uji pemahaman komprehensif Anda melalui arena kuis 20 soal HOTS (C3–C5), kerjakan kuis latihan Modul 5, tinjau analisis diagnostik per bab, 
+          Uji pemahaman komprehensif Anda melalui arena evaluasi 20 soal, kerjakan kuis latihan Modul 5, tinjau analisis diagnostik per bab, 
           dan klaim sertifikat digital kelulusan resmi ChemVerse.
         </p>
       </header>
@@ -164,7 +164,7 @@ export function Module5Page({ onNavigate }) {
 
                 <div className="subchapter-body">
                   <p>
-                    Ujian komprehensif terdiri atas <strong>20 soal pilihan ganda berstandar HOTS (C3–C5)</strong> yang menguji 
+                    Ujian komprehensif terdiri atas <strong>20 soal pilihan ganda</strong> yang menguji 
                     pemahaman Anda pada Modul 1 (Konsep &amp; Stoikiometri Laju), Modul 2 (Teori Tumbukan &amp; 4 Faktor), 
                     Modul 3 (Persamaan Laju &amp; Orde), serta Modul 4 (Energi Aktivasi &amp; Katalis).
                   </p>
@@ -193,7 +193,7 @@ export function Module5Page({ onNavigate }) {
                         className="btn-launch-quiz"
                         onClick={() => onNavigate('kuis')}
                       >
-                        📝 {bestScore !== null ? 'Kerjakan Ulang Kuis (20 Soal C3–C5)' : 'Mulai Kerjakan Kuis Sekarang (20 Soal C3–C5)'}
+                        📝 {bestScore !== null ? 'Kerjakan Ulang Evaluasi (20 Soal)' : 'Mulai Kerjakan Evaluasi Sekarang (20 Soal)'}
                       </Button>
                       <span className="exam-hint">
                         Dilengkapi pembahasan lengkap dan umpan balik langsung setelah submit.

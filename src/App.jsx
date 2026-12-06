@@ -3,6 +3,7 @@ import { CourseProgressProvider } from './context/CourseProgressContext.jsx';
 import { GamificationProvider } from './context/GamificationContext.jsx';
 import { AuthProvider } from './context/AuthContext.jsx';
 import { useAuth } from './hooks/useAuth';
+import { COURSE_CHAPTERS } from './data/courseChapters';
 import { Header } from './components/layout/Header';
 import { HomePage } from './components/home/HomePage';
 import { Module1Page } from './pages/Module1Page';
@@ -14,29 +15,47 @@ import { QuizPage } from './pages/QuizPage';
 import { LoginPage } from './pages/LoginPage';
 import { TeacherDashboardPage } from './pages/TeacherDashboardPage';
 
+const VALID_PAGES = ['home', 'modul-1', 'modul-2', 'modul-3', 'modul-4', 'modul-5', 'kuis', 'login', 'guru'];
+
+const DEFAULT_SUBCHAPTER = {
+  'modul-1': '1.1',
+  'modul-2': '2.1',
+  'modul-3': '3.1',
+  'modul-4': '4.1',
+  'modul-5': '5.1'
+};
+
+function isValidSubchapterForPage(pageId, subId) {
+  if (!pageId.startsWith('modul-') || !subId) return false;
+  const num = Number(pageId.replace('modul-', ''));
+  const chapter = COURSE_CHAPTERS.find((c) => c.number === num);
+  return Boolean(chapter && chapter.subchapters.some((s) => s.id === subId));
+}
+
 /**
- * Mendapatkan ID halaman awal dari hash URL peramban
- * Mendukung navigasi: #home, #modul-1 s.d. #modul-5, #kuis, #login, #guru
+ * Mendapatkan ID halaman & sub-bab awal dari hash URL peramban
+ * Mendukung: #home, #modul-1 s.d. #modul-5 (atau #modul-2/2.3), #kuis, #login, #guru
  */
-function getInitialPage() {
-  const hash = window.location.hash.replace('#', '');
-  const validPages = ['home', 'modul-1', 'modul-2', 'modul-3', 'modul-4', 'modul-5', 'kuis', 'login', 'guru'];
-  if (validPages.includes(hash)) return hash;
-  return 'home';
+function getInitialRoute() {
+  const raw = window.location.hash.replace('#', '');
+  const [pagePart, subPart] = raw.split('/');
+  const page = VALID_PAGES.includes(pagePart) ? pagePart : 'home';
+  const sub = isValidSubchapterForPage(page, subPart)
+    ? subPart
+    : (DEFAULT_SUBCHAPTER[page] || '');
+  return { page, sub };
 }
 
 /**
  * Komponen Pengelola Rute & Hak Akses Berdasarkan Status Login
  */
-function AppContent({ currentPage, navigateTo }) {
+function AppContent({ currentPage, activeSubchapter, navigateTo }) {
   const { isLoggedIn, isTeacher, authLoading } = useAuth();
 
-  // Halaman terlindungi yang mensyaratkan pengguna masuk (login)
   const protectedPages = ['modul-1', 'modul-2', 'modul-3', 'modul-4', 'modul-5', 'kuis'];
   const isProtected = protectedPages.includes(currentPage);
   const isTeacherPage = currentPage === 'guru';
 
-  // Tampilan transisi saat verifikasi Firebase awal berjalan
   if (authLoading) {
     return (
       <div className="auth-loading-screen">
@@ -46,7 +65,6 @@ function AppContent({ currentPage, navigateTo }) {
     );
   }
 
-  // Jika mengakses modul atau kuis tanpa login, arahkan ke login dengan pemberitahuan
   if (isProtected && !isLoggedIn) {
     return (
       <LoginPage
@@ -56,7 +74,6 @@ function AppContent({ currentPage, navigateTo }) {
     );
   }
 
-  // Jika mengakses Panel Guru tanpa login sebagai guru
   if (isTeacherPage && (!isLoggedIn || !isTeacher)) {
     return (
       <LoginPage
@@ -66,6 +83,10 @@ function AppContent({ currentPage, navigateTo }) {
     );
   }
 
+  const handleSubchapterChange = (subId) => {
+    navigateTo(currentPage, subId);
+  };
+
   return (
     <>
       {currentPage === 'home' && (
@@ -73,23 +94,43 @@ function AppContent({ currentPage, navigateTo }) {
       )}
 
       {currentPage === 'modul-1' && (
-        <Module1Page onNavigate={navigateTo} />
+        <Module1Page
+          onNavigate={navigateTo}
+          activeSubchapter={activeSubchapter}
+          onSelectSubchapter={handleSubchapterChange}
+        />
       )}
 
       {currentPage === 'modul-2' && (
-        <Module2Page onNavigate={navigateTo} />
+        <Module2Page
+          onNavigate={navigateTo}
+          activeSubchapter={activeSubchapter}
+          onSelectSubchapter={handleSubchapterChange}
+        />
       )}
 
       {currentPage === 'modul-3' && (
-        <Module3Page onNavigate={navigateTo} />
+        <Module3Page
+          onNavigate={navigateTo}
+          activeSubchapter={activeSubchapter}
+          onSelectSubchapter={handleSubchapterChange}
+        />
       )}
 
       {currentPage === 'modul-4' && (
-        <Module4Page onNavigate={navigateTo} />
+        <Module4Page
+          onNavigate={navigateTo}
+          activeSubchapter={activeSubchapter}
+          onSelectSubchapter={handleSubchapterChange}
+        />
       )}
 
       {currentPage === 'modul-5' && (
-        <Module5Page onNavigate={navigateTo} />
+        <Module5Page
+          onNavigate={navigateTo}
+          activeSubchapter={activeSubchapter}
+          onSelectSubchapter={handleSubchapterChange}
+        />
       )}
 
       {currentPage === 'kuis' && (
@@ -109,19 +150,18 @@ function AppContent({ currentPage, navigateTo }) {
 
 /**
  * Root Application Component - ChemVerse (KinetiLab 11)
- * Mengelola navigasi terpusat seluruh modul (Modul 1 s.d. 5), kuis interaktif,
- * sistem autentikasi pengguna (Login), dan Panel Guru.
+ * Mengelola navigasi terpusat seluruh modul (Modul 1 s.d. 5), sub-bab di sidebar kiri,
+ * evaluasi, autentikasi pengguna, dan Panel Guru.
  */
 function App() {
-  const [currentPage, setCurrentPage] = useState(getInitialPage);
+  const [route, setRoute] = useState(getInitialRoute);
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
 
   // Pantau perubahan hash di URL
   useEffect(() => {
     const handleHashChange = () => {
-      const page = getInitialPage();
-      setCurrentPage(page);
+      setRoute(getInitialRoute());
       setIsMobileSidebarOpen(false);
     };
 
@@ -129,11 +169,23 @@ function App() {
     return () => window.removeEventListener('hashchange', handleHashChange);
   }, []);
 
-  // Fungsi navigasi halaman terpusat
-  const navigateTo = (pageId) => {
-    setCurrentPage(pageId);
+  // Fungsi navigasi halaman & sub-bab terpusat
+  const navigateTo = (pageId, subchapterId) => {
+    const targetSub = isValidSubchapterForPage(pageId, subchapterId)
+      ? subchapterId
+      : (DEFAULT_SUBCHAPTER[pageId] || '');
+
+    setRoute({ page: pageId, sub: targetSub });
     setIsMobileSidebarOpen(false);
-    window.location.hash = pageId === 'home' ? '' : pageId;
+
+    if (pageId === 'home') {
+      window.location.hash = '';
+    } else if (targetSub && targetSub !== DEFAULT_SUBCHAPTER[pageId]) {
+      window.location.hash = `${pageId}/${targetSub}`;
+    } else {
+      window.location.hash = pageId;
+    }
+
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -142,9 +194,10 @@ function App() {
       <CourseProgressProvider>
         <GamificationProvider>
           <div className="app-layout">
-            {/* Sidebar Navigasi Kiri & Status Pengguna */}
+            {/* Sidebar Navigasi Kiri: Modul (Heading 1) & Sub-bab (Heading 2) */}
             <Header
-              currentPage={currentPage}
+              currentPage={route.page}
+              activeSubchapter={route.sub}
               onNavigate={navigateTo}
               isCollapsed={isSidebarCollapsed}
               onToggleCollapse={() => setIsSidebarCollapsed((prev) => !prev)}
@@ -155,7 +208,11 @@ function App() {
 
             <div className="app-workspace">
               <main className="app-main-content">
-                <AppContent currentPage={currentPage} navigateTo={navigateTo} />
+                <AppContent
+                  currentPage={route.page}
+                  activeSubchapter={route.sub}
+                  navigateTo={navigateTo}
+                />
               </main>
             </div>
           </div>

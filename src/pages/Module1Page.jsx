@@ -32,7 +32,7 @@ export function Module1Page({ onNavigate }) {
       {/* Identitas Halaman Modul 1 */}
       <header className="module-page-hero">
         <div className="hero-badge-row">
-          <Badge variant="primary">LKPD DIGITAL #01</Badge>
+          <Badge variant="primary">MODUL DIGITAL #01</Badge>
           <Badge variant="cyan">Materi Inti Aktif</Badge>
           <span className="hero-time-estimate">⏱ Estimasi Belajar: 25 Menit</span>
         </div>
