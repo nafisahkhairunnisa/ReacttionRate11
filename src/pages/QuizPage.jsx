@@ -172,8 +172,8 @@ export function QuizPage({ onNavigate }) {
           <Button variant="secondary" size="sm" onClick={() => onNavigate('home')}>
             ← Ke Dashboard
           </Button>
-          <Button variant="secondary" size="sm" onClick={() => onNavigate('modul-5')}>
-            Ke Modul 5 →
+          <Button variant="secondary" size="sm" onClick={() => onNavigate('modul-4')}>
+            ← Ke Modul 4
           </Button>
         </div>
       </nav>
@@ -190,7 +190,7 @@ export function QuizPage({ onNavigate }) {
         </h1>
         <p className="quiz-page-desc">
           Uji kemampuan penerapan konsep, analisis data &amp; grafik, serta evaluasi mekanisme kinetika kimia 
-          mencakup seluruh Modul 1 sampai Modul 5.
+          mencakup seluruh Modul 1 sampai Modul 4.
         </p>
       </header>
 
@@ -231,7 +231,7 @@ export function QuizPage({ onNavigate }) {
             <p className="results-desc-text">
               Anda menjawab dengan benar <strong>{correctCount} dari {totalQuestions} soal</strong>. 
               {scorePercent >= 70
-                ? ' Selamat! Pemahaman kinetika kimia Anda telah sangat solid. Anda berhak mengklaim sertifikat kelulusan digital!'
+                ? ' Selamat! Pemahaman kinetika kimia Anda telah sangat solid dan melampaui standar KKM.'
                 : ' Jangan berkecil hati! Silakan pelajari kembali pembahasan di bawah ini dan ulangi kuis untuk hasil maksimal.'}
             </p>
 
@@ -239,8 +239,8 @@ export function QuizPage({ onNavigate }) {
               <Button variant="secondary" size="lg" onClick={handleResetQuiz}>
                 🔄 Ulangi Pengerjaan Kuis
               </Button>
-              <Button variant="primary" size="lg" onClick={() => onNavigate('modul-5')}>
-                🎓 Klaim Sertifikat di Modul 5 →
+              <Button variant="primary" size="lg" onClick={() => onNavigate('home')}>
+                🏠 Kembali ke Beranda
               </Button>
             </div>
           </div>
@@ -406,11 +406,11 @@ export function QuizPage({ onNavigate }) {
 
       {/* Navigasi Kembali Bawah */}
       <footer className="page-bottom-nav">
-        <Button variant="secondary" size="lg" onClick={() => onNavigate('home')}>
-          🏠 Kembali ke Beranda
+        <Button variant="secondary" size="lg" onClick={() => onNavigate('modul-4')}>
+          ← Kembali ke Modul 4
         </Button>
-        <Button variant="primary" size="lg" onClick={() => onNavigate('modul-5')}>
-          Klaim Sertifikat di Modul 5 →
+        <Button variant="primary" size="lg" onClick={() => onNavigate('home')}>
+          🏠 Kembali ke Beranda
         </Button>
       </footer>
     </div>

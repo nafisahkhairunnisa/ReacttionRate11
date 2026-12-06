@@ -1,6 +1,6 @@
 /**
  * Bank Soal Kuis Per Modul (Masing-masing 5 Soal Pilihan Ganda)
- * Mencakup Modul 1, Modul 2, Modul 3, Modul 4, dan Modul 5.
+ * Mencakup Modul 1, Modul 2, Modul 3, dan Modul 4.
  * Menggunakan notasi baku laju reaksi "r" (tanpa "v").
  */
 
@@ -294,79 +294,6 @@ export const MODULE_QUIZZES = {
       correctAnswer: 'B',
       hint: 'Tanpa katalis Fe, reaksi N₂ dan H₂ sangat lambat karena ikatan rangkap tiga N≡N sangat kuat.',
       explanation: 'Katalis serbuk besi (Fe) menurunkan energi aktivasi pemutusan ikatan kuat N≡N sehingga laju pembentukan NH₃ meningkat pesat pada suhu operasional ~450 °C.'
-    }
-  ],
-
-  'modul-5': [
-    {
-      id: 'm5-q1',
-      question: 'Seorang siswa mengukur laju penguraian H₂O₂ tanpa katalis (r = 0,004 M/s) dan dengan katalis Fe³⁺ (r = 0,120 M/s) pada suhu sama. Untuk mempercepat pengawetan makanan secara aman, tindakan manakah yang paling tepat menerapkan prinsip berkebalikan dari percobaan tersebut?',
-      options: [
-        { id: 'A', text: 'Menyimpan makanan di lemari pendingin dan menambahkan antioksidan (inhibitor) agar laju reaksi oksidasi melambat' },
-        { id: 'B', text: 'Memotong makanan sekecil mungkin di udara terbuka bersuhu 40 °C' },
-        { id: 'C', text: 'Menambahkan enzim pengoksidasi agar pembusukan cepat selesai' },
-        { id: 'D', text: 'Meningkatkan kadar oksigen murni di sekitar makanan' },
-        { id: 'E', text: 'Mengganti wadah kedap udara dengan piring terbuka' }
-      ],
-      correctAnswer: 'A',
-      hint: 'Pengawetan bertujuan MEMPERLAMBAT reaksi pembusukan/oksidasi.',
-      explanation: 'Pendinginan (menurunkan suhu) menurunkan energi kinetik molekul, sementara inhibitor/antioksidan menghambat jalur reaksi oksidasi sehingga makanan jauh lebih awet.'
-    },
-    {
-      id: 'm5-q2',
-      question: 'Untuk menguji efektivitas pelarutan obat maag, dua tablet antasida identik dimasukkan ke dalam larutan HCl dengan perlakuan berbeda:\n(1) Utuh, suhu 25 °C\n(2) Digerus halus, suhu 37 °C\nMengapa kondisi (2) jauh lebih relevan bagi kerja obat di lambung manusia?',
-      options: [
-        { id: 'A', text: 'Karena pengunyahan memperbesar luas permukaan dan suhu tubuh ~37 °C meningkatkan tumbukan efektif' },
-        { id: 'B', text: 'Karena suhu 37 °C membekukan asam lambung' },
-        { id: 'C', text: 'Karena menggerus tablet mengubahnya menjadi basa kuat NaOH' },
-        { id: 'D', text: 'Karena HCl tidak dapat bereaksi di bawah suhu 50 °C' },
-        { id: 'E', text: 'Karena luas permukaan lebih kecil mempercepat reaksi penetralan' }
-      ],
-      correctAnswer: 'A',
-      hint: 'Gabungkan dua faktor laju reaksi: luas permukaan sentuh + suhu fisiologis tubuh.',
-      explanation: 'Mengunyah/menggerus tablet memperbesar luas bidang sentuh dengan HCl lambung, dan suhu tubuh 37 °C memperbesar fraksi tumbukan efektif untuk menetralkan asam lambung lebih cepat.'
-    },
-    {
-      id: 'm5-q3',
-      question: 'Seorang siswa melakukan percobaan Mg + 2HCl → MgCl₂ + H₂ dan memperoleh kesimpulan: "Karena koefisien HCl adalah 2, maka reaksi pasti berorde 2 terhadap HCl." Evaluasi yang paling tepat terhadap pernyataan tersebut adalah...',
-      options: [
-        { id: 'A', text: 'Benar, karena hukum laju selalu mengikuti koefisien stoikiometri' },
-        { id: 'B', text: 'Keliru, karena orde reaksi hanya dapat dipastikan melalui data eksperimen variasi konsentrasi' },
-        { id: 'C', text: 'Benar, asalkan logam Mg digunakan dalam bentuk pita' },
-        { id: 'D', text: 'Keliru, karena padatan Mg seharusnya memiliki orde 2' },
-        { id: 'E', text: 'Benar hanya jika gas H₂ ditampung dalam balon' }
-      ],
-      correctAnswer: 'B',
-      hint: 'Bedakan makna koefisien reaksi stoikiometri dengan orde reaksi kinetika.',
-      explanation: 'Pernyataan tersebut keliru secara konseptual karena koefisien persamaan reaksi setara tidak menentukan orde reaksi; orde hanya bisa ditentukan secara eksperimental.'
-    },
-    {
-      id: 'm5-q4',
-      question: 'Jika hasil kuis evaluasi akhir komprehensif seorang siswa adalah 65/100 (KKM = 70), langkah diagnostik dan tindak lanjut paling tepat sesuai alur Modul 5 adalah...',
-      options: [
-        { id: 'A', text: 'Langsung mencetak sertifikat resmi berpredikat Master Kinetika Kimia' },
-        { id: 'B', text: 'Meninjau pembahasan butir soal yang salah, mengulang subbab terkait di Modul 1–4, lalu mengikuti ulang evaluasi' },
-        { id: 'C', text: 'Mengubah kunci jawaban agar skor menjadi 100' },
-        { id: 'D', text: 'Menghapus seluruh progres modul 1 sampai 4' },
-        { id: 'E', text: 'Mengabaikan nilai dan berhenti belajar kimia' }
-      ],
-      correctAnswer: 'B',
-      hint: 'Ingat fungsi Analisis Diagnostik Remedial dan syarat KKM sertifikat pada Modul 5.',
-      explanation: 'Jika skor belum mencapai KKM (≥ 70), sertifikat belum diterbitkan. Siswa menggunakan analisis diagnostik di Modul 5 untuk mengulang konsep yang masih lemah lalu mengulang kuis.'
-    },
-    {
-      id: 'm5-q5',
-      question: 'Dalam sebuah sistem konverter katalitik knalpot kendaraan bermotor digunakan logam Pt/Pd/Rh berbentuk sarang lebah berpori halus. Kombinasi konsep laju reaksi yang diterapkan pada desain ini adalah...',
-      options: [
-        { id: 'A', text: 'Penurunan suhu dan peningkatan konsentrasi' },
-        { id: 'B', text: 'Penggunaan katalis heterogen dengan luas permukaan kontak sangat besar' },
-        { id: 'C', text: 'Penambahan inhibitor untuk memperlambat pembakaran' },
-        { id: 'D', text: 'Pengubahan reaksi eksoterm menjadi endoterm' },
-        { id: 'E', text: 'Peningkatan energi aktivasi gas buang CO dan NOₓ' }
-      ],
-      correctAnswer: 'B',
-      hint: 'Perhatikan dua fitur utamanya: logam Pt/Pd/Rh (katalis) + struktur sarang lebah berpori (luas permukaan).',
-      explanation: 'Struktur sarang lebah memaksimalkan luas permukaan kontak, sementara logam Pt/Pd/Rh bertindak sebagai katalis heterogen yang menurunkan Eₐ perubahan gas beracun CO/NOₓ menjadi gas aman CO₂ dan N₂.'
     }
   ]
 };

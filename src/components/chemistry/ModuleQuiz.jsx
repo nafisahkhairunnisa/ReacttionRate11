@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { MODULE_QUIZZES } from '../../data/moduleQuizzes';
 import { useGamification } from '../../hooks/useGamification';
+import { useCourseProgress } from '../../hooks/useCourseProgress';
 import { getStorageItem, setStorageItem } from '../../utils/storage';
 import { Button } from '../common/Button';
 import { Badge } from '../common/Badge';
@@ -15,12 +16,13 @@ function persistModuleQuizResult(storageKey, score, nextBest) {
 
 /**
  * ModuleQuiz Component - ChemVerse
- * Kuis Latihan Mandiri 5 Soal di dalam masing-masing Modul (Modul 1 s.d. Modul 5).
+ * Kuis Latihan Mandiri 5 Soal di dalam masing-masing Modul (Modul 1 s.d. Modul 4).
  */
 export function ModuleQuiz({ moduleId, moduleLabel, onCompleteQuiz }) {
   const questions = MODULE_QUIZZES[moduleId] || [];
   const storageKey = `kinetilab_mod_quiz_${moduleId}`;
   const { addXP } = useGamification();
+  const { markModuleQuizComplete } = useCourseProgress();
 
   const [savedBest, setSavedBest] = useState(() => {
     const saved = getStorageItem(storageKey, null);
@@ -58,8 +60,11 @@ export function ModuleQuiz({ moduleId, moduleLabel, onCompleteQuiz }) {
     addXP(Math.round(score / 2));
     setIsSubmitted(true);
 
-    if (score >= 60 && onCompleteQuiz) {
-      onCompleteQuiz();
+    if (score >= 60) {
+      markModuleQuizComplete(moduleId);
+      if (onCompleteQuiz) {
+        onCompleteQuiz();
+      }
     }
   };
 
@@ -89,13 +94,13 @@ export function ModuleQuiz({ moduleId, moduleLabel, onCompleteQuiz }) {
       </div>
 
       {isSubmitted && (
-        <div className={`mod-quiz-result-banner ${finalScore >= 80 ? 'pass' : 'review'}`} role="status">
+        <div className={`mod-quiz-result-banner ${finalScore >= 60 ? 'pass' : 'review'}`} role="status">
           <div>
             <strong>Hasil {moduleLabel}: {finalScore} / 100</strong> ({correctCount} benar dari {total} soal)
             <p style={{ margin: '0.25rem 0 0', fontSize: '0.9rem' }}>
-              {finalScore >= 80
-                ? 'Hebat! Anda menguasai konsep inti modul ini dengan baik.'
-                : 'Tinjau kembali pembahasan di tiap soal di bawah ini, lalu coba ulangi kuis jika diperlukan.'}
+              {finalScore >= 60
+                ? 'Selamat! Kuis modul ini tuntas (≥ 60) dan modul berikutnya kini terbuka.'
+                : 'Skor minimal 60 / 100 diperlukan untuk menuntaskan kuis dan membuka modul berikutnya. Tinjau pembahasan lalu ulangi kuis!'}
             </p>
           </div>
           <Button variant="secondary" size="sm" onClick={handleRetry}>

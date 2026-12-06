@@ -13,7 +13,7 @@ export const BADGES = [
   {
     id: 'badge-collision',
     title: 'Pemburu Tumbukan',
-    description: 'Menemukan kombinasi tumbukan efektif pada Simulator Partikel 2D.',
+    description: 'Memahami syarat orientasi dan energi aktivasi pada teori tumbukan efektif.',
     icon: '🎯',
     color: '#06b6d4'
   },

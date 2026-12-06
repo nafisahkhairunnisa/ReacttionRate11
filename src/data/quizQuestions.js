@@ -1,7 +1,7 @@
 /**
  * Bank Soal Kuis Evaluasi Komprehensif ChemVerse - Laju Reaksi Kelas 11 SMA
  * 20 Soal Pilihan Ganda dengan Tingkat Kesulitan C3 (Aplikasi), C4 (Analisis), dan C5 (Evaluasi)
- * Mencakup seluruh materi Modul 1 s.d. Modul 5 beserta pembahasan mendalam.
+ * Mencakup seluruh materi Modul 1 s.d. Modul 4 beserta pembahasan mendalam.
  * Menggunakan notasi laju reaksi baku "r" (tanpa "v").
  */
 
@@ -315,8 +315,8 @@ export const QUIZ_QUESTIONS = [
   {
     id: 19,
     level: 'C5',
-    category: 'Modul 4 & 5 • Evaluasi: Optimasi Desain Reaktor Industri',
-    module: 'modul-5',
+    category: 'Modul 4 • Evaluasi: Optimasi Desain Reaktor Industri',
+    module: 'modul-4',
     question: 'Dalam proses Kontak industri asam sulfat (2SO₂ + O₂ ⇌ 2SO₃), seorang insinyur kimia diminta mempercepat pencapaian produksi SO₃ pada suhu operasional 450 °C tanpa memperbesar ukuran tangki reaktor. Evaluasilah opsi rekayasa berikut dan pilih strategi yang paling efektif berdasarkan prinsip kinetika kimia!',
     options: [
       { id: 'A', text: 'Menggunakan lempengan besar padatan katalis V₂O₅ yang licin dan tidak berpori' },
@@ -332,8 +332,8 @@ export const QUIZ_QUESTIONS = [
   {
     id: 20,
     level: 'C5',
-    category: 'Modul 3 & 5 • Evaluasi: Validasi Prosedur Eksperimen Kinetika',
-    module: 'modul-5',
+    category: 'Modul 3 • Evaluasi: Validasi Prosedur Eksperimen Kinetika',
+    module: 'modul-3',
     question: 'Sebuah kelompok praktikum menentukan hukum laju reaksi 2P + Q → R menggunakan 3 percobaan. Pada Percobaan 1 ([P]=0,1 M, [Q]=0,1 M) dan Percobaan 2 ([P]=0,2 M, [Q]=0,1 M), suhu dijaga tepat 25 °C. Namun pada Percobaan 3 ([P]=0,1 M, [Q]=0,2 M), larutan dipanaskan secara tidak sengaja hingga 40 °C sehingga lajunya melonjak drastis. Evaluasi ilmiah yang tepat atas data Percobaan 3 adalah...',
     options: [
       { id: 'A', text: 'Data Percobaan 3 tetap valid dipakai menghitung orde Q karena suhu tidak memengaruhi nilai k' },

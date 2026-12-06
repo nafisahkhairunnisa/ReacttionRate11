@@ -337,14 +337,91 @@ function ExperimentA() {
               {/* Posisi Tablet di dasar beker */}
               <div
                 className={`tablet-specimen ${tabletForm} ${dissolvedPct >= 100 ? 'dissolved' : ''}`}
+                aria-label={
+                  tabletForm === 'utuh'
+                    ? 'Tablet utuh di dasar gelas beker'
+                    : tabletForm === 'keping'
+                    ? '4 kepingan pecahan tablet di dasar gelas beker'
+                    : 'Serbuk halus tablet di dasar gelas beker'
+                }
                 style={{
-                  opacity: Math.max(0.1, (100 - dissolvedPct) / 100),
-                  transform: `scale(${Math.max(0.2, (100 - dissolvedPct) / 100)})`
+                  opacity: dissolvedPct >= 100 ? 0 : Math.max(0.15, (100 - dissolvedPct) / 100),
+                  transform: `scale(${Math.max(0.25, (100 - dissolvedPct) / 100)})`
                 }}
               >
-                {tabletForm === 'utuh' && <span className="tablet-disc">⚪ Tablet</span>}
-                {tabletForm === 'keping' && <span className="tablet-pieces">🧩 4 Keping</span>}
-                {tabletForm === 'serbuk' && <span className="tablet-powder">✨ Serbuk</span>}
+                {tabletForm === 'utuh' && (
+                  <svg className="specimen-svg specimen-svg--utuh" viewBox="0 0 80 34" aria-hidden="true">
+                    <ellipse cx="40" cy="24" rx="28" ry="7" fill="rgba(15, 23, 42, 0.14)" />
+                    <path d="M12 14 v8 a28 7 0 0 0 56 0 v-8 z" fill="#e2e8f0" stroke="#94a3b8" strokeWidth="1.4" />
+                    <ellipse cx="40" cy="14" rx="28" ry="7" fill="#ffffff" stroke="#cbd5e1" strokeWidth="1.4" />
+                    <line x1="25" y1="14" x2="55" y2="14" stroke="#cbd5e1" strokeWidth="1.2" strokeLinecap="round" />
+                  </svg>
+                )}
+
+                {tabletForm === 'keping' && (
+                  <svg className="specimen-svg specimen-svg--keping" viewBox="0 0 110 38" aria-hidden="true">
+                    {/* Kepingan 1 (kiri) */}
+                    <g transform="translate(8, 12) rotate(-12)">
+                      <path d="M0 10 L16 2 L20 12 L10 17 Z" fill="#ffffff" stroke="#94a3b8" strokeWidth="1.3" />
+                      <path d="M0 10 L10 17 L10 21 L0 14 Z" fill="#e2e8f0" stroke="#94a3b8" strokeWidth="1" />
+                    </g>
+                    {/* Kepingan 2 (tengah kiri) */}
+                    <g transform="translate(33, 15) rotate(8)">
+                      <path d="M2 3 L18 0 L22 10 L5 13 Z" fill="#ffffff" stroke="#94a3b8" strokeWidth="1.3" />
+                      <path d="M5 13 L22 10 L22 14 L5 17 Z" fill="#e2e8f0" stroke="#94a3b8" strokeWidth="1" />
+                    </g>
+                    {/* Kepingan 3 (tengah kanan) */}
+                    <g transform="translate(61, 13) rotate(-6)">
+                      <path d="M0 4 L15 1 L19 11 L4 14 Z" fill="#ffffff" stroke="#94a3b8" strokeWidth="1.3" />
+                      <path d="M0 4 L4 14 L4 18 L0 8 Z" fill="#e2e8f0" stroke="#94a3b8" strokeWidth="1" />
+                    </g>
+                    {/* Kepingan 4 (kanan) */}
+                    <g transform="translate(84, 16) rotate(14)">
+                      <path d="M1 2 L16 5 L13 14 L0 11 Z" fill="#ffffff" stroke="#94a3b8" strokeWidth="1.3" />
+                      <path d="M0 11 L13 14 L12 18 L0 14 Z" fill="#e2e8f0" stroke="#94a3b8" strokeWidth="1" />
+                    </g>
+                  </svg>
+                )}
+
+                {tabletForm === 'serbuk' && (
+                  <svg className="specimen-svg specimen-svg--serbuk" viewBox="0 0 130 42" aria-hidden="true">
+                    {/* Lapisan dasar tumpukan serbuk halus */}
+                    <path
+                      d="M14 36 Q38 25 65 27 Q92 24 116 36 Z"
+                      fill="rgba(255, 255, 255, 0.72)"
+                    />
+                    {/* Butiran serbuk halus tersebar di dasar beker */}
+                    <circle cx="18" cy="35" r="1.6" fill="#ffffff" />
+                    <circle cx="23" cy="33" r="1.3" fill="#fef9c3" />
+                    <circle cx="28" cy="36" r="1.8" fill="#ffffff" />
+                    <circle cx="33" cy="31" r="1.4" fill="#f8fafc" />
+                    <circle cx="37" cy="34" r="2.0" fill="#ffffff" />
+                    <circle cx="42" cy="29" r="1.3" fill="#fef08a" />
+                    <circle cx="46" cy="35" r="1.7" fill="#ffffff" />
+                    <circle cx="51" cy="31" r="1.5" fill="#f1f5f9" />
+                    <circle cx="55" cy="28" r="1.4" fill="#ffffff" />
+                    <circle cx="59" cy="34" r="1.9" fill="#ffffff" />
+                    <circle cx="64" cy="30" r="1.6" fill="#fef9c3" />
+                    <circle cx="68" cy="36" r="1.5" fill="#ffffff" />
+                    <circle cx="73" cy="29" r="1.7" fill="#ffffff" />
+                    <circle cx="77" cy="33" r="1.4" fill="#f8fafc" />
+                    <circle cx="82" cy="28" r="1.3" fill="#fef08a" />
+                    <circle cx="86" cy="35" r="1.8" fill="#ffffff" />
+                    <circle cx="91" cy="31" r="1.5" fill="#ffffff" />
+                    <circle cx="95" cy="34" r="1.6" fill="#f1f5f9" />
+                    <circle cx="100" cy="32" r="1.4" fill="#ffffff" />
+                    <circle cx="105" cy="36" r="1.7" fill="#fef9c3" />
+                    <circle cx="110" cy="34" r="1.4" fill="#ffffff" />
+                    <circle cx="114" cy="36" r="1.3" fill="#f8fafc" />
+                    {/* Partikel serbuk halus melayang */}
+                    <circle cx="40" cy="22" r="1.1" fill="#ffffff" opacity="0.85" />
+                    <circle cx="57" cy="18" r="1.0" fill="#fef9c3" opacity="0.8" />
+                    <circle cx="70" cy="21" r="1.2" fill="#ffffff" opacity="0.85" />
+                    <circle cx="84" cy="19" r="1.0" fill="#ffffff" opacity="0.75" />
+                    <circle cx="50" cy="24" r="1.1" fill="#f8fafc" opacity="0.8" />
+                    <circle cx="76" cy="24" r="1.1" fill="#fef08a" opacity="0.75" />
+                  </svg>
+                )}
               </div>
             </div>
 

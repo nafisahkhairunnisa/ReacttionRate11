@@ -3,6 +3,7 @@ import { CourseProgressProvider } from './context/CourseProgressContext.jsx';
 import { GamificationProvider } from './context/GamificationContext.jsx';
 import { AuthProvider } from './context/AuthContext.jsx';
 import { useAuth } from './hooks/useAuth';
+import { useCourseProgress } from './hooks/useCourseProgress';
 import { COURSE_CHAPTERS } from './data/courseChapters';
 import { Header } from './components/layout/Header';
 import { HomePage } from './components/home/HomePage';
@@ -10,19 +11,17 @@ import { Module1Page } from './pages/Module1Page';
 import { Module2Page } from './pages/Module2Page';
 import { Module3Page } from './pages/Module3Page';
 import { Module4Page } from './pages/Module4Page';
-import { Module5Page } from './pages/Module5Page';
 import { QuizPage } from './pages/QuizPage';
 import { LoginPage } from './pages/LoginPage';
 import { TeacherDashboardPage } from './pages/TeacherDashboardPage';
 
-const VALID_PAGES = ['home', 'modul-1', 'modul-2', 'modul-3', 'modul-4', 'modul-5', 'kuis', 'login', 'guru'];
+const VALID_PAGES = ['home', 'modul-1', 'modul-2', 'modul-3', 'modul-4', 'kuis', 'login', 'guru'];
 
 const DEFAULT_SUBCHAPTER = {
   'modul-1': '1.1',
   'modul-2': '2.1',
   'modul-3': '3.1',
-  'modul-4': '4.1',
-  'modul-5': '5.1'
+  'modul-4': '4.1'
 };
 
 function isValidSubchapterForPage(pageId, subId) {
@@ -34,7 +33,7 @@ function isValidSubchapterForPage(pageId, subId) {
 
 /**
  * Mendapatkan ID halaman & sub-bab awal dari hash URL peramban
- * Mendukung: #home, #modul-1 s.d. #modul-5 (atau #modul-2/2.3), #kuis, #login, #guru
+ * Mendukung: #home, #modul-1 s.d. #modul-4 (atau #modul-2/2.3), #kuis, #login, #guru
  */
 function getInitialRoute() {
   const raw = window.location.hash.replace('#', '');
@@ -51,8 +50,9 @@ function getInitialRoute() {
  */
 function AppContent({ currentPage, activeSubchapter, navigateTo }) {
   const { isLoggedIn, isTeacher, authLoading } = useAuth();
+  const { isPageUnlocked, getMissingPrerequisites } = useCourseProgress();
 
-  const protectedPages = ['modul-1', 'modul-2', 'modul-3', 'modul-4', 'modul-5', 'kuis'];
+  const protectedPages = ['modul-1', 'modul-2', 'modul-3', 'modul-4', 'kuis'];
   const isProtected = protectedPages.includes(currentPage);
   const isTeacherPage = currentPage === 'guru';
 
@@ -69,7 +69,7 @@ function AppContent({ currentPage, activeSubchapter, navigateTo }) {
     return (
       <LoginPage
         onNavigate={navigateTo}
-        redirectNotice="Akses Modul Terkunci: Silakan masuk menggunakan Akun Google atau Email Anda untuk membuka Modul 1 sampai Modul 5."
+        redirectNotice="Akses Modul Terkunci: Silakan masuk menggunakan Akun Google atau Email Anda untuk membuka Modul 1 sampai Modul 4."
       />
     );
   }
@@ -80,6 +80,63 @@ function AppContent({ currentPage, activeSubchapter, navigateTo }) {
         onNavigate={navigateTo}
         redirectNotice="Akses Panel Guru memerlukan otorisasi pendidik. Silakan masuk menggunakan akun Guru Kimia."
       />
+    );
+  }
+
+  if (isLoggedIn && !isPageUnlocked(currentPage, isTeacher)) {
+    const missingPrereqs = getMissingPrerequisites(currentPage);
+    const firstMissing = missingPrereqs[0];
+    const targetLabel = currentPage === 'kuis'
+      ? 'Evaluasi Akhir (20 Soal)'
+      : `Modul ${currentPage.replace('modul-', '')}`;
+
+    return (
+      <section className="module-lock-gate" aria-labelledby="lock-gate-title">
+        <div className="gate-lock-icon" aria-hidden="true">🔒</div>
+        <h2 id="lock-gate-title" className="gate-title">{targetLabel} Masih Terkunci</h2>
+        <p className="gate-desc">
+          Untuk mengakses {targetLabel}, Anda harus menyelesaikan seluruh sub-bab dan kuis pada modul sebelumnya terlebih dahulu (skor kuis minimal 60/100).
+        </p>
+
+        <div className="lock-prereq-list">
+          {missingPrereqs.map((item) => (
+            <div key={item.pageId} className="lock-prereq-item">
+              <div className="lock-prereq-head">
+                <strong>Modul {item.chapterNumber}: {item.title}</strong>
+                <button
+                  type="button"
+                  className="btn btn-secondary btn-sm"
+                  onClick={() => navigateTo(item.pageId)}
+                >
+                  Buka Modul {item.chapterNumber} →
+                </button>
+              </div>
+              <ul className="lock-prereq-details">
+                {item.incompleteSubs.length > 0 && (
+                  <li>
+                    Sub-bab belum ditandai selesai: {item.incompleteSubs.map((s) => s.id).join(', ')}
+                  </li>
+                )}
+                {!item.quizDone && (
+                  <li>Kuis Modul {item.chapterNumber} belum diselesaikan (skor ≥ 60)</li>
+                )}
+              </ul>
+            </div>
+          ))}
+        </div>
+
+        {firstMissing && (
+          <div className="gate-center-action">
+            <button
+              type="button"
+              className="btn btn-primary btn-lg btn-gate-login"
+              onClick={() => navigateTo(firstMissing.pageId)}
+            >
+              🚀 Lanjutkan Modul {firstMissing.chapterNumber} Sekarang →
+            </button>
+          </div>
+        )}
+      </section>
     );
   }
 
@@ -125,14 +182,6 @@ function AppContent({ currentPage, activeSubchapter, navigateTo }) {
         />
       )}
 
-      {currentPage === 'modul-5' && (
-        <Module5Page
-          onNavigate={navigateTo}
-          activeSubchapter={activeSubchapter}
-          onSelectSubchapter={handleSubchapterChange}
-        />
-      )}
-
       {currentPage === 'kuis' && (
         <QuizPage onNavigate={navigateTo} />
       )}
@@ -150,7 +199,7 @@ function AppContent({ currentPage, activeSubchapter, navigateTo }) {
 
 /**
  * Root Application Component - ChemVerse (KinetiLab 11)
- * Mengelola navigasi terpusat seluruh modul (Modul 1 s.d. 5), sub-bab di sidebar kiri,
+ * Mengelola navigasi terpusat seluruh modul (Modul 1 s.d. 4), sub-bab di sidebar kiri,
  * evaluasi, autentikasi pengguna, dan Panel Guru.
  */
 function App() {

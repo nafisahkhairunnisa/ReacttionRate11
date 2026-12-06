@@ -47,7 +47,7 @@ export function Module2Page({ onNavigate }) {
           Modul 2: Teori Tumbukan & Faktor-Faktor yang Memengaruhi Laju Reaksi
         </h1>
         <p className="module-page-desc">
-          Mengupas kinetika kimia dari sudut pandang mikroskopis: bagaimana partikel-partikel pereaksi 
+          Mengupas kinetika kimia dari sudut pandang mikroskopis: bagaimana partikel-partikel pereaksi
           saling bertumbukan, syarat terbentuknya tumbukan efektif, serta pengaruh 4 faktor lingkungan reaksi.
         </p>
       </header>
@@ -113,7 +113,7 @@ export function Module2Page({ onNavigate }) {
               onClick={() => setActiveTab('2.5')}
             >
               <span className="tab-num">2.5</span>
-              <span className="tab-label">Simulator Partikel</span>
+              <span className="tab-label">Lab Virtual</span>
               {isSubchapterComplete('2.5') && <span className="tab-check">✓</span>}
             </button>
 
@@ -125,7 +125,7 @@ export function Module2Page({ onNavigate }) {
               onClick={() => setActiveTab('2.6')}
             >
               <span className="tab-num">2.6</span>
-              <span className="tab-label">Lab Virtual</span>
+              <span className="tab-label">Rangkuman Pembelajaran</span>
               {isSubchapterComplete('2.6') && <span className="tab-check">✓</span>}
             </button>
 
@@ -137,20 +137,8 @@ export function Module2Page({ onNavigate }) {
               onClick={() => setActiveTab('2.7')}
             >
               <span className="tab-num">2.7</span>
-              <span className="tab-label">Rangkuman Pembelajaran</span>
-              {isSubchapterComplete('2.7') && <span className="tab-check">✓</span>}
-            </button>
-
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeTab === '2.8'}
-              className={`study-tab-btn ${activeTab === '2.8' ? 'active' : ''}`}
-              onClick={() => setActiveTab('2.8')}
-            >
-              <span className="tab-num">2.8</span>
               <span className="tab-label">Kuis Modul 2 (5 Soal)</span>
-              {isSubchapterComplete('2.8') && <span className="tab-check">✓</span>}
+              {isSubchapterComplete('2.7') && <span className="tab-check">✓</span>}
             </button>
           </div>
 
@@ -174,8 +162,8 @@ export function Module2Page({ onNavigate }) {
 
                 <div className="subchapter-body">
                   <p>
-                    Reaksi kimia hanya dapat terjadi jika partikel-partikel reaktan saling bertumbukan. 
-                    Namun, <strong>tidak semua tumbukan menghasilkan reaksi kimia</strong>. Tumbukan yang berhasil 
+                    Reaksi kimia hanya dapat terjadi jika partikel-partikel reaktan saling bertumbukan.
+                    Namun, <strong>tidak semua tumbukan menghasilkan reaksi kimia</strong>. Tumbukan yang berhasil
                     menghasilkan zat produk disebut sebagai <strong>tumbukan efektif</strong>.
                   </p>
 
@@ -183,7 +171,7 @@ export function Module2Page({ onNavigate }) {
                     <div className="compare-box reactant-side">
                       <span className="compare-title">Syarat 1: Orientasi Molekul yang Tepat</span>
                       <p>
-                        Partikel harus bertumbukan dengan posisi dan sudut ruang yang memungkinkan 
+                        Partikel harus bertumbukan dengan posisi dan sudut ruang yang memungkinkan
                         terjadinya pemutusan ikatan lama dan pembentukan ikatan baru.
                       </p>
                     </div>
@@ -191,7 +179,7 @@ export function Module2Page({ onNavigate }) {
                     <div className="compare-box product-side">
                       <span className="compare-title">Syarat 2: Energi Kinetik Cukup (E ≥ Eₐ)</span>
                       <p>
-                        Partikel harus memiliki energi kinetik minimum yang sama atau lebih besar dari 
+                        Partikel harus memiliki energi kinetik minimum yang sama atau lebih besar dari
                         <strong> Energi Aktivasi (Eₐ)</strong> agar dapat melampaui kompleks teraktivasi.
                       </p>
                     </div>
@@ -228,8 +216,8 @@ export function Module2Page({ onNavigate }) {
                     <div className="rate-card">
                       <h4>A. Pengaruh Konsentrasi Pereaksi</h4>
                       <p>
-                        Semakin tinggi konsentrasi reaktan, jumlah partikel per satuan volume semakin banyak. 
-                        Hal ini menyebabkan partikel saling berdekatan sehingga <strong>frekuensi tumbukan antarpartikel per detik meningkat</strong>, 
+                        Semakin tinggi konsentrasi reaktan, jumlah partikel per satuan volume semakin banyak.
+                        Hal ini menyebabkan partikel saling berdekatan sehingga <strong>frekuensi tumbukan antarpartikel per detik meningkat</strong>,
                         yang berujung pada meningkatnya laju reaksi (r).
                       </p>
                     </div>
@@ -237,8 +225,8 @@ export function Module2Page({ onNavigate }) {
                     <div className="rate-card">
                       <h4>B. Pengaruh Luas Permukaan Bidang Sentuh</h4>
                       <p>
-                        Pada zat padat, reaksi hanya berlangsung pada permukaan partikel yang bersentuhan dengan zat lain. 
-                        Jika padatan dihaluskan menjadi <strong>serbuk</strong>, luas bidang sentuh total menjadi jauh lebih besar 
+                        Pada zat padat, reaksi hanya berlangsung pada permukaan partikel yang bersentuhan dengan zat lain.
+                        Jika padatan dihaluskan menjadi <strong>serbuk</strong>, luas bidang sentuh total menjadi jauh lebih besar
                         daripada bentuk <strong>kepingan</strong>, sehingga frekuensi tumbukan jauh lebih tinggi.
                       </p>
                     </div>
@@ -275,13 +263,13 @@ export function Module2Page({ onNavigate }) {
 
                 <div className="subchapter-body">
                   <p>
-                    Ketika suhu suatu sistem dinaikkan, energi kinetik rata-rata seluruh partikel meningkat 
+                    Ketika suhu suatu sistem dinaikkan, energi kinetik rata-rata seluruh partikel meningkat
                     dan partikel bergerak lebih cepat.
                   </p>
                   <div className="concept-callout info">
                     <h4>Prinsip Distribusi Maxwell-Boltzmann:</h4>
                     <p>
-                      Kenaikan suhu tidak hanya mempercepat gerak partikel, tetapi yang paling utama adalah 
+                      Kenaikan suhu tidak hanya mempercepat gerak partikel, tetapi yang paling utama adalah
                       <strong> melipatgandakan fraksi partikel yang energinya mampu melampaui energi aktivasi (E ≥ Eₐ)</strong>.
                       Secara empiris, kenaikan suhu sebesar 10 °C umumnya melipatgandakan laju reaksi sebesar 2 hingga 3 kali lipat.
                     </p>
@@ -318,13 +306,13 @@ export function Module2Page({ onNavigate }) {
 
                 <div className="subchapter-body">
                   <p>
-                    <strong>Katalis</strong> adalah zat yang mampu mempercepat laju reaksi kimia tanpa 
+                    <strong>Katalis</strong> adalah zat yang mampu mempercepat laju reaksi kimia tanpa
                     mengalami perubahan kimia permanen di akhir reaksi.
                   </p>
                   <div className="concept-callout success">
                     <h4>Mekanisme Kerja Katalis:</h4>
                     <p>
-                      Katalis bekerja dengan cara <strong>menyediakan rute reaksi alternatif</strong> yang memiliki 
+                      Katalis bekerja dengan cara <strong>menyediakan rute reaksi alternatif</strong> yang memiliki
                       <strong> energi aktivasi (Eₐ) lebih rendah</strong> dibandingkan reaksi tanpa katalis.
                       Dengan ambang batas energi yang lebih rendah, semakin banyak partikel yang mampu bertumbukan secara efektif.
                     </p>
@@ -336,19 +324,19 @@ export function Module2Page({ onNavigate }) {
                     ← Kembali ke Bagian 2.3
                   </Button>
                   <Button variant="primary" onClick={() => setActiveTab('2.5')}>
-                    Lanjut ke Bagian 2.5: Simulator Partikel →
+                    Lanjut ke Bagian 2.5: Lab Virtual →
                   </Button>
                 </div>
               </article>
             )}
 
-            {/* 2.5 SIMULATOR PARTIKEL 2D */}
+            {/* 2.5 LAB VIRTUAL */}
             {activeTab === '2.5' && (
               <article className="subchapter-card">
                 <div className="subchapter-header">
                   <div>
-                    <span className="section-label">Bagian 2.5 • Simulator Interaktif</span>
-                    <h3 className="section-heading">Laboratorium Tumbukan Partikel 2D</h3>
+                    <span className="section-label">Bagian 2.5 • Praktikum Laboratorium Digital</span>
+                    <h3 className="section-heading">Lab Virtual Eksperimen Faktor Laju Reaksi</h3>
                   </div>
                   <button
                     type="button"
@@ -360,46 +348,7 @@ export function Module2Page({ onNavigate }) {
                 </div>
 
                 <div className="subchapter-body">
-                  <p>
-                    Simulator interaktif 2D ini menampilkan gerakan partikel gas secara mikroskopis.
-                    Amati bagaimana partikel bergerak acak, saling bertumbukan, dan memantul jika energinya tidak cukup (tumbukan tidak efektif), 
-                    serta membentuk produk berwarna emerald saat melampaui <em>E</em><sub>a</sub> (tumbukan efektif).
-                  </p>
-
-                  <div className="phet-embed-card">
-                    <div className="phet-embed-header">
-                      <div className="phet-title-group">
-                        <Badge variant="cyan">SIMULASI EKSTERNAL PhET</Badge>
-                        <h4 className="phet-sim-title">Simulasi Tumbukan & Difusi Partikel Gas (PhET Interactive Simulations)</h4>
-                      </div>
-                      <a
-                        href="https://phet.colorado.edu/sims/html/diffusion/latest/diffusion_en.html"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="phet-external-link"
-                      >
-                        Buka di Tab Baru ↗
-                      </a>
-                    </div>
-
-                    <div className="phet-iframe-wrapper">
-                      <iframe
-                        src="https://phet.colorado.edu/sims/html/diffusion/latest/diffusion_en.html"
-                        title="Laboratorium Tumbukan Partikel 2D PhET"
-                        className="phet-iframe"
-                        allowFullScreen
-                      />
-                    </div>
-
-                    <div className="phet-guide-tips">
-                      <h5>💡 Panduan Praktik Tumbukan Partikel:</h5>
-                      <ul>
-                        <li><strong>Eksperimen Konsentrasi:</strong> Naikkan jumlah partikel biru dan merah. Amati bagaimana frekuensi tumbukan per detik meningkat drastis!</li>
-                        <li><strong>Eksperimen Suhu:</strong> Naikkan suhu sistem untuk meningkatkan kecepatan dan energi kinetik partikel.</li>
-                        <li><strong>Pengamatan Mikroskopis:</strong> Tumbukan hanya menghasilkan reaksi jika energi tumbukan melampaui ambang batas energi aktivasi (<em>E</em><sub>a</sub>) dengan orientasi yang tepat.</li>
-                      </ul>
-                    </div>
-                  </div>
+                  <VirtualLab />
                 </div>
 
                 <div className="subchapter-footer">
@@ -407,19 +356,19 @@ export function Module2Page({ onNavigate }) {
                     ← Kembali ke Bagian 2.4
                   </Button>
                   <Button variant="primary" onClick={() => setActiveTab('2.6')}>
-                    Lanjut ke Bagian 2.6: Lab Virtual →
+                    Lanjut ke Bagian 2.6: Rangkuman Pembelajaran →
                   </Button>
                 </div>
               </article>
             )}
 
-            {/* 2.6 LAB VIRTUAL */}
+            {/* 2.6 RANGKUMAN */}
             {activeTab === '2.6' && (
               <article className="subchapter-card">
                 <div className="subchapter-header">
                   <div>
-                    <span className="section-label">Bagian 2.6 • Praktikum Laboratorium Digital</span>
-                    <h3 className="section-heading">Lab Virtual Eksperimen Faktor Laju Reaksi</h3>
+                    <span className="section-label">Bagian 2.6 • Cek Pemahaman</span>
+                    <h3 className="section-heading">Rangkuman Pembelajaran</h3>
                   </div>
                   <button
                     type="button"
@@ -427,38 +376,6 @@ export function Module2Page({ onNavigate }) {
                     onClick={() => toggleSubchapter('2.6')}
                   >
                     {isSubchapterComplete('2.6') ? '✓ Selesai Dipelajari' : 'Tandai Selesai'}
-                  </button>
-                </div>
-
-                <div className="subchapter-body">
-                  <VirtualLab />
-                </div>
-
-                <div className="subchapter-footer">
-                  <Button variant="secondary" onClick={() => setActiveTab('2.5')}>
-                    ← Kembali ke Bagian 2.5
-                  </Button>
-                  <Button variant="primary" onClick={() => setActiveTab('2.7')}>
-                    Lanjut ke Bagian 2.7: Rangkuman Pembelajaran →
-                  </Button>
-                </div>
-              </article>
-            )}
-
-            {/* 2.7 RANGKUMAN */}
-            {activeTab === '2.7' && (
-              <article className="subchapter-card">
-                <div className="subchapter-header">
-                  <div>
-                    <span className="section-label">Bagian 2.7 • Cek Pemahaman</span>
-                    <h3 className="section-heading">Rangkuman Pembelajaran</h3>
-                  </div>
-                  <button
-                    type="button"
-                    className={`check-completion-btn ${isSubchapterComplete('2.7') ? 'completed' : ''}`}
-                    onClick={() => toggleSubchapter('2.7')}
-                  >
-                    {isSubchapterComplete('2.7') ? '✓ Selesai Dipelajari' : 'Tandai Selesai'}
                   </button>
                 </div>
 
@@ -492,30 +409,30 @@ export function Module2Page({ onNavigate }) {
                 </div>
 
                 <div className="subchapter-footer">
-                  <Button variant="secondary" onClick={() => setActiveTab('2.6')}>
-                    ← Kembali ke Bagian 2.6
+                  <Button variant="secondary" onClick={() => setActiveTab('2.5')}>
+                    ← Kembali ke Bagian 2.5
                   </Button>
-                  <Button variant="primary" onClick={() => setActiveTab('2.8')}>
+                  <Button variant="primary" onClick={() => setActiveTab('2.7')}>
                     Lanjut ke Kuis Modul 2 (5 Soal) →
                   </Button>
                 </div>
               </article>
             )}
 
-            {/* 2.8 KUIS MODUL 2 (5 SOAL) */}
-            {activeTab === '2.8' && (
+            {/* 2.7 KUIS MODUL 2 (5 SOAL) */}
+            {activeTab === '2.7' && (
               <article className="subchapter-card">
                 <div className="subchapter-header">
                   <div>
-                    <span className="section-label">Bagian 2.8 • Kuis Latihan Bab 2</span>
+                    <span className="section-label">Bagian 2.7 • Kuis Latihan Bab 2</span>
                     <h3 className="section-heading">Kuis Modul 2: Teori Tumbukan &amp; Faktor Laju (5 Soal)</h3>
                   </div>
                   <button
                     type="button"
-                    className={`check-completion-btn ${isSubchapterComplete('2.8') ? 'completed' : ''}`}
-                    onClick={() => toggleSubchapter('2.8')}
+                    className={`check-completion-btn ${isSubchapterComplete('2.7') ? 'completed' : ''}`}
+                    onClick={() => toggleSubchapter('2.7')}
                   >
-                    {isSubchapterComplete('2.8') ? '✓ Selesai Dipelajari' : 'Tandai Selesai'}
+                    {isSubchapterComplete('2.7') ? '✓ Selesai Dipelajari' : 'Tandai Selesai'}
                   </button>
                 </div>
 
@@ -524,14 +441,14 @@ export function Module2Page({ onNavigate }) {
                     moduleId="modul-2"
                     moduleLabel="Modul 2"
                     onCompleteQuiz={() => {
-                      if (!isSubchapterComplete('2.8')) toggleSubchapter('2.8');
+                      if (!isSubchapterComplete('2.7')) toggleSubchapter('2.7');
                     }}
                   />
                 </div>
 
                 <div className="subchapter-footer">
-                  <Button variant="secondary" onClick={() => setActiveTab('2.7')}>
-                    ← Kembali ke Bagian 2.7
+                  <Button variant="secondary" onClick={() => setActiveTab('2.6')}>
+                    ← Kembali ke Bagian 2.6
                   </Button>
                   <Button variant="primary" onClick={() => onNavigate('modul-3')}>
                     Lanjut ke Modul 3: Persamaan Laju →

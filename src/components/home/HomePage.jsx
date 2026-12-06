@@ -15,22 +15,22 @@ const USAGE_STEPS = [
   {
     step: 2,
     title: 'Pahami Struktur Materi & Pilih Modul',
-    desc: 'Pelajari materi secara berurutan lewat sidebar kiri dari Modul 1 hingga Modul 5. Tandai tiap subbab yang sudah dipahami.'
+    desc: 'Pelajari materi secara berurutan lewat sidebar kiri dari Modul 1 hingga Modul 4. Tandai tiap subbab yang sudah dipahami.'
   },
   {
     step: 3,
-    title: 'Lakukan Simulasi & Lab Virtual',
-    desc: 'Eksplorasi tumbukan partikel 2D PhET, 3 eksperimen Lab Virtual, kalkulator stoikiometri, dan solver orde reaksi.'
+    title: 'Lakukan Praktikum Lab Virtual',
+    desc: 'Eksplorasi 3 eksperimen Lab Virtual, kalkulator stoikiometri, dan solver orde reaksi.'
   },
   {
     step: 4,
     title: 'Kerjakan Kuis 5 Soal di Setiap Modul',
-    desc: 'Di akhir tiap modul (Modul 1–5), kerjakan kuis latihan 5 soal pilihan ganda untuk menguji penguasaan bab.'
+    desc: 'Di akhir tiap modul (Modul 1–4), kerjakan kuis latihan 5 soal pilihan ganda untuk menguji penguasaan bab.'
   },
   {
     step: 5,
-    title: 'Evaluasi Akhir (20 Soal) & Sertifikat',
-    desc: 'Selesaikan Evaluasi 20 soal, lalu klaim dan cetak Sertifikat Kelulusan Digital di Modul 5 (KKM ≥ 70).'
+    title: 'Evaluasi Akhir (20 Soal)',
+    desc: 'Selesaikan Evaluasi Akhir 20 soal untuk mengukur penguasaan materi kinetika kimia Anda (KKM ≥ 70).'
   }
 ];
 
@@ -62,7 +62,7 @@ export function HomePage({ onNavigate }) {
             <p className="hero-description hero-description--left">
               Platform pembelajaran digital Laju Reaksi Kimia SMA Kelas 11. Silakan masuk dengan
               <strong> Akun Google</strong> atau <strong>Email</strong> Anda untuk mengakses dashboard,
-              struktur pengetahuan, Modul 1 sampai Modul 5, laboratorium virtual, dan evaluasi kuis.
+              struktur pengetahuan, Modul 1 sampai Modul 4, laboratorium virtual, dan evaluasi kuis.
             </p>
 
             <div className="hero-cta-center-login hero-cta-left">
@@ -105,7 +105,7 @@ export function HomePage({ onNavigate }) {
 
           <p className="hero-description hero-description--left">
             Selamat datang di pusat belajar kinetika kimia. Gunakan sidebar di sebelah kiri untuk membuka
-            Modul 1 sampai Modul 5 serta Evaluasi, dan ikuti panduan di bawah ini secara bertahap.
+            Modul 1 sampai Modul 4 serta Evaluasi, dan ikuti panduan di bawah ini secara bertahap.
           </p>
 
           <div className="hero-cta-group hero-cta-group--left">

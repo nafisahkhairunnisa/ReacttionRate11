@@ -32,8 +32,8 @@ export function Module4Page({ onNavigate }) {
           <Button variant="secondary" size="sm" onClick={() => onNavigate('modul-3')}>
             ← Ke Modul 3
           </Button>
-          <Button variant="primary" size="sm" onClick={() => onNavigate('modul-5')}>
-            Lanjut ke Modul 5 →
+          <Button variant="primary" size="sm" onClick={() => onNavigate('kuis')}>
+            Lanjut ke Evaluasi →
           </Button>
         </div>
       </nav>
@@ -490,12 +490,11 @@ export function Module4Page({ onNavigate }) {
                   </div>
 
                   <div className="next-chapter-teaser">
-                    <div className="teaser-badge">EVALUASI AKHIR &amp; SERTIFIKAT</div>
+                    <div className="teaser-badge">EVALUASI AKHIR</div>
                     <h4>Siap Uji Pemahaman di Arena Kuis?</h4>
                     <p>
                       Anda telah menyelesaikan materi inti dari Modul 1 hingga Modul 4! 
-                      Sekarang Anda dapat mengerjakan kuis Modul 4 (5 soal), lalu mengikuti <strong>Evaluasi Komprehensif 20 Soal</strong> 
-                      dan mengklaim <strong>Sertifikat Digital</strong> di Modul 5.
+                      Sekarang Anda dapat mengerjakan kuis Modul 4 (5 soal), lalu langsung mengikuti <strong>Evaluasi Komprehensif 20 Soal</strong>.
                     </p>
                     <div className="teaser-status">
                       <Button variant="primary" size="sm" onClick={() => onNavigate('kuis')}>
@@ -547,8 +546,8 @@ export function Module4Page({ onNavigate }) {
                   <Button variant="secondary" onClick={() => setActiveTab('4.5')}>
                     ← Kembali ke Bagian 4.5
                   </Button>
-                  <Button variant="primary" onClick={() => onNavigate('modul-5')}>
-                    Lanjut ke Halaman Modul 5 (Evaluasi Akhir) →
+                  <Button variant="primary" onClick={() => onNavigate('kuis')}>
+                    Lanjut ke Evaluasi (20 Soal) →
                   </Button>
                 </div>
               </article>
@@ -562,8 +561,8 @@ export function Module4Page({ onNavigate }) {
         <Button variant="secondary" size="lg" onClick={() => onNavigate('modul-3')}>
           ← Kembali ke Modul 3
         </Button>
-        <Button variant="primary" size="lg" onClick={() => onNavigate('modul-5')}>
-          Lanjut ke Modul 5: Evaluasi Akhir & Sertifikat →
+        <Button variant="primary" size="lg" onClick={() => onNavigate('kuis')}>
+          Lanjut ke Evaluasi (20 Soal) →
         </Button>
       </footer>
     </div>

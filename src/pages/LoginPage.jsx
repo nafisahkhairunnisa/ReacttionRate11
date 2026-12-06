@@ -154,8 +154,8 @@ export function LoginPage({ onNavigate, redirectNotice = '' }) {
             Masuk ke Platform ChemVerse
           </h1>
           <p className="login-page-desc">
-            Silakan masuk menggunakan Akun Google atau Email yang terdaftar untuk membuka dashboard belajar, 
-            Modul 1 sampai Modul 5, simulasi tumbukan, laboratorium virtual, serta evaluasi kuis.
+            Silakan masuk menggunakan Akun Google atau Email yang terdaftar untuk membuka dashboard belajar,
+            Modul 1 sampai Modul 4, laboratorium virtual, serta evaluasi kuis.
           </p>
         </div>
         <div className="login-hero-decor">
@@ -449,8 +449,8 @@ export function LoginPage({ onNavigate, redirectNotice = '' }) {
                   {loading
                     ? 'Sedang Memproses...'
                     : authMode === 'login'
-                    ? `🚀 Masuk sebagai ${activeRole === 'guru' ? 'Guru Kimia' : 'Siswa'}`
-                    : `📝 Daftarkan Akun ${activeRole === 'guru' ? 'Guru' : 'Siswa'}`}
+                      ? `🚀 Masuk sebagai ${activeRole === 'guru' ? 'Guru Kimia' : 'Siswa'}`
+                      : `📝 Daftarkan Akun ${activeRole === 'guru' ? 'Guru' : 'Siswa'}`}
                 </Button>
               </div>
             </form>

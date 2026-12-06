@@ -30,10 +30,9 @@ export const COURSE_CHAPTERS = [
       { id: '2.2', title: 'Pengaruh Konsentrasi & Luas Permukaan' },
       { id: '2.3', title: 'Pengaruh Suhu & Teori Distribusi Energi' },
       { id: '2.4', title: 'Pengaruh Katalis & Penurunan Ea' },
-      { id: '2.5', title: 'Simulator: Tumbukan Partikel 2D', isInteractive: true },
-      { id: '2.6', title: 'Lab Virtual: Praktikum Faktor Laju', isInteractive: true },
-      { id: '2.7', title: 'Rangkuman Pembelajaran' },
-      { id: '2.8', title: 'Kuis Modul 2 (5 Soal)', isQuiz: true }
+      { id: '2.5', title: 'Lab Virtual: Praktikum Faktor Laju', isInteractive: true },
+      { id: '2.6', title: 'Rangkuman Pembelajaran' },
+      { id: '2.7', title: 'Kuis Modul 2 (5 Soal)', isQuiz: true }
     ]
   },
   {
@@ -66,20 +65,6 @@ export const COURSE_CHAPTERS = [
       { id: '4.4', title: 'Laju Reaksi dalam Kehidupan & Industri' },
       { id: '4.5', title: 'Rangkuman Pembelajaran' },
       { id: '4.6', title: 'Kuis Modul 4 (5 Soal)', isQuiz: true }
-    ]
-  },
-  {
-    id: 'bab5',
-    number: 5,
-    title: 'Evaluasi Akhir & Penghargaan Prestasi',
-    shortTitle: 'Evaluasi Akhir',
-    description: 'Ujian evaluasi komprehensif 20 soal, analisis kelemahan per subbab, kuis sintesis, serta klaim sertifikat kelulusan digital.',
-    color: '#5d688b',
-    subchapters: [
-      { id: '5.1', title: 'Ujian Komprehensif Laju Reaksi' },
-      { id: '5.2', title: 'Analisis Diagnostik & Rekomendasi' },
-      { id: '5.3', title: 'Sertifikat Kelulusan & Lencana Prestasi' },
-      { id: '5.4', title: 'Kuis Modul 5 (5 Soal)', isQuiz: true }
     ]
   }
 ];

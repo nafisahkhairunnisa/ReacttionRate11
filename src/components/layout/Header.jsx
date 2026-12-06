@@ -48,7 +48,7 @@ export function Header({
   onCloseMobile
 }) {
   const { currentUser, isLoggedIn, isTeacher, logout } = useAuth();
-  const { isSubchapterComplete } = useCourseProgress();
+  const { isSubchapterComplete, isPageUnlocked } = useCourseProgress();
   const [manualCollapsedMods, setManualCollapsedMods] = useState({});
 
   // Lebar sidebar persisten (dapat digeser-geser dengan mouse/touch/keyboard)
@@ -382,36 +382,41 @@ export function Header({
                     const pageId = `modul-${chapter.number}`;
                     const isModActive = currentPage === pageId;
                     const expanded = isModuleExpanded(pageId);
+                    const isUnlocked = isPageUnlocked(pageId, isTeacher);
 
                     return (
-                      <div key={chapter.id} className={`sidebar-module-block${isModActive ? ' is-active' : ''}`}>
+                      <div key={chapter.id} className={`sidebar-module-block${isModActive ? ' is-active' : ''}${!isUnlocked ? ' is-locked' : ''}`}>
                         {/* Heading 1: Modul 1 dst */}
                         <div className="sidebar-module-row">
                           <button
                             type="button"
-                            className={`sidebar-nav-btn sidebar-nav-h1 ${isModActive ? 'active' : ''}`}
+                            className={`sidebar-nav-btn sidebar-nav-h1 ${isModActive ? 'active' : ''}${!isUnlocked ? ' is-locked' : ''}`}
                             onClick={() => handleNav(pageId)}
+                            title={!isUnlocked ? `Selesaikan Modul ${chapter.number - 1} & kuisnya untuk membuka` : `Buka Modul ${chapter.number}`}
                           >
-                            <span className="sidebar-nav-icon" aria-hidden="true">{MODULE_ICONS[chapter.number] || '📘'}</span>
+                            <span className="sidebar-nav-icon" aria-hidden="true">{isUnlocked ? (MODULE_ICONS[chapter.number] || '📘') : '🔒'}</span>
                             <span className="sidebar-nav-label">Modul {chapter.number}</span>
+                            {!isUnlocked && <span className="sidebar-lock-badge" aria-label="Terkunci">Terkunci</span>}
                           </button>
 
-                          <button
-                            type="button"
-                            className={`sidebar-expand-btn${expanded ? ' expanded' : ''}`}
-                            onClick={() => toggleModuleExpand(pageId)}
-                            aria-label={`${expanded ? 'Tutup' : 'Buka'} daftar sub-bab Modul ${chapter.number}`}
-                            aria-expanded={expanded}
-                            title={`${expanded ? 'Sembunyikan' : 'Lihat'} sub-bab Modul ${chapter.number}`}
-                          >
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                              <polyline points="9 18 15 12 9 6" />
-                            </svg>
-                          </button>
+                          {isUnlocked && (
+                            <button
+                              type="button"
+                              className={`sidebar-expand-btn${expanded ? ' expanded' : ''}`}
+                              onClick={() => toggleModuleExpand(pageId)}
+                              aria-label={`${expanded ? 'Tutup' : 'Buka'} daftar sub-bab Modul ${chapter.number}`}
+                              aria-expanded={expanded}
+                              title={`${expanded ? 'Sembunyikan' : 'Lihat'} sub-bab Modul ${chapter.number}`}
+                            >
+                              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                                <polyline points="9 18 15 12 9 6" />
+                              </svg>
+                            </button>
+                          )}
                         </div>
 
                         {/* Heading 2: Daftar Sub-bab di bawah Modul */}
-                        {expanded && (
+                        {isUnlocked && expanded && (
                           <div className="sidebar-subnav-list" role="group" aria-label={`Sub-bab Modul ${chapter.number}`}>
                             {chapter.subchapters.map((sub) => {
                               const isSubActive = isModActive && activeSubchapter === sub.id;
@@ -440,14 +445,21 @@ export function Header({
 
                 <div className="sidebar-section-label">Evaluasi</div>
                 <div className="sidebar-nav-group">
-                  <button
-                    type="button"
-                    className={`sidebar-nav-btn sidebar-nav-btn--quiz ${currentPage === 'kuis' ? 'active' : ''}`}
-                    onClick={() => handleNav('kuis')}
-                  >
-                    <span className="sidebar-nav-icon" aria-hidden="true">📝</span>
-                    <span className="sidebar-nav-label">Evaluasi (20 Soal)</span>
-                  </button>
+                  {(() => {
+                    const isQuizUnlocked = isPageUnlocked('kuis', isTeacher);
+                    return (
+                      <button
+                        type="button"
+                        className={`sidebar-nav-btn sidebar-nav-btn--quiz ${currentPage === 'kuis' ? 'active' : ''}${!isQuizUnlocked ? ' is-locked' : ''}`}
+                        onClick={() => handleNav('kuis')}
+                        title={!isQuizUnlocked ? 'Selesaikan Modul 1–4 & semua kuisnya untuk membuka Evaluasi' : 'Buka Evaluasi (20 Soal)'}
+                      >
+                        <span className="sidebar-nav-icon" aria-hidden="true">{isQuizUnlocked ? '📝' : '🔒'}</span>
+                        <span className="sidebar-nav-label">Evaluasi (20 Soal)</span>
+                        {!isQuizUnlocked && <span className="sidebar-lock-badge" aria-label="Terkunci">Terkunci</span>}
+                      </button>
+                    );
+                  })()}
                 </div>
               </>
             )}
