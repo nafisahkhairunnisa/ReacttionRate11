@@ -75,7 +75,7 @@ export function Module3Page({ onNavigate }) {
       {/* Hero Header Modul 3 */}
       <header className="module-page-hero">
         <div className="hero-badge-row">
-          <Badge variant="primary">LKPD DIGITAL #03</Badge>
+          <Badge variant="primary">MODUL DIGITAL #03</Badge>
           <Badge variant="cyan">Materi Inti Kinetika</Badge>
           <span className="hero-time-estimate">⏱ Estimasi Belajar: 30 Menit</span>
         </div>

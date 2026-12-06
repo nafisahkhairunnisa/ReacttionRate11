@@ -11,6 +11,7 @@ export function ReactionRateConceptMap({ onNavigate }) {
 
   return (
     <div className="cmap-diagram-scroll" role="region" aria-label="Diagram Peta Konsep Laju Reaksi">
+      <p className="cmap-mobile-hint">← Geser ke kiri/kanan untuk melihat keseluruhan peta konsep →</p>
       <div className="cmap-diagram-stage">
         {/* LAYER 1: GARIS PENGHUBUNG ORTOGONAL, DIAGONAL, PANAH, & LABEL HUBUNGAN (SVG) */}
         <svg

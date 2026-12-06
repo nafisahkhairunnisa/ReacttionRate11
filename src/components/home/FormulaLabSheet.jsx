@@ -10,13 +10,13 @@ import { FormulaRenderer } from '../chemistry/FormulaRenderer';
 export function FormulaLabSheet() {
   return (
     <section className="lab-sheet-section" aria-labelledby="lab-sheet-title">
-      {/* Header Lembar Kerja Laboratorium */}
+      {/* Header Ruang Rumus Kinetika Kimia */}
       <div className="lab-sheet-header">
         <div className="lab-sheet-tag">
           <span className="lab-icon">🔬</span>
-          <span>LEMBAR KERJA KINETIKA KIMIA • RUANG RUMUS DASAR</span>
+          <span>RUANG RUMUS DASAR KINETIKA KIMIA</span>
         </div>
-        <div className="lab-doc-id">DOKUMEN: LKPD-MODUL-01</div>
+        <div className="lab-doc-id">MATERI MODUL 1</div>
       </div>
 
       <div className="lab-sheet-body">

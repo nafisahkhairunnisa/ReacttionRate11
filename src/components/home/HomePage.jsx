@@ -29,8 +29,8 @@ const USAGE_STEPS = [
   },
   {
     step: 5,
-    title: 'Evaluasi Akhir (20 Soal C3–C5) & Sertifikat',
-    desc: 'Selesaikan Kuis Komprehensif 20 soal berlevel HOTS (C3–C5), lalu klaim dan cetak Sertifikat Kelulusan Digital di Modul 5 (KKM ≥ 70).'
+    title: 'Evaluasi Akhir (20 Soal) & Sertifikat',
+    desc: 'Selesaikan Evaluasi 20 soal, lalu klaim dan cetak Sertifikat Kelulusan Digital di Modul 5 (KKM ≥ 70).'
   }
 ];
 
@@ -105,7 +105,7 @@ export function HomePage({ onNavigate }) {
 
           <p className="hero-description hero-description--left">
             Selamat datang di pusat belajar kinetika kimia. Gunakan sidebar di sebelah kiri untuk membuka
-            Modul 1 sampai Modul 5 serta Kuis Evaluasi, dan ikuti panduan di bawah ini secara bertahap.
+            Modul 1 sampai Modul 5 serta Evaluasi, dan ikuti panduan di bawah ini secara bertahap.
           </p>
 
           <div className="hero-cta-group hero-cta-group--left">
@@ -123,7 +123,7 @@ export function HomePage({ onNavigate }) {
               className="btn-hero-outline"
               onClick={() => onNavigate('kuis')}
             >
-              📝 Kuis Evaluasi (20 Soal C3–C5)
+              📝 Evaluasi
             </Button>
           </div>
 

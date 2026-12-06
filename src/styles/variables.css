@@ -7,6 +7,9 @@
  * - #FFF2EF (Soft Blush Ivory Background)
  */
 :root {
+  /* Kunci palet agar tetap konsisten baik di mode terang maupun mode gelap perangkat */
+  color-scheme: only light;
+
   /* Primary & Brand (#5D688B) */
   --color-primary: #5d688b;
   --color-primary-hover: #495373;
@@ -78,4 +81,25 @@
   /* Transitions */
   --transition-fast: 150ms ease;
   --transition-normal: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: only light;
+    --color-primary: #5d688b;
+    --color-primary-hover: #495373;
+    --color-primary-light: #e8eaf2;
+    --color-primary-subtle: #f4f5fa;
+    --color-lab-cyan: #f7a6a6;
+    --color-lab-cyan-subtle: #fde8e8;
+    --color-peach: #ffdcb7;
+    --color-peach-subtle: #fff4e8;
+    --color-bg-app: #fff2ef;
+    --color-bg-surface: #ffffff;
+    --color-bg-card: #ffffff;
+    --color-bg-elevated: #fff9f7;
+    --color-text-main: #2b3245;
+    --color-text-muted: #525b76;
+    --color-text-subtle: #7c849c;
+  }
 }
