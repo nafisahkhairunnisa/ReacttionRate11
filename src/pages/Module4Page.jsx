@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useCourseProgress } from '../hooks/useCourseProgress';
 import { Button } from '../components/common/Button';
 import { Badge } from '../components/common/Badge';
@@ -9,9 +9,22 @@ import { ModuleQuiz } from '../components/chemistry/ModuleQuiz';
  * Halaman Khusus Mandiri untuk Modul 4: Energi Aktivasi, Mekanisme & Penerapan.
  * Dilengkapi Diagram Profil Energi Dinamis (SVG) dan Studi Kasus Industri.
  */
-export function Module4Page({ onNavigate }) {
+export function Module4Page({ onNavigate, activeSubchapter, onSelectSubchapter }) {
   const { isSubchapterComplete, toggleSubchapter } = useCourseProgress();
-  const [activeTab, setActiveTab] = useState('4.1');
+  const [activeTab, setActiveTabState] = useState(activeSubchapter || '4.1');
+
+  useEffect(() => {
+    if (activeSubchapter) {
+      setActiveTabState(activeSubchapter);
+    }
+  }, [activeSubchapter]);
+
+  const setActiveTab = (tabId) => {
+    setActiveTabState(tabId);
+    if (onSelectSubchapter) {
+      onSelectSubchapter(tabId);
+    }
+  };
 
   // State untuk diagram profil energi
   const [reactionType, setReactionType] = useState('exothermic'); // 'exothermic' | 'endothermic'

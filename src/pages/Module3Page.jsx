@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useCourseProgress } from '../hooks/useCourseProgress';
 import { Button } from '../components/common/Button';
 import { Badge } from '../components/common/Badge';
@@ -9,9 +9,22 @@ import { ModuleQuiz } from '../components/chemistry/ModuleQuiz';
  * Halaman Khusus Mandiri untuk Modul 3: Persamaan Laju & Orde Reaksi.
  * Dilengkapi Alat Cerdas Solver Orde Reaksi dan Prediktor Laju Kinetika.
  */
-export function Module3Page({ onNavigate }) {
+export function Module3Page({ onNavigate, activeSubchapter, onSelectSubchapter }) {
   const { isSubchapterComplete, toggleSubchapter } = useCourseProgress();
-  const [activeTab, setActiveTab] = useState('3.1');
+  const [activeTab, setActiveTabState] = useState(activeSubchapter || '3.1');
+
+  useEffect(() => {
+    if (activeSubchapter) {
+      setActiveTabState(activeSubchapter);
+    }
+  }, [activeSubchapter]);
+
+  const setActiveTab = (tabId) => {
+    setActiveTabState(tabId);
+    if (onSelectSubchapter) {
+      onSelectSubchapter(tabId);
+    }
+  };
 
   // State untuk Solver Kinetika di Bagian 3.4
   const [solverStep, setSolverStep] = useState(1);

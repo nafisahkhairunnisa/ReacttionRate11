@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useCourseProgress } from '../../hooks/useCourseProgress';
 import { FormulaRenderer } from '../chemistry/FormulaRenderer';
 import { ModuleQuiz } from '../chemistry/ModuleQuiz';
@@ -8,13 +8,26 @@ import { Badge } from '../common/Badge';
 /**
  * ModuleStudyView Component - ChemVerse
  * Lembar Belajar Interaktif Modul 1: Konsep Laju Reaksi & Cara Menyatakannya.
- * Memuat kartu bagian belajar (1.1, 1.2, 1.3, 1.4) dengan penjelasan kimia spesifik.
+ * Memuat kartu bagian belajar (1.1, 1.2, 1.3, 1.4, 1.5) dengan penjelasan kimia spesifik.
  * Menggunakan simbol laju reaksi: "r" (tanpa simbol "v").
  * Memuat visualisasi persamaan perbandingan koefisien dengan tanda (+/-).
  */
-export function ModuleStudyView({ onClose }) {
+export function ModuleStudyView({ onClose, activeSubchapter, onSelectSubchapter }) {
   const { isSubchapterComplete, toggleSubchapter } = useCourseProgress();
-  const [activeTab, setActiveTab] = useState('1.1');
+  const [activeTab, setActiveTabState] = useState(activeSubchapter || '1.1');
+
+  useEffect(() => {
+    if (activeSubchapter) {
+      setActiveTabState(activeSubchapter);
+    }
+  }, [activeSubchapter]);
+
+  const setActiveTab = (tabId) => {
+    setActiveTabState(tabId);
+    if (onSelectSubchapter) {
+      onSelectSubchapter(tabId);
+    }
+  };
 
   // State untuk kalkulator interaktif koefisien di bagian 1.3
   const [inputRateN2O5, setInputRateN2O5] = useState(0.04);
@@ -38,69 +51,6 @@ export function ModuleStudyView({ onClose }) {
             </Button>
           </div>
         )}
-      </div>
-
-      {/* Navigasi Tab Bagian Belajar */}
-      <div className="study-tabs-nav" role="tablist" aria-label="Bagian Belajar Modul 1">
-        <button
-          type="button"
-          role="tab"
-          aria-selected={activeTab === '1.1'}
-          className={`study-tab-btn ${activeTab === '1.1' ? 'active' : ''}`}
-          onClick={() => setActiveTab('1.1')}
-        >
-          <span className="tab-num">1.1</span>
-          <span className="tab-label">Pengertian Laju Reaksi</span>
-          {isSubchapterComplete('1.1') && <span className="tab-check">✓</span>}
-        </button>
-
-        <button
-          type="button"
-          role="tab"
-          aria-selected={activeTab === '1.2'}
-          className={`study-tab-btn ${activeTab === '1.2' ? 'active' : ''}`}
-          onClick={() => setActiveTab('1.2')}
-        >
-          <span className="tab-num">1.2</span>
-          <span className="tab-label">Laju Rata-rata vs Sesaat</span>
-          {isSubchapterComplete('1.2') && <span className="tab-check">✓</span>}
-        </button>
-
-        <button
-          type="button"
-          role="tab"
-          aria-selected={activeTab === '1.3'}
-          className={`study-tab-btn ${activeTab === '1.3' ? 'active' : ''}`}
-          onClick={() => setActiveTab('1.3')}
-        >
-          <span className="tab-num">1.3</span>
-          <span className="tab-label">Hubungan Koefisien (+/−)</span>
-          {isSubchapterComplete('1.3') && <span className="tab-check">✓</span>}
-        </button>
-
-        <button
-          type="button"
-          role="tab"
-          aria-selected={activeTab === '1.4'}
-          className={`study-tab-btn ${activeTab === '1.4' ? 'active' : ''}`}
-          onClick={() => setActiveTab('1.4')}
-        >
-          <span className="tab-num">1.4</span>
-          <span className="tab-label">Rangkuman Pembelajaran</span>
-          {isSubchapterComplete('1.4') && <span className="tab-check">✓</span>}
-        </button>
-
-        <button
-          type="button"
-          role="tab"
-          aria-selected={activeTab === '1.5'}
-          className={`study-tab-btn ${activeTab === '1.5' ? 'active' : ''}`}
-          onClick={() => setActiveTab('1.5')}
-        >
-          <span className="tab-num">1.5</span>
-          <span className="tab-label">Kuis Modul 1 (5 Soal)</span>
-          {isSubchapterComplete('1.5') && <span className="tab-check">✓</span>}
-        </button>
       </div>
 
       {/* Konten Bagian Belajar */}

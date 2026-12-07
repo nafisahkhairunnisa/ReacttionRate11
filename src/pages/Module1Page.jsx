@@ -7,7 +7,7 @@ import { Badge } from '../components/common/Badge';
  * Module1Page Component - ChemVerse
  * Halaman Khusus Mandiri untuk Modul 1: Konsep Laju Reaksi & Cara Menyatakannya.
  */
-export function Module1Page({ onNavigate }) {
+export function Module1Page({ onNavigate, activeSubchapter, onSelectSubchapter }) {
   return (
     <div className="module-page-container">
       {/* Baris Navigasi / Breadcrumb Halaman */}
@@ -47,7 +47,11 @@ export function Module1Page({ onNavigate }) {
 
       {/* Lembar Belajar Interaktif Modul 1 (Subbab 1.1 - 1.4) */}
       <main className="module-page-content">
-        <ModuleStudyView onClose={() => onNavigate('home')} />
+        <ModuleStudyView
+          onClose={() => onNavigate('home')}
+          activeSubchapter={activeSubchapter}
+          onSelectSubchapter={onSelectSubchapter}
+        />
         
         {/* Ruang Rumus Laboratorium Kinetika Kimia */}
         <div className="module-formula-wrapper">

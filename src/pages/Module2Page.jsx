@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useCourseProgress } from '../hooks/useCourseProgress';
 import { Button } from '../components/common/Button';
 import { Badge } from '../components/common/Badge';
@@ -9,11 +9,24 @@ import { ModuleQuiz } from '../components/chemistry/ModuleQuiz';
  * Module2Page Component - ChemVerse
  * Halaman Khusus Mandiri untuk Modul 2: Teori Tumbukan & Faktor yang Memengaruhi Laju.
  * Sesuai PRD: Memuat 4 faktor kinetika (konsentrasi, luas permukaan, suhu, katalis)
- * serta pratinjau simulator dan lab virtual yang dijadwalkan pada tahap berikutnya.
+ * serta lab virtual interaktif.
  */
-export function Module2Page({ onNavigate }) {
+export function Module2Page({ onNavigate, activeSubchapter, onSelectSubchapter }) {
   const { isSubchapterComplete, toggleSubchapter } = useCourseProgress();
-  const [activeTab, setActiveTab] = useState('2.1');
+  const [activeTab, setActiveTabState] = useState(activeSubchapter || '2.1');
+
+  useEffect(() => {
+    if (activeSubchapter) {
+      setActiveTabState(activeSubchapter);
+    }
+  }, [activeSubchapter]);
+
+  const setActiveTab = (tabId) => {
+    setActiveTabState(tabId);
+    if (onSelectSubchapter) {
+      onSelectSubchapter(tabId);
+    }
+  };
 
   return (
     <div className="module-page-container">
